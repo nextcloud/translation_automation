@@ -131,6 +131,7 @@ Eigennamen werden in der offiziellen Schreibweise übernommen, mit genau dieser 
 * **Prüfen:** Jeden Eigennamen der Übersetzung mit der Quelle vergleichen. Bei unbekannten Namen gilt die Schreibweise auf der Website des Herstellers oder Projekts.
 * **Ausnahme Code und Technik:** In Befehlen, Pfaden, URLs, Dateinamen, App-IDs und Link-Protokollen bleibt die Schreibweise der Quelle, auch in Kleinbuchstaben: `php occ`, `/.well-known/caldav`, `zuliprc`, `web+nextcloudreddit`. Solche Bezeichner werden nicht verändert, auch keine Leerzeichen einfügen (`"web+nextcloudreddit"-Links`, nicht `"web + nextcloudreddit" -Links`).
 * **Fehler in der Quelle:** Ist der Name schon in der Quelle falsch geschrieben (z. B. `CalDav`, `Sharepoint`), verwendet die Übersetzung die richtige Schreibweise. Der Agent meldet den Fehler in der Quelle, damit er im Quellcode korrigiert wird.
+* **Prüfskript:** `proper-noun` meldet die Namen aus der Tabelle (Abschnitt 2.1). Weitere Namen werden in `PROPER_NOUNS` in `tools/check_translations.py` ergänzt.
 
 ### 1.6. Bestehende Übersetzungen korrigieren
 
@@ -208,5 +209,6 @@ python3 -m unittest discover -s tests
 | `doubled-word` | Fehler | doppeltes Wort ("mit mit"); bei Artikeln und "sie" nur Hinweis, da Relativsätze ("die die") korrekt sein können |
 | `old-spelling` | Fehler | alte oder Schweizer Schreibung ("muß", "weiss", "Fusszeile") |
 | `soft-hyphen` | Fehler | weiches Trennzeichen (U+00AD), das nicht in der Quelle steht |
+| `proper-noun` | Fehler | Eigennamen, Protokolle und Abkürzungen aus 1.5.2 in offizieller Schreibweise (`WebDAV`, `PeerTube`, `macOS`); Code, URLs, Pfade, Dateinamen und `occ`-Befehle sind ausgenommen. Steht die falsche Schreibweise schon in der Quelle, nur Hinweis |
 
 Hinweise sind Kandidaten zur manuellen Prüfung. Mit `--strict` führen auch sie zu Exit-Code 1, mit `--no-hints` werden sie ausgeblendet.

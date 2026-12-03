@@ -115,6 +115,55 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("Guests", "Gäste"))
         self.assertNotIn("term", codes("Reddit user", "Reddit-Nutzer"))
 
+    def test_proper_nouns(self):
+        cases = [
+            ("Sync via WebDAV", "Über WebDav synchronisieren", "WebDAV"),
+            ("CalDAV and CardDAV", "Caldav und carddav", "CalDAV"),
+            ("Your Nextcloud setup", "Deine NextCloud-Installation", "Nextcloud"),
+            ("macOS is not supported", "MacOS wird nicht unterstützt", "macOS"),
+            ("Enable searching for PeerTube videos", "Suche nach Peertube-Videos aktivieren", "PeerTube"),
+            ("GitHub version:", "Github-Version:", "GitHub"),
+            ("SharePoint Backend", "Sharepoint-Backend", "SharePoint"),
+            ("Adding credentials over HTTP is insecure", "Zugangsdaten über http sind unsicher", "HTTP"),
+            ("no valid OpenProject instance", "keine gültige OpenProjekt-Instanz", "OpenProject"),
+            ("Elasticsearch", "Elastic Search", "Elasticsearch"),
+        ]
+        for source, target, preferred in cases:
+            with self.subTest(target=target):
+                self.assertIn(("error", "proper-noun"), severities(source, target))
+                findings = [m for _s, c, m in ct.check_entry(ct.Entry(source, target, 1), None) if c == "proper-noun"]
+                self.assertIn(f'"{preferred}"', findings[0])
+        for source, target in [
+            ("Sync via WebDAV", "Über WebDAV synchronisieren"),
+            ("PeerTube videos", "PeerTube-Videos"),
+            ("Your Nextcloud's apps", "Die Apps deiner Nextclouds"),
+            ("CalDAV and CardDAV", "CalDAV und CardDAV"),
+        ]:
+            self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_nouns_in_code_and_identifiers(self):
+        for source, target in [
+            ("Default path (/.well-known/caldav)", "Standardpfad (/.well-known/caldav)"),
+            ("See https://github.com/nextcloud", "Siehe https://github.com/nextcloud"),
+            ('Open "web+nextcloudreddit" links', '"web+nextcloudreddit"-Links öffnen'),
+            ("Run `php occ maintenance:repair`", "`php occ maintenance:repair` ausführen"),
+            ("Run occ libresign:install --java", "occ libresign:install --java ausführen"),
+            ("Copy the values from the zuliprc file", "Die Werte aus der zuliprc-Datei kopieren"),
+            ("Mail: {email}", "E-Mail: {email}"),
+            ("e.g. nextcloud-appapi-dsp:2375", "z. B. nextcloud-appapi-dsp:2375"),
+            ("Enable https", "https aktivieren"),
+            ('Scheme must be "http" or "https"', 'Schema muss "http" oder "https" sein'),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_nouns_misspelled_in_source(self):
+        # Fehler der Quelle: nur Hinweis, die richtige Schreibweise ist kein Fund.
+        self.assertIn(("hint", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
+        self.assertNotIn(("error", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
+        self.assertNotIn("proper-noun", codes("Synchronized using CalDav", "Mit CalDAV synchronisiert"))
+        self.assertNotIn("proper-noun", codes("Index using ElasticSearch", "Indizieren mit Elasticsearch"))
+
     def test_filler_words(self):
         self.assertIn("filler", codes("Delete file?", "Datei wirklich löschen?"))
         self.assertNotIn("filler", codes("Really delete file?", "Datei wirklich löschen?"))
