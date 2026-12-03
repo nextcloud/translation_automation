@@ -75,6 +75,7 @@ CASES = [
     ("Deploy daemon", "Uitroldaemon", "ok"),
     ("Enforce two-factor authentication", "Tweestapsverificatie afdwingen", "LET OP"),  # verplichten
     ("Enforce two-factor authentication", "Tweestapsverificatie verplichten", "ok"),
+    ("Install and force enable", "Installeren en geforceerd inschakelen", "ok"),     # force enable ≠ enforce
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
     ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
