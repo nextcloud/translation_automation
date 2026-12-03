@@ -35,7 +35,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 ### 1.4. Harte Regeln (Fehler blockieren die Übernahme)
 
 #### 1.4.1 Platzhalter
-* Jeder Platzhalter der Quelle steht genau so in der Übersetzung: `%s`, `%1$s`, `%n`, `{user}`, `{{strength}}`. Keine Umbenennung (`{name}` ≠ `{Name}`), keine Übersetzung (`{benutzer}`), nichts weglassen.
+* Jeder Platzhalter der Quelle steht genau so in der Übersetzung: `%s`, `%1$s`, `%n`, `{user}`, `{{strength}}`, `%@ `, `%LD `, `%LLD `, `%4$LD`, `%1$@`, `%1`, `%2`, `%3`, `%4`, `%5`, `%6`, `%N`, `%L1`, `%USERID%`, `%EMAIL%`, `|...|`, `&...;`, `\n\n`. Keine Umbenennung (`{name}` ≠ `{Name}`), keine Übersetzung (`{benutzer}`), nichts weglassen.
 * `%n` darf nur in der **Singularform** fehlen (`Eine Datei`). In der Pluralform bleibt es. Steht `%n` nicht in der Quelle, steht es auch nicht in der Übersetzung.
 * Leerzeichen um Platzhalter wie in der Quelle: `{count} aktiven`, nicht `{count}aktiven`. Ein angeklebtes Wort wird zur Laufzeit zu `5aktiven`.
 * Ausnahme: englischer Genitiv `{user}'s` ➡️ deutscher Genitiv `{user}s` ist richtig.
