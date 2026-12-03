@@ -79,6 +79,10 @@ CASES = [
     ("Or configure one from the templates", "Of configureer er een vanuit de sjablonen", "LET OP"),  # er één
     ("Or configure one from the templates", "Of configureer er één vanuit de sjablonen", "ok"),
     ("There is a file", "Er is een bestand", "ok"),
+    ("No permissions to promote sub-admins", "Geen rechten om sub-admins aan te stellen", "LET OP"),
+    ("Set log level", "Logniveau instellen", "LET OP"),
+    ("Set log level", "Logboekniveau instellen", "ok"),
+    ("Polling (live view)", "Pollen (live weergave)", "LET OP"),
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
     ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
