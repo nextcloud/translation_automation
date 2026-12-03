@@ -103,3 +103,24 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 | bind (LDAP) | bind (onvertaald): *Bind mislukt*, *anonieme bind* | LDAP-instellingen | verbinden | LDAP-vakterm voor aanmelden bij de directoryserver; beheerders kennen het zo | Bestaande vertaling; besluit vertaler | 03-12-2026 |
 | polling | automatisch vernieuwen (*Polling (live view)* → *Automatisch vernieuwen (live weergave)*) | Loglezer en vergelijkbare live weergaven | pollen, navragen | Zegt wat het doet; *pollen* is vaktaal | Besluit vertaler | 03-12-2026 |
 | headline (profielveld) | kopregel (*Your headline* → *Je kopregel*) | Persoonlijke info, profielpagina, LDAP-profielvelden | hoofdlijn, kop, koplijn | Eén korte regel bovenaan je profiel; zo heet het ook op het Nederlandse LinkedIn. *Hoofdlijn* betekent iets anders (de grote lijn) | Besluit vertaler | 03-12-2026 |
+
+## Blijft Engels (overzicht)
+
+Alleen een verwijzing: de reden en de bron staan in de rij of het uitgangspunt waar naar verwezen wordt.
+
+| Engels | Waar | Zie |
+|---|---|---|
+| Nextcloud, Talk, Deck, Collectives, Context Chat, Context Agent, MCP | Product- en merknamen | Uitgangspunt *App-namen*; rij *Collectives* |
+| Smart Picker | Functienaam met hoofdletters | Rij *Smart Picker* |
+| Nextcloud Hub (in releasenamen; het seizoen wordt wel vertaald) | Wat is nieuw | Rij *release names* |
+| prompt | AI | Rij *prompt (AI)* |
+| agent | AI | Rij *agent (AI)* |
+| tool / tools | AI | Rij *tool / tools* |
+| thread | Talk, chat, e-mail | Rij *thread* |
+| lobby | Talk | Rij *lobby* |
+| emoji | Overal | Rij *emoji* |
+| scopes | OpenID Connect | Rij *endpoint / scopes / identity provider* |
+| header (als HTTP-header) | Beheer, MCP-servers | Rij *header* |
+| share (alleen een SMB-netwerkshare) | Externe opslag | Rij *share / shares* |
+| bind | LDAP | Rij *bind (LDAP)* |
+| Placeholders, code, URL's, bestandsnamen, waarden die een app letterlijk leest (`true`, `false`, `always`, `Appointment` …) | Overal | Uitgangspunten over opmaak en code |
