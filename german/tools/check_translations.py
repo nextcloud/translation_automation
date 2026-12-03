@@ -163,7 +163,23 @@ def detect_variant(path: str) -> str | None:
 # Regeln
 # --------------------------------------------------------------------------
 
-_PLACEHOLDER = re.compile(r"%(?:\d+\$)?[sdfun]|\{[A-Za-z0-9_.-]+\}")
+# Platzhalter laut agent-guideline.md 1.4.1. Die Reihenfolge der Alternativen
+# zählt: %1$s ist ein printf-Platzhalter, nicht Qt-%1 plus "$s".
+_PH_PRINTF = r"%(?:\d+\$)?(?:(?:ll|l|LL|L)[dDuU]|[sdfun@])"  # %s %1$s %n %@ %1$@ %ld %LLD %4$LD
+_PH_QT = r"%L?[1-9](?![\d$])|%N"  # Qt: %1 … %9, %L1, %N
+_PH_BRACES = r"\{\{[A-Za-z0-9_.-]+\}\}|\{[A-Za-z0-9_.-]+\}"  # {{strength}} {user}
+_PLACEHOLDER = re.compile(
+    r"%[A-Z][A-Z0-9_]*%"  # %USERID% %EMAIL%
+    rf"|{_PH_PRINTF}|{_PH_QT}|{_PH_BRACES}"
+    r"|\|[A-Za-z0-9_.-]+\|"  # |...|
+    r"|&(?:[A-Za-z][A-Za-z0-9]*|#\d+|#[xX][0-9A-Fa-f]+);"  # &...; (HTML-Entitäten)
+    r"|\n\n|\\n\\n"  # Absatz: echt (aus PO-Escapes) oder als Text "\n\n"
+)
+
+
+def _placeholders(text: str) -> list[str]:
+    # URLs ausblenden, sonst wird z. B. %2F in einer URL als Qt-Platzhalter %2 gelesen.
+    return sorted(_PLACEHOLDER.findall(_URL.sub(" ", text)))
 
 # Begriffe, die laut Beschluss anders geschrieben werden (falsch -> richtig).
 TERMS = {
@@ -173,7 +189,9 @@ TERMS = {
 }
 
 
-_GLUED_PLACEHOLDER = re.compile(r"(%(?:\d+\$)?[sdfun]|\{[A-Za-z0-9_.-]+\})(?=[^\W\d_])")
+# Nur Platzhalter, die für Wörter oder Zahlen stehen. Entitäten wie &nbsp; und
+# %USERID% stehen oft direkt am Wort.
+_GLUED_PLACEHOLDER = re.compile(rf"({_PH_PRINTF}|{_PH_QT}|{_PH_BRACES})(?=[^\W\d_])")
 
 _DOUBLED_WORD = re.compile(r"\b([^\W\d_]+)\s+\1\b")
 _DOUBLED_WORD_ALLOWED = {"der", "die", "das", "den", "dem", "des", "sie", "Sie"}
@@ -207,7 +225,7 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     src, tgt = entry.source, entry.target
 
     # Regel 1 (readme): Platzhalter 1:1 übernehmen.
-    src_ph, tgt_ph = sorted(_PLACEHOLDER.findall(src)), sorted(_PLACEHOLDER.findall(tgt))
+    src_ph, tgt_ph = _placeholders(src), _placeholders(tgt)
     # %n darf in der Singularform fehlen ("eine Datei" für "%n file").
     if src_ph != tgt_ph and [p for p in src_ph if p != "%n"] != [p for p in tgt_ph if p != "%n"]:
         yield ERROR, "placeholder", f"Platzhalter weichen ab: Quelle {src_ph}, Übersetzung {tgt_ph}"

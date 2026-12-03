@@ -28,6 +28,57 @@ class RuleTests(unittest.TestCase):
         self.assertIn("placeholder", codes("Hello {user}", "Hallo {benutzer}"))
         self.assertNotIn("placeholder", codes("{a} and {b}", "{b} und {a}"))
 
+    def test_placeholder_ios(self):
+        self.assertIn("placeholder", codes("You are using %@ of %@", "Du verwendest %@ von"))
+        self.assertIn("placeholder", codes("%1$@ to %2$@", "%1$@ bis %2$s"))
+        self.assertNotIn("placeholder", codes("%1$@ to %2$@", "%2$@ bis %1$@"))
+        self.assertIn("placeholder", codes("%ld files", "%d Dateien"))
+        self.assertIn("placeholder", codes("%LLD items", "%LD Elemente"))
+        self.assertNotIn("placeholder", codes("%LLD items", "%LLD Elemente"))
+        self.assertIn("placeholder", codes("%4$LD left", "%4$D übrig"))
+        self.assertNotIn("placeholder", codes("%3$@ has %4$LD files", "%4$LD Dateien bei %3$@"))
+
+    def test_placeholder_qt(self):
+        self.assertIn("placeholder", codes("%1 of %2", "%1 von %3"))
+        self.assertNotIn("placeholder", codes("%1 of %2", "%2 von %1"))
+        self.assertIn("placeholder", codes("Syncing %1 files (%2 left)", "Synchronisiere %1 Dateien"))
+        self.assertNotIn("placeholder", codes("%4, %5 and %6", "%4, %5 und %6"))
+        self.assertIn("placeholder", codes("%L1 MB", "%1 MB"))
+        self.assertIn("placeholder", codes("%N files", "%n Dateien"))
+        self.assertNotIn("placeholder", codes("%N files", "%N Dateien"))
+        # %1$s ist ein printf-Platzhalter, kein Qt-%1
+        self.assertIn("placeholder", codes("%1$s of %2$s", "%1 von %2"))
+        # URL-kodierte Zeichen sind keine Platzhalter
+        self.assertNotIn("placeholder", codes("See https://example.com/a%2Fb", "Siehe https://example.com/a%2Fb"))
+        self.assertNotIn("placeholder", codes("Open https://example.com/?q=a%20b", "Öffne die Seite"))
+
+    def test_placeholder_tokens(self):
+        self.assertIn("placeholder", codes("Hello %USERID%", "Hallo %BENUTZER%"))
+        self.assertNotIn("placeholder", codes("Hello %USERID%", "Hallo %USERID%"))
+        self.assertIn("placeholder", codes("Sent to %EMAIL%", "An %EMAIL gesendet"))
+        self.assertNotIn("placeholder", codes("%USERID% (%EMAIL%)", "%EMAIL% (%USERID%)"))
+        self.assertIn("placeholder", codes("Click |link| to continue", "Klicke auf |Link|, um fortzufahren"))
+        self.assertNotIn("placeholder", codes("Click |link| to continue", "Klicke auf |link|, um fortzufahren"))
+        self.assertIn("placeholder", codes("Terms&nbsp;of&nbsp;use", "Nutzungsbedingungen"))
+        self.assertIn("placeholder", codes("A &amp; B", "A & B"))
+        self.assertNotIn("placeholder", codes("A &amp; B", "A &amp; B"))
+        self.assertNotIn("placeholder", codes("&#169; Nextcloud", "&#169; Nextcloud"))
+
+    def test_placeholder_paragraph_break(self):
+        self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens. Zweitens."))
+        self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens.\nZweitens."))
+        self.assertNotIn("placeholder", codes("First.\n\nSecond.", "Erstens.\n\nZweitens."))
+        self.assertIn("placeholder", codes("First.\\n\\nSecond.", "Erstens. Zweitens."))
+        self.assertNotIn("placeholder", codes("First.\\n\\nSecond.", "Erstens.\\n\\nZweitens."))
+
+    def test_placeholder_spacing_new_placeholders(self):
+        self.assertIn("placeholder-spacing", codes("%@ files", "%@Dateien"))
+        self.assertIn("placeholder-spacing", codes("%1 files", "%1Dateien"))
+        self.assertIn("placeholder-spacing", codes("%ld files", "%ldDateien"))
+        self.assertNotIn("placeholder-spacing", codes("%1 files", "%1 Dateien"))
+        self.assertNotIn("placeholder-spacing", codes("Terms&nbsp;of&nbsp;use", "Nutzungs&nbsp;bedingungen&nbsp;x"))
+        self.assertNotIn("placeholder-spacing", codes("Hello %USERID%", "Hallo %USERID%"))
+
     def test_nbsp_before_ellipsis(self):
         self.assertIn("nbsp-ellipsis", codes("Loading …", "Lade …"))
         self.assertNotIn("nbsp-ellipsis", codes("Loading …", f"Lade{NBSP}…"))
@@ -176,6 +227,21 @@ class ParserTests(unittest.TestCase):
             [(e.source, e.target, e.line) for e in entries],
             [("Loading …", "Lade …", 6), ("%n file", "%n Datei", 9), ("%n files", "%n Dateien", 9)],
         )
+
+    def test_parse_po_paragraph_break(self):
+        po = (
+            'msgid "First.\\n\\nSecond."\n'
+            'msgstr "Erstens. Zweitens."\n'
+            "\n"
+            'msgid "Third.\\n\\nFourth."\n'
+            'msgstr ""\n'
+            '"Drittens.\\n"\n'
+            '"\\n"\n'
+            '"Viertens."\n'
+        )
+        entries = ct.parse_po(po)
+        self.assertEqual([e.source for e in entries], ["First.\n\nSecond.", "Third.\n\nFourth."])
+        self.assertEqual([sorted(codes(e.source, e.target)) for e in entries], [["placeholder"], []])
 
     def test_parse_json(self):
         text = json.dumps(
