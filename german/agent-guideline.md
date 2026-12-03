@@ -103,6 +103,35 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
+#### 1.5.2 Eigennamen, Protokolle und Abkürzungen
+
+Eigennamen werden in der offiziellen Schreibweise übernommen, mit genau dieser Groß- und Kleinschreibung. Sie werden nicht übersetzt oder eingedeutscht, auch nicht in Zusammensetzungen mit Bindestrich (`Nextcloud-Installation`, `PeerTube-Videos`).
+
+| Falsch | Richtig |
+|---|---|
+| `WebDav`, `Webdav`, `webdav` | `WebDAV` |
+| `CalDav`, `Caldav`, `caldav` | `CalDAV` |
+| `CardDav`, `Carddav`, `carddav` | `CardDAV` |
+| `NextCloud`, `nextcloud` | `Nextcloud` |
+| `ownCLoud`, `Owncloud` | `ownCloud` |
+| `Github`, `Gitlab` | `GitHub`, `GitLab` |
+| `MacOS`, `IOS`, `Ios` | `macOS`, `iOS` |
+| `Sharepoint` | `SharePoint` |
+| `Peertube` | `PeerTube` |
+| `Libresign` | `LibreSign` |
+| `RoundCube` | `Roundcube` |
+| `ElasticSearch`, `Elastic Search` | `Elasticsearch` |
+| `OpenProjekt` | `OpenProject` (nicht eindeutschen) |
+| `Onlyoffice`, `OnlyOffice` | `ONLYOFFICE` |
+| `Javascript` | `JavaScript` |
+| `Postgresql`, `PostgreSql`, `Mysql`, `MariaDb` | `PostgreSQL`, `MySQL`, `MariaDB` |
+| `Youtube`, `Linkedin`, `Whatsapp` | `YouTube`, `LinkedIn`, `WhatsApp` |
+| `http`, `https`, `php`, `ldap` im Fließtext | `HTTP`, `HTTPS`, `PHP`, `LDAP` |
+
+* **Prüfen:** Jeden Eigennamen der Übersetzung mit der Quelle vergleichen. Bei unbekannten Namen gilt die Schreibweise auf der Website des Herstellers oder Projekts.
+* **Ausnahme Code und Technik:** In Befehlen, Pfaden, URLs, Dateinamen, App-IDs und Link-Protokollen bleibt die Schreibweise der Quelle, auch in Kleinbuchstaben: `php occ`, `/.well-known/caldav`, `zuliprc`, `web+nextcloudreddit`. Solche Bezeichner werden nicht verändert, auch keine Leerzeichen einfügen (`"web+nextcloudreddit"-Links`, nicht `"web + nextcloudreddit" -Links`).
+* **Fehler in der Quelle:** Ist der Name schon in der Quelle falsch geschrieben (z. B. `CalDav`, `Sharepoint`), verwendet die Übersetzung die richtige Schreibweise. Der Agent meldet den Fehler in der Quelle, damit er im Quellcode korrigiert wird.
+
 ### 1.6. Bestehende Übersetzungen korrigieren
 
 1. **Aktuelle Fassung laden.** Berichte und Listen veralten: Vor jeder Änderung die aktuelle Übersetzung von Transifex holen. Ist ein Fehler schon behoben oder der Text inzwischen anders, wird nichts geändert.
