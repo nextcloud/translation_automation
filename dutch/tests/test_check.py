@@ -73,6 +73,9 @@ CASES = [
     ("Log in with QR code", "Inloggen met QR-code", "ok"),
     ("Deploy daemon", "Uitrol-daemon", "LET OP"),                                 # uitroldaemon
     ("Deploy daemon", "Uitroldaemon", "ok"),
+    ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
+    ("Two-Factor WebAuthn", "Twee-factor WebAuthn", "LET OP"),
+    ("Choose a second factor for authentication:", "Kies een tweede factor voor authenticatie:", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),

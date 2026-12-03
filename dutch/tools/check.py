@@ -87,7 +87,7 @@ WARN_NL = [
     (re.compile(r"\bregionale instelling(en)?\b", re.I), "locale → landinstelling"),
     (re.compile(r"\b(eerste|laatste) (login|aanmelding)\b", re.I), "login (moment) → ingelogd"),
     (re.compile(r"\bbruteforce[- ]?(begrenzing|begrensd)|\bafgeremd\b", re.I), "throttle → vertraagd/vertraging"),
-    (re.compile(r"\btwee(traps|de[- ]factor)[- ]?(authenticatie|verificatie)|\btweetraps\w*", re.I),
+    (re.compile(r"\btwee[- ]?factor\w*|\btweede[- ]factor[- ]?(authenticatie|verificatie)|\btweetraps\w*", re.I),
      "two-factor authentication → tweestapsverificatie"),
     (re.compile(r"^admin$|\badmins?\b(?!-)", re.I), "admin → beheerder"),
     (re.compile(r"\bupdaten\b|\bgeüpdatet\b", re.I), "update → bijwerken (Microsoft-terminologie)"),
