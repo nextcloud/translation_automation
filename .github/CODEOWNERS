@@ -1,0 +1,5 @@
+# Default: everything needs approval from the maintainers
+*            @rakekniven
+
+# Dutch folder: bramstoel may approve
+/dutch/      @bramstoel @rakekniven
