@@ -235,5 +235,95 @@
    "samenstelling"
   ],
   "reden": "\"je Nextcloud\" is geen samenstelling."
+ },
+ "This stream will show events like additions, changes & shares": {
+  "negeer": [
+   "event (agenda)"
+  ],
+  "reden": "Gebeurtenissen in de activiteitenstroom, geen agenda-afspraken."
+ },
+ "{relative}% used": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "Geen printf-string: '% g' in '% gebruikt' is gewone tekst na {relative}%."
+ },
+ "shared by %s": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Staat als losse regel in de kop van een openbare deling: hoofdletter aan het begin."
+ },
+ "email@example.com": {
+  "negeer": [
+   "e-mailadres"
+  ],
+  "reden": "Voorbeeldadres in een invoerveld: vertaald naar naam@voorbeeld.nl (besluit vertaler 01-12-2026)."
+ },
+ "Virgin Islands, U.S.": {
+  "negeer": [
+   "eindteken"
+  ],
+  "reden": "De punt hoort bij de afkorting U.S.; in het Nederlands geen afkorting."
+ },
+ "# Welcome to Nextcloud Talk\n\nNextcloud Talk is a private and powerful messaging app that integrates with Nextcloud. Chat in private or group conversations, collaborate over voice and video calls, organize webinars and events, customize your conversations and more.": {
+  "negeer": [
+   "event (agenda)"
+  ],
+  "reden": "Events zijn hier evenementen (webinars), geen agenda-afspraken."
+ },
+ "Text variables can be used to evaluate a date value.<br>For example %today% can be used to highlight the data of today.<br>Operator and value are not relevant in this case.": {
+  "negeer": [
+   "placeholder: mist"
+  ],
+  "reden": "'%today% can' is geen printf-placeholder: %today% is een tekstvariabele van Analytics die ongewijzigd blijft."
+ },
+ "Open \"%s\"": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Vertaling begint met de placeholder: '\"%s\" openen'."
+ },
+ "The ``serverid`` parameter is not configured. By default, Nextcloud uses a fallback based on the server hostname. The fallback is safe for a standalone setup.However, if you are running Nextcloud on multiple servers, you plan to expand your setup in the future, or simply want to suppress this message, you should explicitly set a unique integer ``serverid`` (0–1023) for each server. ": {
+  "negeer": [
+   "code tussen backticks"
+  ],
+  "reden": "Dubbele backticks (``serverid``): check.py ziet de tekst tussen de twee codestukken als code. Alleen ``serverid`` is code en blijft gelijk."
+ },
+ "Created \"{name}\"": {
+  "negeer": [
+   "beginhoofdletter"
+  ],
+  "reden": "Vertaling begint met de placeholder tussen aanhalingstekens."
+ },
+ "{complete} % completed": {
+  "negeer": [
+   "placeholder: mist"
+  ],
+  "reden": "'% completed' is geen printf-placeholder; het procentteken hoort bij het getal."
+ },
+ "{percent} % completed": {
+  "negeer": [
+   "placeholder: mist"
+  ],
+  "reden": "'% completed' is geen printf-placeholder; het procentteken hoort bij het getal."
+ },
+ "## 🎨 Format texts to create rich messages\n\nIn Nextcloud Talk, you can use Markdown syntax to format your messages. For example, apply **bold** or *italic* formatting, or `highlight texts as code`. You can even create tables and add headings to your text.\n\nNeed to fix a typo or change formatting? Edit your message by clicking \"Edit message\" in the message menu.": {
+  "negeer": [
+   "code tussen backticks"
+  ],
+  "reden": "`highlight texts as code` is een voorbeeld van opmaak, geen code: de tekst wordt vertaald (`markeer tekst als code`)."
+ },
+ "When this URL is specified, visitors will be redirected there after confirming their email address. A base64-encoded query parameter, \"d=...\", containing a JSON object with relevant data, will be added to the URL.": {
+  "negeer": [
+   "beletselteken"
+  ],
+  "reden": "\"d=...\" is een voorbeeld van een queryparameter (code), geen beletselteken."
+ },
+ "When this option is selected, the \"... action needed\" validation email will NOT be sent to the attendee. Instead, the \"... Appointment is confirmed\" message will be sent right away, and the \"All done\" page will be shown when the form is submitted.": {
+  "negeer": [
+   "beletselteken"
+  ],
+  "reden": "\"... action needed\" en \"... Appointment is confirmed\" citeren e-mailonderwerpen die zo beginnen; de bron gebruikt drie punten."
  }
 }

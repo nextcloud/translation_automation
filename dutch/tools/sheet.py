@@ -3,6 +3,7 @@
     python tools/sheet.py write <proposals.json> <blad.xlsx> [--prev <vorige proposals.json>]
         met --prev: rijen waarvan voorstel of toelichting is gewijzigd t.o.v. de vorige versie komen bovenaan,
         groen gemarkeerd, met de oude tekst in de kolom "Gewijzigd t.o.v. vorige versie".
+    Rijen met "alleen reviewen" in de groep (ongewijzigd voorgelegd) krijgen een paarse markering.
     python tools/sheet.py write <proposals.json> <blad.xlsx> --correctie
         correctieblad: "Huidig Nederlands" staat direct na "Engels" (het is de tekst die verandert).
     python tools/sheet.py read  <blad.xlsx> <proposals.json>   # neemt jouw correcties over in proposals.json
@@ -23,6 +24,8 @@ COLS = [  # (kop, veld, breedte) — volgorde op verzoek van de vertaler (30-11-
     ("Toelichting (wordt opmerking op Transifex)", "note", 45),
     ("Groep", "group", 14),
     ("Controle", "check", 14),
+    # spaarzaam gebruikt (vertaler, 01-12-2026): alleen waar de betekenis zonder context makkelijk misgaat
+    ("Goed lezen", "read_carefully", 30),
     ("Gewijzigd t.o.v. vorige versie", "changed", 40),
     ("Vraag aan vertaler (intern)", "question", 40),
     ("Duits (de)", "de", 40),
@@ -34,6 +37,8 @@ FIELDS = [f for _, f, _ in COLS]
 YELLOW = PatternFill("solid", fgColor="FFF2B2")
 QUESTION = PatternFill("solid", fgColor="F8CBAD")
 CHANGED = PatternFill("solid", fgColor="C6EFCE")
+READ = PatternFill("solid", fgColor="DDEBF7")
+REVIEW = PatternFill("solid", fgColor="E4DFEC")  # paars: ongewijzigd, alleen reviewen
 
 
 def _text(v):
@@ -101,6 +106,13 @@ def write(proposals, xlsx, prev=None, correction=False):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
         row[FIELDS.index("proposed")].fill = YELLOW
+        if "alleen reviewen" in (row[FIELDS.index("group")].value or ""):
+            for f in ("nr", "source", "current", "group"):
+                if f in FIELDS:
+                    row[FIELDS.index(f)].fill = REVIEW
+        rc = row[FIELDS.index("read_carefully")]
+        if rc.value:
+            rc.fill = READ
         q = row[FIELDS.index("question")]
         if q.value:
             row[0].fill = q.fill = QUESTION

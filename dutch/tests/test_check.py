@@ -49,6 +49,28 @@ CASES = [
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
+    ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
+    ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
+    ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
+    ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding
+    ("Show all locations", "Toon alle locaties", "LET OP"),                       # knop in gebiedende wijs
+    ("Show all locations", "Alle locaties weergeven", "ok"),
+    ("Help & privacy", "Help & privacy", "LET OP"),                              # & → en
+    ("Help & privacy", "Help en privacy", "ok"),
+    ("Encryption", "Encryptie", "LET OP"),                                        # encryption → versleuteling
+    ("Encrypted files", "Versleutelde bestanden", "ok"),
+    ("App password", "App-wachtwoord", "LET OP"),                                # app-samenstelling aaneen
+    ("App password", "Appwachtwoord", "ok"),
+    ("AI tasks", "AI taken", "LET OP"),                                            # AI-… met koppelteken
+    ("AI tasks", "AI-taken", "ok"),
+    ("Server-side encryption", "Server-side versleuteling", "LET OP"),            # aan serverzijde
+    ("Server-side encryption", "Versleuteling aan serverzijde", "ok"),
+    ("Account provisioning", "Account provisie", "LET OP"),                      # provisioning → inrichten
+    ("Account provisioning", "Accounts inrichten", "ok"),
+    ("{temperature} {unit} rain", "{temperature}{unit} regen", "ERROR"),             # spatie tussen placeholders
+    ("{temperature} {unit} rain", "{temperature} {unit} regen", "ok"),
+    ("Log in with QR code", "Inloggen met QR code", "LET OP"),                      # QR-code
+    ("Log in with QR code", "Inloggen met QR-code", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),

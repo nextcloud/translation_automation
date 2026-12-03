@@ -45,7 +45,14 @@ ERRORS_NL = [
 ]
 WARN_NL = [
     (re.compile(r"\b[Tt]ags?\b"), "tag → label (behalve HTML-/Git-tags)"),
-    (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling"),
+    (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
+    (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
+    (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"\b(QR|PDF|URL|IP|CSV|PNG|JPG|HTML|SMS|LDAP|SSL|TLS) (code|codes|bestand|bestanden|adres|adressen|sleutel|link|links|bericht|berichten|formaat|document|documenten|certificaat|server|verbinding)\b"), "afkorting + woord: koppelteken (QR-code)"),
+    (re.compile(r"provisi\w*|\b(ge)?(de)?provision\w*", re.I), "provisioning → inrichten / inrichting"),
+    (re.compile(r"\b(server|client)[- ]side\b|\bfull[- ]disk\b", re.I), "server-side → aan serverzijde; full-disk → volledige schijf…"),
+    (re.compile(r"\b[Aa]pp-[a-z]"), "app-samenstelling aaneen (appwachtwoord)"),
+    (re.compile(r"\bAI(?=[a-z])|\bAI (apps?|taken|taak|functies?|functionaliteit|modellen?|providers?|integraties?|chat|tekst|afbeeldingen?)\b"), "afkorting + woord: AI-… met koppelteken"),
     (re.compile(r"\b[Ll]ogin(naam)?\b|\binlognaam\b"), "Login (zn.) → gebruikersnaam"),
     (re.compile(r"\b([Ii]nput|[Oo]utput)\b"), "input/output → invoer/uitvoer"),
     (re.compile(r"a\.u\.b\.|\balsjeblieft\b|\balstublieft\b", re.I), "please: weglaten of herschrijven"),
@@ -62,12 +69,19 @@ WARN_NL = [
     (re.compile(r"\bmoderatoren\b", re.I), "moderator → meervoud moderators"),
     (re.compile(r"\b(klonen|kloon|gekloond)\b", re.I), "clone → dupliceren"),
     (re.compile(r"\w*kalender\w*", re.I), "calendar → agenda"),
-    (re.compile(r"\b(gebeurtenis\w*|evenement\w*)", re.I), "event (agenda) → afspraak"),
+    (re.compile(r"\b(gebeurtenis\w*|evenement\w*)", re.I), "event: agenda → afspraak; festival e.d. → evenement; systeem/Flow → gebeurtenis"),
     (re.compile(r"\b(genodigde\w*|aanwezigen)\b", re.I), "attendee → deelnemer"),
     (re.compile(r"\bkamer(s|naam|type)?\b", re.I), "room → ruimte"),
     (re.compile(r"\b(embed|insluit)[- ]?code\b", re.I), "embed code → invoegcode"),
     (re.compile(r"\brijke tekst\b", re.I), "rich text → opgemaakte tekst"),
     (re.compile(r"\b(ge)?(sluimer\w*|snooze\w*|gesnoozed)", re.I), "snooze → uitstellen"),
+    (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
+    (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
+    (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
+    (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
+    (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
+    (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
+    (re.compile(r"\bmarkering(en)?\b", re.I), "tag → label"),
     (re.compile(r"\bremote[- ]?adres\w*", re.I), "remote address → extern adres"),
     (re.compile(r"\bregionale instelling(en)?\b", re.I), "locale → landinstelling"),
     (re.compile(r"\b(eerste|laatste) (login|aanmelding)\b", re.I), "login (moment) → ingelogd"),
@@ -109,8 +123,13 @@ def _diff(name, a, b):
     return f"{name}: " + ", ".join(parts)
 
 
+DOCS_LANG = re.compile(r"(docs\.nextcloud\.com/server/[^/\s]+/(?:user|admin)_manual/)(?:en|nl)/")
+
+
 def check_pair(src, tr):
     errs, warns = [], []
+    # Beslissing vertaler 01-12-2026: links naar de Nextcloud-handleiding mogen naar de Nederlandse versie (/nl/)
+    src, tr = DOCS_LANG.sub(r"\1nl/", src), DOCS_LANG.sub(r"\1nl/", tr)
     for name, rx in (("placeholder", PLACEHOLDER), ("code tussen backticks", BACKTICK),
                      ("HTML-entiteit", ENTITY), ("URL", URL), ("e-mailadres", EMAIL),
                      ("escape-teken", LITERAL_ESCAPE), ("vet (**/__)", MD_BOLD), ("cursief (*/_)", MD_ITALIC),
@@ -121,6 +140,15 @@ def check_pair(src, tr):
     d = _diff("link-doel", _multiset(MD_LINK_TARGET, src, 1), _multiset(MD_LINK_TARGET, tr, 1))
     if d:
         errs.append(d)
+    # Witruimte tussen twee placeholders die in de bron naast elkaar staan (bv. "{temperature} {unit}")
+    for m in re.finditer(r"(?=(" + PLACEHOLDER.pattern + r")(\s*)(" + PLACEHOLDER.pattern + r"))", src):
+        p1, p2 = m.group(1), m.groups()[-1]
+        sep = src[m.start() + len(p1):].split(p2, 1)[0]
+        if sep.strip():
+            continue
+        t = re.search(re.escape(p1) + r"(\s*)" + re.escape(p2), tr)
+        if t and t.group(1) != sep:
+            errs.append(f"witruimte tussen {p1} en {p2} wijkt af van de bron")
     if _html_sig(src) != _html_sig(tr):
         errs.append("HTML-tags wijken af (tags, href/src/class of zelfsluitend)")
 
@@ -167,7 +195,30 @@ def check_pair(src, tr):
     for rx, msg in WARN_NL:
         if rx.search(plain):
             warns.append(msg)
+    if is_imperative_button(src, tr):
+        warns.append("knop/label in gebiedende wijs: infinitief gebruiken")
     return errs, warns
+
+
+# Gebiedende wijs als eerste woord van een korte knop/label (geen instructie in lopende tekst)
+IMP_NL = re.compile(
+    r"(Toon|Verberg|Bewerk|Verwijder|Hernoem|Verplaats|Kies|Selecteer|Sorteer|Deel|Draai|Bewaar|Download|"
+    r"Upload|Zoek|Maak|Voeg|Open|Sluit|Kopieer|Annuleer|Stel|Ga|Zet|Herstel|Wis|Laad|Bekijk|Start|Stop|"
+    r"Markeer|Pas|Vernieuw|Ververs|Creëer|Wijzig|Sla|Leeg|Schakel|Activeer|Deactiveer|Genereer|Vertaal|"
+    r"Beheer|Exporteer|Importeer|Registreer|Verstuur|Verzend|Stuur|Plan|Beantwoord|Speel|Pauzeer|Spiegel|"
+    r"Hef|Verlaat|Word|Koppel|Ontkoppel|Blokkeer|Deblokkeer|Archiveer|Dupliceer|Vergroot|Verklein|Verberg|"
+    r"Bevestig|Probeer|Verbind|Accepteer|Weiger|Neem|Geef|Meld|Vind|Kopieer|Plak|Knip|Print|Druk)\b")
+IMP_EN = re.compile(r"[A-Z][a-z]+\b")
+
+
+def is_imperative_button(src, tr):
+    """Kort label (≤ 60 tekens, geen zin): bron begint met een werkwoord, vertaling met een gebiedende wijs."""
+    s, t = src.strip(), tr.strip()
+    if not t or len(s) > 60 or "\n" in s or s.endswith((".", "?", "!", ":")):
+        return False
+    if re.search(r",| to | so | if | om | zodat | als | die | dat ", t):
+        return False  # waarschijnlijk een instructie in lopende tekst
+    return bool(IMP_NL.match(t) and IMP_EN.match(s))
 
 
 def _length(src, tr, limit):
