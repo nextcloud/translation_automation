@@ -163,8 +163,12 @@ def patch_translations(items):
     Geeft per id 'ok' of een foutmelding terug. Zet nooit proofread, nooit reviewed=False.
     """
     results = {}
-    for i in range(0, len(items), 100):
-        chunk = items[i:i + 100]
+    # Transifex weigert een bulk-PATCH met strings uit verschillende resources (HTTP 409); daarom per resource bundelen.
+    per_res = {}
+    for it in items:
+        per_res.setdefault(it[0].split(":s:")[0], []).append(it)
+    chunks = [lst[i:i + 100] for lst in per_res.values() for i in range(0, len(lst), 100)]
+    for chunk in chunks:
         body = {"data": [_patch_obj(tid, strings, reviewed) for tid, strings, reviewed in chunk]}
         try:
             _request("PATCH", _url("/resource_translations"), body,
@@ -174,6 +178,7 @@ def patch_translations(items):
         except TxError as e:
             if e.status != 409:
                 raise
+            print(f"  bulk geweigerd (409) voor {len(chunk)} rijen; één voor één", file=sys.stderr)
             for tid, strings, reviewed in chunk:
                 try:
                     _request("PATCH", _url("/resource_translations/" + urllib.parse.quote(tid, safe="")),

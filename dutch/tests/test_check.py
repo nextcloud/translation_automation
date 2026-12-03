@@ -71,6 +71,31 @@ CASES = [
     ("{temperature} {unit} rain", "{temperature} {unit} regen", "ok"),
     ("Log in with QR code", "Inloggen met QR code", "LET OP"),                      # QR-code
     ("Log in with QR code", "Inloggen met QR-code", "ok"),
+    ("Deploy daemon", "Uitrol-daemon", "LET OP"),                                 # uitroldaemon
+    ("Deploy daemon", "Uitroldaemon", "ok"),
+    ("Enforce two-factor authentication", "Tweestapsverificatie afdwingen", "LET OP"),  # verplichten
+    ("Enforce two-factor authentication", "Tweestapsverificatie verplichten", "ok"),
+    ("Install and force enable", "Installeren en geforceerd inschakelen", "ok"),     # force enable ≠ enforce
+    ("Or configure one from the templates", "Of configureer er een vanuit de sjablonen", "LET OP"),  # er één
+    ("Or configure one from the templates", "Of configureer er één vanuit de sjablonen", "ok"),
+    ("There is a file", "Er is een bestand", "ok"),
+    ("No permissions to promote sub-admins", "Geen rechten om sub-admins aan te stellen", "LET OP"),
+    ("Set log level", "Logniveau instellen", "LET OP"),
+    ("Set log level", "Logboekniveau instellen", "ok"),
+    ("Polling (live view)", "Pollen (live weergave)", "LET OP"),
+    ("Your headline", "Jouw hoofdlijn", "LET OP"),                                   # kopregel
+    ("Your headline", "Je kopregel", "ok"),
+    ("Open Team folder", "Open Team map", "LET OP"),                              # teammap
+    ("Open Team folder", "Teammap openen", "ok"),
+    ("Pagination of group folders", "Paginering van groepsmappen", "LET OP"),
+    ("Set up the root helper", "Root helper instellen", "LET OP"),
+    ("Set up the root helper", "Hulpscript instellen", "LET OP"),
+    ("Set up the root helper", "Root-hulpscript instellen", "ok"),
+    ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
+    ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
+    ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
+    ("Two-Factor WebAuthn", "Twee-factor WebAuthn", "LET OP"),
+    ("Choose a second factor for authentication:", "Kies een tweede factor voor authenticatie:", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
