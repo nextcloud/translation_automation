@@ -14,7 +14,7 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EXT = (".php", ".vue", ".js", ".ts", ".xml")
+EXT = (".php", ".vue", ".js", ".ts", ".xml", ".py", ".html")
 
 
 def _read_dir(base, subdirs):
@@ -61,7 +61,8 @@ def _read_ref(repo, ref, subdirs):
 
 
 def _norm(text):
-    return text + "\n" + text.replace("\\n", "\n").replace('\\"', '"').replace("\\'", "'").replace("\\u2026", "…")
+    return (text + "\n" + text.replace("\\n", "\n").replace("\\t", "\t").replace('\\"', '"')
+            .replace("\\'", "'").replace("\\u2026", "…"))
 
 
 def _key(source):
