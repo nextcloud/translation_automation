@@ -76,6 +76,9 @@ CASES = [
     ("Enforce two-factor authentication", "Tweestapsverificatie afdwingen", "LET OP"),  # verplichten
     ("Enforce two-factor authentication", "Tweestapsverificatie verplichten", "ok"),
     ("Install and force enable", "Installeren en geforceerd inschakelen", "ok"),     # force enable ≠ enforce
+    ("Or configure one from the templates", "Of configureer er een vanuit de sjablonen", "LET OP"),  # er één
+    ("Or configure one from the templates", "Of configureer er één vanuit de sjablonen", "ok"),
+    ("There is a file", "Er is een bestand", "ok"),
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
     ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie

@@ -48,6 +48,7 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"\ber een(?=\s+(van|vanuit|uit|aan|voor|in|toe|bij)\b|[.,!?]|$)"), "telwoord: er één (Taalunie: accenten bij verwarring met het lidwoord)"),
     (re.compile(r"\bHub \d+ (Summer|Spring|Fall|Autumn)\b"), "releasenaam: seizoen vertalen (Zomer/Winter/Lente/Herfst)"),
     (re.compile(r"\b(af(ge)?dwing\w*|afgedwongen)\b|\b(geforceerd|forceren|forceer\w*)\b(?!\s+(ingeschakeld|inschakelen|activer))", re.I),
      "enforce (beleid) → verplicht / verplichten; force enable → geforceerd inschakelen"),
