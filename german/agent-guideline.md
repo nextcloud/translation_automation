@@ -35,7 +35,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 ### 1.4. Harte Regeln (Fehler blockieren die Übernahme)
 
 #### 1.4.1 Platzhalter
-* Jeder Platzhalter der Quelle steht genau so in der Übersetzung: `%s`, `%1$s`, `%n`, `{user}`, `{{strength}}`. Keine Umbenennung (`{name}` ≠ `{Name}`), keine Übersetzung (`{benutzer}`), nichts weglassen.
+* Jeder Platzhalter der Quelle steht genau so in der Übersetzung: `%s`, `%1$s`, `%n`, `{user}`, `{{strength}}`, `%@ `, `%LD `, `%LLD `, `%4$LD`, `%1$@`, `%1`, `%2`, `%3`, `%4`, `%5`, `%6`, `%N`, `%L1`, `%USERID%`, `%EMAIL%`, `|...|`, `&...;`, `\n\n`. Keine Umbenennung (`{name}` ≠ `{Name}`), keine Übersetzung (`{benutzer}`), nichts weglassen.
 * `%n` darf nur in der **Singularform** fehlen (`Eine Datei`). In der Pluralform bleibt es. Steht `%n` nicht in der Quelle, steht es auch nicht in der Übersetzung.
 * Leerzeichen um Platzhalter wie in der Quelle: `{count} aktiven`, nicht `{count}aktiven`. Ein angeklebtes Wort wird zur Laufzeit zu `5aktiven`.
 * Ausnahme: englischer Genitiv `{user}'s` ➡️ deutscher Genitiv `{user}s` ist richtig.
@@ -57,7 +57,9 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 #### 1.4.4 Beschlossene Regeln
 
 * `Achtung` statt `Warnung`, `einrichten` statt `konfigurieren` (außer beim technischen Vorgang), keine Füllwörter wie `wirklich` oder `erfolgreich`, die nicht in der Quelle stehen.
-* `Administration` statt `Administrator`/`Administratorin`, für ein einzelnes Konto `Administrationskonto`. `Benutzer` statt `Nutzer` und nicht `Benutzende`, aber nur für Nextcloud-Konten: `Privatnutzer`, `Mastodon-Konten`. Ausnahme: "guest user" in Talk ist immer `Gastbenutzer`, auch ohne Nextcloud-Konto.
+* `Administration` statt `Administrator`/`Administratorin`, für ein einzelnes Konto `Administrationskonto`.
+* `Benutzer` statt `Nutzer` und nicht `Benutzende`, aber nur für Nextcloud-Konten: `Privatnutzer`, `Mastodon-Konten`. Ausnahme: "guest user" in Talk ist immer `Gastbenutzer`, auch ohne Nextcloud-Konto.
+* `Moderation` statt `Moderator`/`Moderatorin`,
 * `Gruppenordner` für "group folder" und `Team-Ordner` für "Team folder": zwei verschiedene Dinge.
 * `%n-mal`, `3-mal` statt `%n Mal`.
 * Ein Bindestrich wird immer dann verwendet, wenn er das Wort schneller und besser erfassbar macht.
