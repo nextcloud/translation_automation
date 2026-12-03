@@ -48,7 +48,7 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
-    (re.compile(r"\broot[- ]?helper|\bafstemtip\w*|\btuning\b", re.I), "root helper → hulpscript; tuning hint → optimalisatietip"),
+    (re.compile(r"(?<![Rr]oot-)\b[Hh]ulpscript|\broot[- ]?helper|\bafstemtip\w*|\btuning\b", re.I), "root helper → root-hulpscript; tuning hint → optimalisatietip"),
     (re.compile(r"\bpaginering\b", re.I), "pagination → paginanavigatie"),
     (re.compile(r"\b(groepmap\w*|team[- ]map\w*)", re.I), "group folder → groepsmap; team folder → teammap (aaneen)"),
     (re.compile(r"\b(hoofdlijn|koplijn)\w*", re.I), "headline (profiel) → kopregel"),
