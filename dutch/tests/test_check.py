@@ -88,6 +88,8 @@ CASES = [
     ("Open Team folder", "Open Team map", "LET OP"),                              # teammap
     ("Open Team folder", "Teammap openen", "ok"),
     ("Pagination of group folders", "Paginering van groepsmappen", "LET OP"),
+    ("Set up the root helper", "Root helper instellen", "LET OP"),
+    ("Set up the root helper", "Hulpscript instellen", "ok"),
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
     ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
