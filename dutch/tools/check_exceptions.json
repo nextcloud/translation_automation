@@ -325,5 +325,17 @@
    "beletselteken"
   ],
   "reden": "\"... action needed\" en \"... Appointment is confirmed\" citeren e-mailonderwerpen die zo beginnen; de bron gebruikt drie punten."
+ },
+ "{0}% of your subscription quota": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "'% o' in '{0}% of' is geen printf-placeholder maar een procentteken gevolgd door 'of'; de vertaling heeft '{0}% van'."
+ },
+ "{0}% of all users": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "'% o' in '{0}% of' is geen printf-placeholder maar een procentteken gevolgd door 'of'; de vertaling heeft '{0}% van'."
  }
 }
