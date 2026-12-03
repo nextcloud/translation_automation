@@ -71,6 +71,8 @@ CASES = [
     ("{temperature} {unit} rain", "{temperature} {unit} regen", "ok"),
     ("Log in with QR code", "Inloggen met QR code", "LET OP"),                      # QR-code
     ("Log in with QR code", "Inloggen met QR-code", "ok"),
+    ("Deploy daemon", "Uitrol-daemon", "LET OP"),                                 # uitroldaemon
+    ("Deploy daemon", "Uitroldaemon", "ok"),
 ]
 PLURAL = [
     ({"one": "%n file", "other": "%n files"}, {"one": "%n bestand", "other": "%n bestanden"}, "ok"),
