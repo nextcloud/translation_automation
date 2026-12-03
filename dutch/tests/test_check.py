@@ -83,6 +83,8 @@ CASES = [
     ("Set log level", "Logniveau instellen", "LET OP"),
     ("Set log level", "Logboekniveau instellen", "ok"),
     ("Polling (live view)", "Pollen (live weergave)", "LET OP"),
+    ("Your headline", "Jouw hoofdlijn", "LET OP"),                                   # kopregel
+    ("Your headline", "Je kopregel", "ok"),
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Summer!", "LET OP"),  # seizoen vertalen
     ("Meet Nextcloud Hub 26 Summer!", "Maak kennis met Nextcloud Hub 26 Zomer!", "ok"),
     ("Two-factor authentication", "Tweefactor authenticatie", "LET OP"),        # tweestapsverificatie
