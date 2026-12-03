@@ -48,6 +48,7 @@ WARN_NL = [
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),
+    (re.compile(r"\b(af(ge)?dwing\w*|afgedwongen|(ge)?forceer\w*|forceren)\b", re.I), "enforce → verplicht / verplichten"),
     (re.compile(r"\b[Dd]eploy[- ]?[Dd]aemon|\b[Uu]itrol-[Dd]aemon|\b[Dd]eploy[- ](test|opties|configuratie|methode)"), "deploy daemon → uitroldaemon; deploy → uitrol"),
     (re.compile(r"\b(QR|PDF|URL|IP|CSV|PNG|JPG|HTML|SMS|LDAP|SSL|TLS) (code|codes|bestand|bestanden|adres|adressen|sleutel|link|links|bericht|berichten|formaat|document|documenten|certificaat|server|verbinding)\b"), "afkorting + woord: koppelteken (QR-code)"),
     (re.compile(r"provisi\w*|\b(ge)?(de)?provision\w*", re.I), "provisioning → inrichten / inrichting"),
