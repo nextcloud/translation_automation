@@ -108,7 +108,6 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 | root helper (serverinfo) | hulpscript (*Root helper* → *Hulpscript*, *Set up the root helper* → *Hulpscript instellen*) | Monitoren (serverinfo) | root helper, roothelper | Het is een kort shellscript dat root uitvoert; *hulpscript* zegt wat het is | Besluit vertaler | 03-12-2026 |
 | package lists (Linux) | pakketlijsten | Monitoren (serverinfo), updates van het besturingssysteem | pakketinformatie, softwarelijsten | Vakterm die beheerders kennen; andere talen vertalen ook letterlijk (*Paketliste*, *listes de paquets*, *pakkelister*) | Nextcloud de/fr/da/sv; besluit vertaler | 03-12-2026 |
 | tuning hint | optimalisatietip | Databasecontroles (serverinfo) | afstemtip, tuning | Gewoon Nederlands; andere talen kiezen ook *optimalisatie* (*Optimierungshinweise*, *conseil d'optimisation*) | Nextcloud de/fr/da; besluit vertaler | 03-12-2026 |
-| Monitoring (app-naam serverinfo) | Monitoren | App-menu, beheerinstellingen | Monitoring | Bestaande vertaling van de app-naam; volgt het uitgangspunt *App-namen* | Bestaande vertaling; besluit vertaler | 03-12-2026 |
 
 ## Blijft Engels (overzicht)
 
