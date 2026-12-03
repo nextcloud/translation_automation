@@ -337,5 +337,17 @@
    "placeholder"
   ],
   "reden": "'% o' in '{0}% of' is geen printf-placeholder maar een procentteken gevolgd door 'of'; de vertaling heeft '{0}% van'."
+ },
+ "This application enables people to restore files that were deleted from the system. It displays a list of deleted files in the web interface, and has options to restore those deleted files back to the people file directories or remove them permanently from the system. Restoring a file also restores related file versions, if the versions application is enabled. When a file is deleted from a share, it can be restored in the same manner, though it is no longer shared. By default, these files remain in the trash bin for 30 days.\nTo prevent an account from running out of disk space, the Deleted files app will not utilize more than 50% of the currently available free quota for deleted files. If the deleted files exceed this limit, the app deletes the oldest files until it gets below this limit. More information is available in the Deleted Files documentation.": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "'50% of' bevat geen printf-placeholder; '% o' is een procentteken gevolgd door 'of'."
+ },
+ "This application automatically maintains older versions of files that are changed. When enabled, a hidden versions folder is provisioned in every user's directory and is used to store old file versions. A user can revert to an older version through the web interface at any time, with the replaced file becoming a version. The app automatically manages the versions folder to ensure the account does not run out of Quota because of versions.\n\t\tIn addition to the expiry of versions, the versions app makes certain never to use more than 50% of the account's currently available free space. If stored versions exceed this limit, the app will delete the oldest versions first until it meets this limit. More information is available in the Versions documentation.": {
+  "negeer": [
+   "placeholder"
+  ],
+  "reden": "'50% of' bevat geen printf-placeholder; '% o' is een procentteken gevolgd door 'of'."
  }
 }
