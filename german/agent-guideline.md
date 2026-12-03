@@ -119,7 +119,6 @@ Eigennamen werden in der offiziellen Schreibweise übernommen, mit genau dieser 
 | `Sharepoint` | `SharePoint` |
 | `Peertube` | `PeerTube` |
 | `Libresign` | `LibreSign` |
-| `RoundCube` | `Roundcube` |
 | `ElasticSearch`, `Elastic Search` | `Elasticsearch` |
 | `OpenProjekt` | `OpenProject` (nicht eindeutschen) |
 | `Onlyoffice`, `OnlyOffice` | `ONLYOFFICE` |

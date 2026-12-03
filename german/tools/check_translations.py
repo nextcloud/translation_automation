@@ -194,7 +194,7 @@ TERMS = {
 # wird jede abweichende Schreibweise.
 PROPER_NOUNS = (
     "WebDAV", "CalDAV", "CardDAV", "Nextcloud", "ownCloud", "GitHub", "GitLab", "macOS", "iOS",
-    "SharePoint", "PeerTube", "LibreSign", "Roundcube", "Elasticsearch", "OpenProject", "ONLYOFFICE",
+    "SharePoint", "PeerTube", "LibreSign", "Elasticsearch", "OpenProject", "ONLYOFFICE",
     "JavaScript", "PostgreSQL", "MySQL", "MariaDB", "YouTube", "LinkedIn", "WhatsApp",
     "HTTPS", "HTTP", "PHP", "LDAP",
 )
