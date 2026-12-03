@@ -126,9 +126,10 @@ Eigennamen werden in der offiziellen Schreibweise übernommen, mit genau dieser 
 | `Postgresql`, `PostgreSql`, `Mysql`, `MariaDb` | `PostgreSQL`, `MySQL`, `MariaDB` |
 | `Youtube`, `Linkedin`, `Whatsapp` | `YouTube`, `LinkedIn`, `WhatsApp` |
 | `http`, `https`, `php`, `ldap` im Fließtext | `HTTP`, `HTTPS`, `PHP`, `LDAP` |
+| `Id`, `id`, `Ids`, `Benutzer-Id` | `ID`, `IDs`, `Benutzer-ID` (auch wenn die Quelle `id` oder `Id` schreibt) |
 
 * **Prüfen:** Jeden Eigennamen der Übersetzung mit der Quelle vergleichen. Bei unbekannten Namen gilt die Schreibweise auf der Website des Herstellers oder Projekts.
-* **Ausnahme Code und Technik:** In Befehlen, Pfaden, URLs, Dateinamen, App-IDs und Link-Protokollen bleibt die Schreibweise der Quelle, auch in Kleinbuchstaben: `php occ`, `/.well-known/caldav`, `zuliprc`, `web+nextcloudreddit`. Solche Bezeichner werden nicht verändert, auch keine Leerzeichen einfügen (`"web+nextcloudreddit"-Links`, nicht `"web + nextcloudreddit" -Links`).
+* **Ausnahme Code und Technik:** In Befehlen, Pfaden, URLs, Dateinamen, App-IDs und Link-Protokollen bleibt die Schreibweise der Quelle, auch in Kleinbuchstaben: `php occ`, `/.well-known/caldav`, `zuliprc`, `web+nextcloudreddit`, `{id}`, `--id`, `user_id`. Solche Bezeichner werden nicht verändert, auch keine Leerzeichen einfügen (`"web+nextcloudreddit"-Links`, nicht `"web + nextcloudreddit" -Links`).
 * **Fehler in der Quelle:** Ist der Name schon in der Quelle falsch geschrieben (z. B. `CalDav`, `Sharepoint`), verwendet die Übersetzung die richtige Schreibweise. Der Agent meldet den Fehler in der Quelle, damit er im Quellcode korrigiert wird.
 * **Prüfskript:** `proper-noun` meldet die Namen aus der Tabelle (Abschnitt 2.1). Weitere Namen werden in `PROPER_NOUNS` in `tools/check_translations.py` ergänzt.
 

@@ -157,6 +157,28 @@ class RuleTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertNotIn("proper-noun", codes(source, target))
 
+    def test_proper_noun_id(self):
+        self.assertIn(("error", "proper-noun"), severities("Enter the ID", "Die Id eingeben"))
+        self.assertIn(("error", "proper-noun"), severities("Invalid IDs", "Ungültige ids"))
+        self.assertIn(("error", "proper-noun"), severities("App id", "App-Id"))
+        self.assertIn(("error", "proper-noun"), severities("Account ID", "Konto-id"))
+        findings = [m for _s, c, m in ct.check_entry(ct.Entry("App id", "App-Id", 1), None) if c == "proper-noun"]
+        self.assertIn('"App-ID"', findings[0])
+        # Quelle schreibt "id"/"Id": nur Hinweis
+        self.assertIn(("hint", "proper-noun"), severities("Enter the id", "Die id eingeben"))
+        self.assertIn(("hint", "proper-noun"), severities("Cloud Login-Id", "Cloud Login-Id"))
+        for source, target in [
+            ("Enter the id", "Die ID eingeben"),
+            ("Account ID", "Konto-ID"),
+            ("Invalid IDs", "Ungültige IDs"),
+            ("Object {id} not found", "Objekt {id} nicht gefunden"),
+            ("Run occ user:info --id", "occ user:info --id ausführen"),
+            ("Missing user_id", "user_id fehlt"),
+            ("Ideas", "Ideen"),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
     def test_proper_nouns_misspelled_in_source(self):
         # Fehler der Quelle: nur Hinweis, die richtige Schreibweise ist kein Fund.
         self.assertIn(("hint", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
