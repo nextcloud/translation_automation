@@ -103,6 +103,7 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 | bind (LDAP) | bind (onvertaald): *Bind mislukt*, *anonieme bind* | LDAP-instellingen | verbinden | LDAP-vakterm voor aanmelden bij de directoryserver; beheerders kennen het zo | Bestaande vertaling; besluit vertaler | 03-12-2026 |
 | polling | automatisch vernieuwen (*Polling (live view)* → *Automatisch vernieuwen (live weergave)*) | Loglezer en vergelijkbare live weergaven | pollen, navragen | Zegt wat het doet; *pollen* is vaktaal | Besluit vertaler | 03-12-2026 |
 | headline (profielveld) | kopregel (*Your headline* → *Je kopregel*) | Persoonlijke info, profielpagina, LDAP-profielvelden | hoofdlijn, kop, koplijn | Eén korte regel bovenaan je profiel; zo heet het ook op het Nederlandse LinkedIn. *Hoofdlijn* betekent iets anders (de grote lijn) | Besluit vertaler | 03-12-2026 |
+| group folder / team folder | groepsmap (gedeelde map die een beheerder aan groepen geeft; app *Groepsmappen*) / teammap (map van een team; app *Teammappen*) | Teammappen-app (groupfolders), Teams | teammap voor group folder, groepmap | Twee verschillende dingen; de bron en het bestaande nl maken het onderscheid al. De Duitsers ook (*Gruppenordner* / *Team-Ordner*) | Bestaande vertaling; Nextcloud de; besluit vertaler | 03-12-2026 |
 
 ## Blijft Engels (overzicht)
 
