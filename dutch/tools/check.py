@@ -90,6 +90,7 @@ WARN_NL = [
     (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
     (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
+    (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
@@ -221,6 +222,8 @@ IMP_NL = re.compile(
     r"Hef|Verlaat|Word|Koppel|Ontkoppel|Blokkeer|Deblokkeer|Archiveer|Dupliceer|Vergroot|Verklein|Verberg|"
     r"Bevestig|Probeer|Verbind|Accepteer|Weiger|Neem|Geef|Meld|Vind|Kopieer|Plak|Knip|Print|Druk)\b")
 IMP_EN = re.compile(r"[A-Z][a-z]+\b")
+# Vertaler 03-12-2026: *Upload* + voltooid deelwoord of *is/van* is het zelfstandig naamwoord, geen gebiedende wijs
+UPLOAD_NOUN = re.compile(r"Upload (is |van |ge\w+|afgerond|voltooid|overgeslagen)")
 
 
 def is_imperative_button(src, tr):
@@ -230,6 +233,8 @@ def is_imperative_button(src, tr):
         return False
     if re.search(r",| to | so | if | om | zodat | als | die | dat ", t):
         return False  # waarschijnlijk een instructie in lopende tekst
+    if UPLOAD_NOUN.match(t):
+        return False  # "Upload gestart", "Upload is geannuleerd": zelfstandig naamwoord, geen opdracht
     return bool(IMP_NL.match(t) and IMP_EN.match(s))
 
 
