@@ -103,6 +103,37 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
+#### 1.5.2 Eigennamen, Protokolle und Abkürzungen
+
+Eigennamen werden in der offiziellen Schreibweise übernommen, mit genau dieser Groß- und Kleinschreibung. Sie werden nicht übersetzt oder eingedeutscht, auch nicht in Zusammensetzungen mit Bindestrich (`Nextcloud-Installation`, `PeerTube-Videos`).
+
+| Falsch | Richtig |
+|---|---|
+| `WebDav`, `Webdav`, `webdav` | `WebDAV` |
+| `CalDav`, `Caldav`, `caldav` | `CalDAV` |
+| `CardDav`, `Carddav`, `carddav` | `CardDAV` |
+| `NextCloud`, `nextcloud` | `Nextcloud` |
+| `ownCLoud`, `Owncloud` | `ownCloud` |
+| `Github`, `Gitlab` | `GitHub`, `GitLab` |
+| `MacOS`, `IOS`, `Ios` | `macOS`, `iOS` |
+| `Sharepoint` | `SharePoint` |
+| `Peertube` | `PeerTube` |
+| `Libresign` | `LibreSign` |
+| `ElasticSearch`, `Elastic Search` | `Elasticsearch` |
+| `OpenProjekt` | `OpenProject` (nicht eindeutschen) |
+| `Onlyoffice`, `OnlyOffice` | `ONLYOFFICE` |
+| `Javascript` | `JavaScript` |
+| `Postgresql`, `PostgreSql`, `Mysql`, `MariaDb` | `PostgreSQL`, `MySQL`, `MariaDB` |
+| `Youtube`, `Linkedin`, `Whatsapp` | `YouTube`, `LinkedIn`, `WhatsApp` |
+| `http`, `https`, `php`, `ldap` im Fließtext | `HTTP`, `HTTPS`, `PHP`, `LDAP` |
+| `Id`, `id`, `Ids`, `Benutzer-Id` | `ID`, `IDs`, `Benutzer-ID` (auch wenn die Quelle `id` oder `Id` schreibt) |
+| `Url`, `url`, `Urls`, `Server-Url` | `URL`, `URLs`, `Server-URL` (nur diese Schreibweise, auch wenn die Quelle `url` oder `Url` schreibt) |
+
+* **Prüfen:** Jeden Eigennamen der Übersetzung mit der Quelle vergleichen. Bei unbekannten Namen gilt die Schreibweise auf der Website des Herstellers oder Projekts.
+* **Ausnahme Code und Technik:** In Befehlen, Pfaden, URLs, Dateinamen, App-IDs und Link-Protokollen bleibt die Schreibweise der Quelle, auch in Kleinbuchstaben: `php occ`, `/.well-known/caldav`, `zuliprc`, `web+nextcloudreddit`, `{id}`, `--id`, `user_id`, `{url}`, `overwrite.cli.url`. Solche Bezeichner werden nicht verändert, auch keine Leerzeichen einfügen (`"web+nextcloudreddit"-Links`, nicht `"web + nextcloudreddit" -Links`).
+* **Fehler in der Quelle:** Ist der Name schon in der Quelle falsch geschrieben (z. B. `CalDav`, `Sharepoint`), verwendet die Übersetzung die richtige Schreibweise. Der Agent meldet den Fehler in der Quelle, damit er im Quellcode korrigiert wird.
+* **Prüfskript:** `proper-noun` meldet die Namen aus der Tabelle (Abschnitt 2.1). Weitere Namen werden in `PROPER_NOUNS` in `tools/check_translations.py` ergänzt.
+
 ### 1.6. Bestehende Übersetzungen korrigieren
 
 1. **Aktuelle Fassung laden.** Berichte und Listen veralten: Vor jeder Änderung die aktuelle Übersetzung von Transifex holen. Ist ein Fehler schon behoben oder der Text inzwischen anders, wird nichts geändert.
@@ -179,5 +210,6 @@ python3 -m unittest discover -s tests
 | `doubled-word` | Fehler | doppeltes Wort ("mit mit"); bei Artikeln und "sie" nur Hinweis, da Relativsätze ("die die") korrekt sein können |
 | `old-spelling` | Fehler | alte oder Schweizer Schreibung ("muß", "weiss", "Fusszeile") |
 | `soft-hyphen` | Fehler | weiches Trennzeichen (U+00AD), das nicht in der Quelle steht |
+| `proper-noun` | Fehler | Eigennamen, Protokolle und Abkürzungen aus 1.5.2 in offizieller Schreibweise (`WebDAV`, `PeerTube`, `macOS`); Code, URLs, Pfade, Dateinamen und `occ`-Befehle sind ausgenommen. Steht die falsche Schreibweise schon in der Quelle, nur Hinweis |
 
 Hinweise sind Kandidaten zur manuellen Prüfung. Mit `--strict` führen auch sie zu Exit-Code 1, mit `--no-hints` werden sie ausgeblendet.
