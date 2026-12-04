@@ -98,6 +98,7 @@ WARN_NL = [
     (re.compile(r"\w*werkblad\w*", re.I), "spreadsheet → spreadsheet (werkblad alleen voor worksheet)"),
     (re.compile(r"\w*proofsleutel\w*|\bproof[- ]?keys?\b", re.I), "proof key → verificatiesleutel"),
     (re.compile(r"syntax(is)?(accentuering|kleuring|hervorhebung)|syntax highlighting", re.I), "syntax highlighting → syntaxismarkering"),
+    (re.compile(r"\b(opent|open|openen|sluit|sluiten) (de )?lade\b|\bnavigatielade\b|\bdrawer\b", re.I), "navigation drawer → navigatiemenu"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),

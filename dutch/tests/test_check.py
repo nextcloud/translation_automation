@@ -58,6 +58,8 @@ CASES = [
     ("One file", "Eén bestand", "ok"),
     ("Syntax highlighting", "Syntaxisaccentuering", "LET OP"),                    # syntax highlighting → syntaxismarkering
     ("Syntax highlighting", "Syntaxismarkering", "ok"),
+    ("Back button opens drawer", "Terugknop opent lade", "LET OP"),               # drawer → navigatiemenu
+    ("Back button opens drawer", "Terugknop opent navigatiemenu", "ok"),
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld — klik om uit te schakelen", "LET OP"),  # gedachtestreepje
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld (klik om uit te schakelen)", "ok"),
     ("Quick toggles", "Snelle schakelaars", "LET OP"),                            # quick toggles → snelle instellingen
