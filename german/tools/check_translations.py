@@ -196,7 +196,7 @@ PROPER_NOUNS = (
     "WebDAV", "CalDAV", "CardDAV", "Nextcloud", "ownCloud", "GitHub", "GitLab", "macOS", "iOS",
     "SharePoint", "PeerTube", "LibreSign", "Elasticsearch", "OpenProject", "ONLYOFFICE",
     "JavaScript", "PostgreSQL", "MySQL", "MariaDB", "YouTube", "LinkedIn", "WhatsApp",
-    "HTTPS", "HTTP", "PHP", "LDAP", "ID",
+    "HTTPS", "HTTP", "PHP", "LDAP", "ID", "URL",
 )
 # Schreibweisen, die sich nicht nur in Groß-/Kleinschreibung unterscheiden.
 PROPER_NOUN_VARIANTS = {
@@ -210,8 +210,9 @@ _PROPER_NOUN_CANONICAL = {name.lower(): name for name in PROPER_NOUNS}
 # Klein geschrieben oft Schema oder Paketname ("http", "php-imagick"): nur melden,
 # wenn die Quelle sie anders schreibt.
 _PROPER_NOUN_ACRONYMS = {"HTTPS", "HTTP", "PHP", "LDAP"}
-# "ID" in Zusammensetzungen: "Benutzer-Id" -> "Benutzer-ID".
-_ID_COMPOUND = re.compile(r"\b[A-ZÄÖÜ]\w*-(id|Id|iD)(?=s?\b)")
+# Abkürzungen in Zusammensetzungen: "Benutzer-Id" -> "Benutzer-ID", "Server-Url" -> "Server-URL".
+_COMPOUND_CANONICAL = {"id": "ID", "url": "URL"}
+_ID_COMPOUND = re.compile(r"\b[A-ZÄÖÜ]\w*-((?i:id|url))(?=s?\b)")
 # Bereiche, in denen die Schreibweise der Quelle gilt: Code, URLs, Pfade,
 # Dateinamen, App-IDs, Platzhalter, Befehle in Markdown-Codeblöcken.
 _CODE_SPAN = re.compile(
@@ -229,7 +230,10 @@ _CODE_SPAN = re.compile(
 def _proper_noun_findings(src: str, tgt: str) -> Iterator[tuple[str, str, str]]:
     text = _CODE_SPAN.sub(" ", tgt)
     found = [(m.group(1), _PROPER_NOUN_CANONICAL[m.group(1).lower()]) for m in _PROPER_NOUN.finditer(text)]
-    found += [(m.group(0), m.group(0)[: -len(m.group(1))] + "ID") for m in _ID_COMPOUND.finditer(text)]
+    found += [
+        (m.group(0), m.group(0)[: -len(m.group(1))] + _COMPOUND_CANONICAL[m.group(1).lower()])
+        for m in _ID_COMPOUND.finditer(text)
+    ]
     for pattern, preferred in PROPER_NOUN_VARIANTS.items():
         found += [(m.group(0), preferred) for m in re.finditer(r"\b" + pattern + r"\b", text, re.IGNORECASE)]
     for wrong, preferred in dict.fromkeys(f for f in found if f[0] != f[1]):

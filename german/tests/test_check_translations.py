@@ -179,6 +179,32 @@ class RuleTests(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertNotIn("proper-noun", codes(source, target))
 
+    def test_proper_noun_url(self):
+        for source, target, preferred in [
+            ("Enter a URL", "Eine Url eingeben", "URL"),
+            ("Enter a URL", "Eine url eingeben", "URL"),
+            ("Invalid URLs", "Ungültige Urls", "URL"),
+            ("Server URL", "Server-Url", "Server-URL"),
+            ("Server URL", "Server-url", "Server-URL"),
+        ]:
+            with self.subTest(target=target):
+                self.assertIn(("error", "proper-noun"), severities(source, target))
+                findings = [m for _s, c, m in ct.check_entry(ct.Entry(source, target, 1), None) if c == "proper-noun"]
+                self.assertIn(f'"{preferred}"', findings[0])
+        self.assertIn(("hint", "proper-noun"), severities("Enter the url", "Die url eingeben"))
+        for source, target in [
+            ("Enter a URL", "Eine URL eingeben"),
+            ("Invalid URLs", "Ungültige URLs"),
+            ("Server URL", "Server-URL"),
+            ("Enter the url", "Die URL eingeben"),
+            ("Open {url}", "{url} öffnen"),
+            ("Set overwrite.cli.url", "overwrite.cli.url setzen"),
+            ("Missing base_url", "base_url fehlt"),
+            ("See https://example.com/url", "Siehe https://example.com/url"),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
     def test_proper_nouns_misspelled_in_source(self):
         # Fehler der Quelle: nur Hinweis, die richtige Schreibweise ist kein Fund.
         self.assertIn(("hint", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
