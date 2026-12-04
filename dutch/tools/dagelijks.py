@@ -66,7 +66,10 @@ def ophalen(folder, sinds, vorige=None, zonder=()):
     folder.mkdir(parents=True, exist_ok=True)
     stats = tx_api.language_stats(PROJECT, LANG)
     _save(folder / "stats.json", stats)
-    res = sorted(x["id"].rsplit(":l:", 1)[0] for x in stats)
+    # Alleen resources waarin sinds --sinds iets vertaald is (scheelt ~250 API-aanroepen; 4 dec 2026)
+    res = sorted(x["id"].rsplit(":l:", 1)[0] for x in stats
+                 if (x["attributes"].get("last_translation_update") or "") > sinds)
+    print(f"{len(res)} van {len(stats)} resources met vertalingen sinds {sinds}", file=sys.stderr)
     rows = []
     for r in res:
         data, inc = tx_api.get_all("/resource_translations", {
