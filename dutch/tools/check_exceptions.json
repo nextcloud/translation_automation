@@ -349,5 +349,11 @@
    "placeholder"
   ],
   "reden": "'50% of' bevat geen printf-placeholder; '% o' is een procentteken gevolgd door 'of'."
+ },
+ "Diagnosis &amp; Logs": {
+  "negeer": [
+   "HTML-entiteit"
+  ],
+  "reden": "Ampersand voluit als en (uitgangspunt); &amp; is hier alleen de XML-schrijfwijze van & (Talk Android, 4 dec 2026)."
  }
 }

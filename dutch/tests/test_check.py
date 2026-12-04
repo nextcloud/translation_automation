@@ -60,6 +60,10 @@ CASES = [
     ("Syntax highlighting", "Syntaxismarkering", "ok"),
     ("Back button opens drawer", "Terugknop opent lade", "LET OP"),               # drawer → navigatiemenu
     ("Back button opens drawer", "Terugknop opent navigatiemenu", "ok"),
+    ("Set permissions", "Machtigingen instellen", "LET OP"),                     # permission → rechten
+    ("Location permission denied", "Locatietoestemming geweigerd", "LET OP"),
+    ("Please grant \"Camera\" permission.", "Verleen het recht \"Camera\".", "ok"),
+    ("Recording consent", "Toestemming voor opname", "ok"),                       # consent blijft toestemming
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld — klik om uit te schakelen", "LET OP"),  # gedachtestreepje
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld (klik om uit te schakelen)", "ok"),
     ("Quick toggles", "Snelle schakelaars", "LET OP"),                            # quick toggles → snelle instellingen
