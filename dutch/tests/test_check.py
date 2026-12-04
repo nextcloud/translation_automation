@@ -52,6 +52,8 @@ CASES = [
     ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
     ("Voice room", "Spraak room", "LET OP"),                                      # voice room → spraakruimte
     ("Voice room", "Spraakruimte", "ok"),
+    ("Starred", "Ster gegeven", "LET OP"),                                        # starred → met ster
+    ("Starred", "Met ster", "ok"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding

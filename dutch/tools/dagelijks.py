@@ -99,6 +99,17 @@ def ophalen(folder, sinds, vorige=None, zonder=()):
                 if _empty(t["attributes"].get("strings")) and (s.get("attributes", {}).get("datetime_created") or "") > sinds:
                     rows.append(_flat(t, s, "nieuw"))
     _save(folder / "fetched.json", rows)
+    # Nieuwe vertalers (handmatig werk, niet het vertaalgeheugen) melden voor een welkomstbericht (4 dec 2026)
+    reg_path = pathlib.Path(__file__).parent.parent / "vertalers.json"
+    reg = _load(reg_path) if reg_path.exists() else {}
+    actief = sorted({x["_translator"] for x in rows if x["_groep"] == "andere vertaler"})
+    nieuw = [v for v in actief if v not in reg]
+    zonder_welkom = [v for v in actief if v in reg and not reg[v].get("welkom")]
+    if nieuw:
+        print("Nieuwe vertaler(s), nog niet in vertalers.json: " + ", ".join(nieuw)
+              + " (welkomstbericht: concepten/welkom_nieuwe_vertaler.md)")
+    if zonder_welkom:
+        print("Actief zonder welkomstbericht: " + ", ".join(zonder_welkom))
     count = {}
     for x in rows:
         count[x["_groep"]] = count.get(x["_groep"], 0) + 1

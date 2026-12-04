@@ -91,6 +91,7 @@ WARN_NL = [
     (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
     (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
+    (re.compile(r"\bster gegeven\b", re.I), "starred → met ster"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
