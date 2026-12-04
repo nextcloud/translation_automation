@@ -41,6 +41,7 @@ LINE_PREFIX = re.compile(r"^(\s*(?:[-*+]|\d+[.)]|#{1,6}|>)\s+)")
 ERRORS_NL = [
     (re.compile(r"\b(u|uw|U|Uw)\b"), "aanspreekvorm: je/jij/jouw, niet u/uw"),
     (re.compile(r"\.\.\."), "beletselteken: gebruik het teken …"),
+    (re.compile(r"Één"), "spelling: Eén (accent alleen op de tweede e bij een hoofdletter)"),
     (re.compile(r"(?<=\S) {2,}(?=\S)"), "dubbele spatie midden in de tekst"),
 ]
 WARN_NL = [
@@ -90,6 +91,12 @@ WARN_NL = [
     (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
     (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
+    (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
+    (re.compile(r"\bster gegeven\b", re.I), "starred → met ster"),
+    (re.compile(r"—|\s–\s"), "gedachtestreepje (em/en dash) → haakjes of komma (Microsoft)"),
+    (re.compile(r"\bsnelle schakelaars?\b|\bsnelkeuzes?\b", re.I), "quick toggles / quick settings → snelle instellingen"),
+    (re.compile(r"\w*werkblad\w*", re.I), "spreadsheet → spreadsheet (werkblad alleen voor worksheet)"),
+    (re.compile(r"\w*proofsleutel\w*|\bproof[- ]?keys?\b", re.I), "proof key → verificatiesleutel"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
@@ -221,6 +228,8 @@ IMP_NL = re.compile(
     r"Hef|Verlaat|Word|Koppel|Ontkoppel|Blokkeer|Deblokkeer|Archiveer|Dupliceer|Vergroot|Verklein|Verberg|"
     r"Bevestig|Probeer|Verbind|Accepteer|Weiger|Neem|Geef|Meld|Vind|Kopieer|Plak|Knip|Print|Druk)\b")
 IMP_EN = re.compile(r"[A-Z][a-z]+\b")
+# Vertaler 03-12-2026: *Upload* + voltooid deelwoord of *is/van* is het zelfstandig naamwoord, geen gebiedende wijs
+UPLOAD_NOUN = re.compile(r"Upload (is |van |ge\w+|afgerond|voltooid|overgeslagen)")
 
 
 def is_imperative_button(src, tr):
@@ -230,6 +239,8 @@ def is_imperative_button(src, tr):
         return False
     if re.search(r",| to | so | if | om | zodat | als | die | dat ", t):
         return False  # waarschijnlijk een instructie in lopende tekst
+    if UPLOAD_NOUN.match(t):
+        return False  # "Upload gestart", "Upload is geannuleerd": zelfstandig naamwoord, geen opdracht
     return bool(IMP_NL.match(t) and IMP_EN.match(s))
 
 

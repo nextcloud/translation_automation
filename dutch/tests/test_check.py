@@ -50,11 +50,30 @@ CASES = [
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
     ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
+    ("Voice room", "Spraak room", "LET OP"),                                      # voice room → spraakruimte
+    ("Voice room", "Spraakruimte", "ok"),
+    ("Starred", "Ster gegeven", "LET OP"),                                        # starred → met ster
+    ("Starred", "Met ster", "ok"),
+    ("One file", "Één bestand", "ERROR"),                                          # Eén met hoofdletter
+    ("One file", "Eén bestand", "ok"),
+    ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld — klik om uit te schakelen", "LET OP"),  # gedachtestreepje
+    ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld (klik om uit te schakelen)", "ok"),
+    ("Quick toggles", "Snelle schakelaars", "LET OP"),                            # quick toggles → snelle instellingen
+    ("Quick toggles", "Snelle instellingen", "ok"),
+    ("New spreadsheet", "Nieuw werkblad", "LET OP"),                              # spreadsheet → spreadsheet
+    ("New spreadsheet", "Nieuwe spreadsheet", "ok"),
+    ("Collabora WOPI proof keys", "WOPI-proofsleutels van Collabora", "LET OP"),  # proof key → verificatiesleutel
+    ("Collabora WOPI proof keys", "WOPI-verificatiesleutels van Collabora", "ok"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding
     ("Show all locations", "Toon alle locaties", "LET OP"),                       # knop in gebiedende wijs
     ("Show all locations", "Alle locaties weergeven", "ok"),
+    ("Upload started", "Upload gestart", "ok"),                                   # Upload = zelfstandig naamwoord
+    ("Upload finished", "Upload afgerond", "ok"),
+    ("Upload has been cancelled", "Upload is geannuleerd", "ok"),
+    ("Upload of \"{name}\" finished", "Upload van \"{name}\" afgerond", "ok"),
+    ("Upload files", "Upload bestanden", "LET OP"),                               # wel een opdracht
     ("Help & privacy", "Help & privacy", "LET OP"),                              # & → en
     ("Help & privacy", "Help en privacy", "ok"),
     ("Encryption", "Encryptie", "LET OP"),                                        # encryption → versleuteling
