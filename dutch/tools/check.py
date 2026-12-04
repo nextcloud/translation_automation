@@ -41,6 +41,7 @@ LINE_PREFIX = re.compile(r"^(\s*(?:[-*+]|\d+[.)]|#{1,6}|>)\s+)")
 ERRORS_NL = [
     (re.compile(r"\b(u|uw|U|Uw)\b"), "aanspreekvorm: je/jij/jouw, niet u/uw"),
     (re.compile(r"\.\.\."), "beletselteken: gebruik het teken …"),
+    (re.compile(r"Één"), "spelling: Eén (accent alleen op de tweede e bij een hoofdletter)"),
     (re.compile(r"(?<=\S) {2,}(?=\S)"), "dubbele spatie midden in de tekst"),
 ]
 WARN_NL = [
