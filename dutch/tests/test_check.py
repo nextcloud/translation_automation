@@ -54,6 +54,10 @@ CASES = [
     ("Voice room", "Spraakruimte", "ok"),
     ("Starred", "Ster gegeven", "LET OP"),                                        # starred → met ster
     ("Starred", "Met ster", "ok"),
+    ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld — klik om uit te schakelen", "LET OP"),  # gedachtestreepje
+    ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld (klik om uit te schakelen)", "ok"),
+    ("Quick toggles", "Snelle schakelaars", "LET OP"),                            # quick toggles → snelle instellingen
+    ("Quick toggles", "Snelle instellingen", "ok"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding

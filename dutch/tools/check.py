@@ -92,6 +92,8 @@ WARN_NL = [
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
     (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
     (re.compile(r"\bster gegeven\b", re.I), "starred → met ster"),
+    (re.compile(r"—|\s–\s"), "gedachtestreepje (em/en dash) → haakjes of komma (Microsoft)"),
+    (re.compile(r"\bsnelle schakelaars?\b|\bsnelkeuzes?\b", re.I), "quick toggles / quick settings → snelle instellingen"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
