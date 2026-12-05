@@ -92,6 +92,10 @@ CASES = [
     ("You cannot share the root folder", "Je kunt de hoofdmap niet delen", "ok"),
     ("No backlinks available", "Geen backlinks beschikbaar", "LET OP"),          # backlink → terugverwijzing
     ("No backlinks available", "Geen terugverwijzingen beschikbaar", "ok"),
+    ("Make the selection bold", "Selectie dikgedrukt maken", "LET OP"),        # bold → vet
+    ("Make the selection bold", "Selectie vet maken", "ok"),
+    ("Italic", "Schuingedrukt", "LET OP"),                                     # italic → cursief
+    ("Italic", "Cursief", "ok"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding

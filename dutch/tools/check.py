@@ -122,6 +122,7 @@ WARN_NL = [
     (re.compile(r"\b(on)?gesorteerde lijst\b", re.I), "ordered/unordered list → geordende/ongeordende lijst"),
     (re.compile(r"\broot[- ]?map\w*|\broot[- ]?director\w*", re.I), "root directory/folder → hoofdmap"),
     (re.compile(r"\w*back-?links?\w*", re.I), "backlink → terugverwijzing"),
+    (re.compile(r"\b(dik|schuin)gedrukt\w*", re.I), "bold/italic → vet/cursief"),
 ]
 
 

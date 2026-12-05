@@ -126,6 +126,7 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 | ordered / unordered list | geordende lijst / ongeordende lijst | Text en andere editors (opmaakknoppen) | gesorteerde/ongesorteerde lijst (er wordt niets gesorteerd), genummerde lijst / lijst met opsommingstekens | Letterlijk, zoals Duits, Spaans, Italiaans; Microsoft kent *geordende lijst* | Besluit vertaler | 05-12-2026 |
 | root directory / root folder | hoofdmap, meervoud hoofdmappen; *root* als gebruiker of in rechten blijft *root* (*root-rechten*, zie *root helper*) | Bestanden, Delen, Memories, systeemmeldingen | root map, rootmap, basismap (dat is *home folder*) | Microsoft-terminologie *root directory/folder* → *hoofdmap*; bestaand nl 20× | Microsoft Terminology; besluit vertaler | 05-12-2026 |
 | backlink | terugverwijzing, meervoud terugverwijzingen (*3 backlinks* → *3 terugverwijzingen*, tab *Backlinks* → *Terugverwijzingen*) | Collectives: pagina's die naar deze pagina linken | backlink, verwijzing | Gewone woorden boven vaktaal; Microsoft heeft geen term | Besluit vertaler | 05-12-2026 |
+| bold / italic | vet / cursief (*Bold* → *Vet*, *Make the selection bold* → *Selectie vet maken*) | Tekstopmaak in editors | dikgedrukt, schuingedrukt | Microsoft gebruikt vet en cursief; Nextcloud gebruikt al Vet en Cursief | Microsoft-stijlgids; besluit vertaler | 05-12-2026 |
 
 ## Blijft Engels (overzicht)
 
