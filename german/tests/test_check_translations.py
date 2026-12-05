@@ -28,6 +28,57 @@ class RuleTests(unittest.TestCase):
         self.assertIn("placeholder", codes("Hello {user}", "Hallo {benutzer}"))
         self.assertNotIn("placeholder", codes("{a} and {b}", "{b} und {a}"))
 
+    def test_placeholder_ios(self):
+        self.assertIn("placeholder", codes("You are using %@ of %@", "Du verwendest %@ von"))
+        self.assertIn("placeholder", codes("%1$@ to %2$@", "%1$@ bis %2$s"))
+        self.assertNotIn("placeholder", codes("%1$@ to %2$@", "%2$@ bis %1$@"))
+        self.assertIn("placeholder", codes("%ld files", "%d Dateien"))
+        self.assertIn("placeholder", codes("%LLD items", "%LD Elemente"))
+        self.assertNotIn("placeholder", codes("%LLD items", "%LLD Elemente"))
+        self.assertIn("placeholder", codes("%4$LD left", "%4$D übrig"))
+        self.assertNotIn("placeholder", codes("%3$@ has %4$LD files", "%4$LD Dateien bei %3$@"))
+
+    def test_placeholder_qt(self):
+        self.assertIn("placeholder", codes("%1 of %2", "%1 von %3"))
+        self.assertNotIn("placeholder", codes("%1 of %2", "%2 von %1"))
+        self.assertIn("placeholder", codes("Syncing %1 files (%2 left)", "Synchronisiere %1 Dateien"))
+        self.assertNotIn("placeholder", codes("%4, %5 and %6", "%4, %5 und %6"))
+        self.assertIn("placeholder", codes("%L1 MB", "%1 MB"))
+        self.assertIn("placeholder", codes("%N files", "%n Dateien"))
+        self.assertNotIn("placeholder", codes("%N files", "%N Dateien"))
+        # %1$s ist ein printf-Platzhalter, kein Qt-%1
+        self.assertIn("placeholder", codes("%1$s of %2$s", "%1 von %2"))
+        # URL-kodierte Zeichen sind keine Platzhalter
+        self.assertNotIn("placeholder", codes("See https://example.com/a%2Fb", "Siehe https://example.com/a%2Fb"))
+        self.assertNotIn("placeholder", codes("Open https://example.com/?q=a%20b", "Öffne die Seite"))
+
+    def test_placeholder_tokens(self):
+        self.assertIn("placeholder", codes("Hello %USERID%", "Hallo %BENUTZER%"))
+        self.assertNotIn("placeholder", codes("Hello %USERID%", "Hallo %USERID%"))
+        self.assertIn("placeholder", codes("Sent to %EMAIL%", "An %EMAIL gesendet"))
+        self.assertNotIn("placeholder", codes("%USERID% (%EMAIL%)", "%EMAIL% (%USERID%)"))
+        self.assertIn("placeholder", codes("Click |link| to continue", "Klicke auf |Link|, um fortzufahren"))
+        self.assertNotIn("placeholder", codes("Click |link| to continue", "Klicke auf |link|, um fortzufahren"))
+        self.assertIn("placeholder", codes("Terms&nbsp;of&nbsp;use", "Nutzungsbedingungen"))
+        self.assertIn("placeholder", codes("A &amp; B", "A & B"))
+        self.assertNotIn("placeholder", codes("A &amp; B", "A &amp; B"))
+        self.assertNotIn("placeholder", codes("&#169; Nextcloud", "&#169; Nextcloud"))
+
+    def test_placeholder_paragraph_break(self):
+        self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens. Zweitens."))
+        self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens.\nZweitens."))
+        self.assertNotIn("placeholder", codes("First.\n\nSecond.", "Erstens.\n\nZweitens."))
+        self.assertIn("placeholder", codes("First.\\n\\nSecond.", "Erstens. Zweitens."))
+        self.assertNotIn("placeholder", codes("First.\\n\\nSecond.", "Erstens.\\n\\nZweitens."))
+
+    def test_placeholder_spacing_new_placeholders(self):
+        self.assertIn("placeholder-spacing", codes("%@ files", "%@Dateien"))
+        self.assertIn("placeholder-spacing", codes("%1 files", "%1Dateien"))
+        self.assertIn("placeholder-spacing", codes("%ld files", "%ldDateien"))
+        self.assertNotIn("placeholder-spacing", codes("%1 files", "%1 Dateien"))
+        self.assertNotIn("placeholder-spacing", codes("Terms&nbsp;of&nbsp;use", "Nutzungs&nbsp;bedingungen&nbsp;x"))
+        self.assertNotIn("placeholder-spacing", codes("Hello %USERID%", "Hallo %USERID%"))
+
     def test_nbsp_before_ellipsis(self):
         self.assertIn("nbsp-ellipsis", codes("Loading …", "Lade …"))
         self.assertNotIn("nbsp-ellipsis", codes("Loading …", f"Lade{NBSP}…"))
@@ -63,6 +114,103 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("external guest users", "externe Gastbenutzer"))
         self.assertNotIn("term", codes("Guests", "Gäste"))
         self.assertNotIn("term", codes("Reddit user", "Reddit-Nutzer"))
+
+    def test_proper_nouns(self):
+        cases = [
+            ("Sync via WebDAV", "Über WebDav synchronisieren", "WebDAV"),
+            ("CalDAV and CardDAV", "Caldav und carddav", "CalDAV"),
+            ("Your Nextcloud setup", "Deine NextCloud-Installation", "Nextcloud"),
+            ("macOS is not supported", "MacOS wird nicht unterstützt", "macOS"),
+            ("Enable searching for PeerTube videos", "Suche nach Peertube-Videos aktivieren", "PeerTube"),
+            ("GitHub version:", "Github-Version:", "GitHub"),
+            ("SharePoint Backend", "Sharepoint-Backend", "SharePoint"),
+            ("Adding credentials over HTTP is insecure", "Zugangsdaten über http sind unsicher", "HTTP"),
+            ("no valid OpenProject instance", "keine gültige OpenProjekt-Instanz", "OpenProject"),
+            ("Elasticsearch", "Elastic Search", "Elasticsearch"),
+        ]
+        for source, target, preferred in cases:
+            with self.subTest(target=target):
+                self.assertIn(("error", "proper-noun"), severities(source, target))
+                findings = [m for _s, c, m in ct.check_entry(ct.Entry(source, target, 1), None) if c == "proper-noun"]
+                self.assertIn(f'"{preferred}"', findings[0])
+        for source, target in [
+            ("Sync via WebDAV", "Über WebDAV synchronisieren"),
+            ("PeerTube videos", "PeerTube-Videos"),
+            ("Your Nextcloud's apps", "Die Apps deiner Nextclouds"),
+            ("CalDAV and CardDAV", "CalDAV und CardDAV"),
+        ]:
+            self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_nouns_in_code_and_identifiers(self):
+        for source, target in [
+            ("Default path (/.well-known/caldav)", "Standardpfad (/.well-known/caldav)"),
+            ("See https://github.com/nextcloud", "Siehe https://github.com/nextcloud"),
+            ('Open "web+nextcloudreddit" links', '"web+nextcloudreddit"-Links öffnen'),
+            ("Run `php occ maintenance:repair`", "`php occ maintenance:repair` ausführen"),
+            ("Run occ libresign:install --java", "occ libresign:install --java ausführen"),
+            ("Copy the values from the zuliprc file", "Die Werte aus der zuliprc-Datei kopieren"),
+            ("Mail: {email}", "E-Mail: {email}"),
+            ("e.g. nextcloud-appapi-dsp:2375", "z. B. nextcloud-appapi-dsp:2375"),
+            ("Enable https", "https aktivieren"),
+            ('Scheme must be "http" or "https"', 'Schema muss "http" oder "https" sein'),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_noun_id(self):
+        self.assertIn(("error", "proper-noun"), severities("Enter the ID", "Die Id eingeben"))
+        self.assertIn(("error", "proper-noun"), severities("Invalid IDs", "Ungültige ids"))
+        self.assertIn(("error", "proper-noun"), severities("App id", "App-Id"))
+        self.assertIn(("error", "proper-noun"), severities("Account ID", "Konto-id"))
+        findings = [m for _s, c, m in ct.check_entry(ct.Entry("App id", "App-Id", 1), None) if c == "proper-noun"]
+        self.assertIn('"App-ID"', findings[0])
+        # Quelle schreibt "id"/"Id": nur Hinweis
+        self.assertIn(("hint", "proper-noun"), severities("Enter the id", "Die id eingeben"))
+        self.assertIn(("hint", "proper-noun"), severities("Cloud Login-Id", "Cloud Login-Id"))
+        for source, target in [
+            ("Enter the id", "Die ID eingeben"),
+            ("Account ID", "Konto-ID"),
+            ("Invalid IDs", "Ungültige IDs"),
+            ("Object {id} not found", "Objekt {id} nicht gefunden"),
+            ("Run occ user:info --id", "occ user:info --id ausführen"),
+            ("Missing user_id", "user_id fehlt"),
+            ("Ideas", "Ideen"),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_noun_url(self):
+        for source, target, preferred in [
+            ("Enter a URL", "Eine Url eingeben", "URL"),
+            ("Enter a URL", "Eine url eingeben", "URL"),
+            ("Invalid URLs", "Ungültige Urls", "URL"),
+            ("Server URL", "Server-Url", "Server-URL"),
+            ("Server URL", "Server-url", "Server-URL"),
+        ]:
+            with self.subTest(target=target):
+                self.assertIn(("error", "proper-noun"), severities(source, target))
+                findings = [m for _s, c, m in ct.check_entry(ct.Entry(source, target, 1), None) if c == "proper-noun"]
+                self.assertIn(f'"{preferred}"', findings[0])
+        self.assertIn(("hint", "proper-noun"), severities("Enter the url", "Die url eingeben"))
+        for source, target in [
+            ("Enter a URL", "Eine URL eingeben"),
+            ("Invalid URLs", "Ungültige URLs"),
+            ("Server URL", "Server-URL"),
+            ("Enter the url", "Die URL eingeben"),
+            ("Open {url}", "{url} öffnen"),
+            ("Set overwrite.cli.url", "overwrite.cli.url setzen"),
+            ("Missing base_url", "base_url fehlt"),
+            ("See https://example.com/url", "Siehe https://example.com/url"),
+        ]:
+            with self.subTest(target=target):
+                self.assertNotIn("proper-noun", codes(source, target))
+
+    def test_proper_nouns_misspelled_in_source(self):
+        # Fehler der Quelle: nur Hinweis, die richtige Schreibweise ist kein Fund.
+        self.assertIn(("hint", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
+        self.assertNotIn(("error", "proper-noun"), severities("Synchronized using CalDav", "Mit CalDav synchronisiert"))
+        self.assertNotIn("proper-noun", codes("Synchronized using CalDav", "Mit CalDAV synchronisiert"))
+        self.assertNotIn("proper-noun", codes("Index using ElasticSearch", "Indizieren mit Elasticsearch"))
 
     def test_filler_words(self):
         self.assertIn("filler", codes("Delete file?", "Datei wirklich löschen?"))
@@ -176,6 +324,21 @@ class ParserTests(unittest.TestCase):
             [(e.source, e.target, e.line) for e in entries],
             [("Loading …", "Lade …", 6), ("%n file", "%n Datei", 9), ("%n files", "%n Dateien", 9)],
         )
+
+    def test_parse_po_paragraph_break(self):
+        po = (
+            'msgid "First.\\n\\nSecond."\n'
+            'msgstr "Erstens. Zweitens."\n'
+            "\n"
+            'msgid "Third.\\n\\nFourth."\n'
+            'msgstr ""\n'
+            '"Drittens.\\n"\n'
+            '"\\n"\n'
+            '"Viertens."\n'
+        )
+        entries = ct.parse_po(po)
+        self.assertEqual([e.source for e in entries], ["First.\n\nSecond.", "Third.\n\nFourth."])
+        self.assertEqual([sorted(codes(e.source, e.target)) for e in entries], [["placeholder"], []])
 
     def test_parse_json(self):
         text = json.dumps(
