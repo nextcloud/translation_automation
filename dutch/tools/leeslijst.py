@@ -1,9 +1,12 @@
-"""Leeslijst voor een volledige correctieronde (check.py + lezen): alle bestaande, ongereviewde vertalingen
-van één resource die nog in de code staan.
+"""Leeslijst voor een volledige correctieronde (check.py + lezen): alle bestaande vertalingen van één resource
+die nog in de code staan, ongereviewd én gereviewd door anderen (vertaler, 6 dec 2026: oude reviews tellen niet).
+Alleen strings die de vertaler sinds 30 nov 2026 zelf op een blad heeft goedgekeurd (reviewed vanaf die datum)
+blijven eruit. Gereviewde rijen krijgen in lijst.txt de markering [gereviewd <datum>].
 
     python tools/leeslijst.py <resource> <rondemap> server:<map>[,<map>]     # bv. server:apps/files
     python tools/leeslijst.py <resource> <rondemap> app:<naam>[@<release>]   # bv. app:deck@v1.19.3
     python tools/leeslijst.py <resource> <rondemap> geen                     # zonder in-gebruik-controle
+    --alleen-oud-gereviewd   alleen de door anderen gereviewde strings (inhaalronde, 6 dec 2026)
 
 Schrijft <rondemap>/fetched.json en <rondemap>/lijst.txt (nr|bron => huidig | check-melding).
 Daarna: fill.py met V = {nr: (voorstel of [[oud, nieuw]], groep, toelichting)}, make_proposals --ids, build,
@@ -18,9 +21,10 @@ import check  # noqa: E402
 import tx_api  # noqa: E402
 
 PROJECT = "o:nextcloud:p:nextcloud"
+EIGEN_REVIEWS_VANAF = "2026-11-30"  # reviews vanaf deze datum zijn van de vertaler zelf (via bladen)
 
 
-def main(resource, folder, spec):
+def main(resource, folder, spec, alleen_oud=False):
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     rows = tx_api.translations(f"{PROJECT}:r:{resource}", "nl")
@@ -40,7 +44,11 @@ def main(resource, folder, spec):
     n = 0
     with open(folder / "lijst.txt", "w", encoding="utf-8", newline="\n") as out:
         for i, x in enumerate(rows, 1):
-            if x["reviewed"] or not x["translation"]:
+            if not x["translation"]:
+                continue
+            dt = (x.get("datetime_reviewed") or "")[:10]
+            oud = x["reviewed"] and dt < EIGEN_REVIEWS_VANAF
+            if (x["reviewed"] and not oud) or (alleen_oud and not oud):
                 continue
             if code is not None and not code.where(x["source"]["other"]):
                 continue
@@ -49,11 +57,15 @@ def main(resource, folder, spec):
             t = x["translation"] if x["pluralized"] else x["translation"]["other"]
             m = check.check_row({"source": s, "proposed": t})
             m = "" if m == "ok" else " | " + m[:90]
+            if oud:
+                m += f" [gereviewd {dt}]"
             out.write(f"{i}|{json.dumps(s, ensure_ascii=False)[:220]} => {json.dumps(t, ensure_ascii=False)[:240]}{m}\n")
-    print(f"{resource}: {len(rows)} strings, {n} ongereviewd en in gebruik → {folder / 'lijst.txt'}")
+    soort = "oud gereviewd" if alleen_oud else "te lezen (ongereviewd + oud gereviewd)"
+    print(f"{resource}: {len(rows)} strings, {n} {soort} en in gebruik → {folder / 'lijst.txt'}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 3:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(*args, alleen_oud="--alleen-oud-gereviewd" in sys.argv)

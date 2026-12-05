@@ -367,5 +367,17 @@
    "aanspreekvorm"
   ],
   "reden": "u is hier de afkorting van uur, niet de aanspreekvorm (5 dec 2026)."
+ },
+ "Data &amp; sync": {
+  "negeer": [
+   "HTML-entiteit"
+  ],
+  "reden": "Ampersand voluit als en (uitgangspunt); &amp; is hier alleen de XML-schrijfwijze van & (Nieuws Android, 6 dec 2026)."
+ },
+ "Over WiFi &amp; Mobile": {
+  "negeer": [
+   "HTML-entiteit"
+  ],
+  "reden": "Ampersand voluit als en (uitgangspunt); &amp; is hier alleen de XML-schrijfwijze van & (Nieuws Android, 6 dec 2026)."
  }
 }
