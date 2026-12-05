@@ -97,6 +97,9 @@ WARN_NL = [
     (re.compile(r"\bsnelle schakelaars?\b|\bsnelkeuzes?\b", re.I), "quick toggles / quick settings → snelle instellingen"),
     (re.compile(r"\w*werkblad\w*", re.I), "spreadsheet → spreadsheet (werkblad alleen voor worksheet)"),
     (re.compile(r"\w*proofsleutel\w*|\bproof[- ]?keys?\b", re.I), "proof key → verificatiesleutel"),
+    (re.compile(r"syntax(is)?(accentuering|kleuring|hervorhebung)|syntax highlighting", re.I), "syntax highlighting → syntaxismarkering"),
+    (re.compile(r"\b(opent|open|openen|sluit|sluiten) (de )?lade\b|\bnavigatielade\b|\bdrawer\b", re.I), "navigation drawer → navigatiemenu"),
+    (re.compile(r"\w*machtiging\w*|\btoestemming \"|\w+toestemming\w*", re.I), "permission → recht/rechten (Android: Google; server: deelrechten)"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
@@ -110,6 +113,15 @@ WARN_NL = [
     (re.compile(r"^admin$|\badmins?\b(?!-)", re.I), "admin → beheerder"),
     (re.compile(r"\bupdaten\b|\bgeüpdatet\b", re.I), "update → bijwerken (Microsoft-terminologie)"),
     (re.compile(r"\b(leegmaken|schoonmaken) op afstand\b|\btoestel(len)?\b", re.I), "wissen op afstand / apparaat"),
+    (re.compile(r"\bmappings?\b|\w+mapping\w*", re.I), "mapping (LDAP) → koppeling"),
+    (re.compile(r"\bquota's\b|\bquotas\b|\bquotum's\b", re.I), "quota → quotum, meervoud quota"),
+    (re.compile(r"\bshortcuts?\b|\btoetsenbordsnelkoppeling\w*|\bsnelkoppelingstoets\w*", re.I), "shortcut key → sneltoets"),
+    (re.compile(r"\bthuismap\w*|\bhome[- ]?map\w*|\bhome[- ]?folder\b|\bthuisdirector\w*", re.I), "home folder → basismap"),
+    (re.compile(r"\b(latitude|longitude)\b", re.I), "latitude/longitude → breedtegraad/lengtegraad"),
+    (re.compile(r"\w*aankoppel\w*", re.I), "mount → koppelen; mount point → koppelpunt"),
+    (re.compile(r"\b(on)?gesorteerde lijst\b", re.I), "ordered/unordered list → geordende/ongeordende lijst"),
+    (re.compile(r"\broot[- ]?map\w*|\broot[- ]?director\w*", re.I), "root directory/folder → hoofdmap"),
+    (re.compile(r"\w*back-?links?\w*", re.I), "backlink → terugverwijzing"),
 ]
 
 
@@ -206,8 +218,12 @@ def check_pair(src, tr):
     if fs and ft and fs.isupper() != ft.isupper() and not starts_special:
         warns.append("beginhoofdletter wijkt af van de bron")
 
+    # dubbele accolade die niet in de bron staat (gemiste tikfout: {{linkstart}, 5 dec 2026)
+    if tr.count("{{") > src.count("{{") or tr.count("}}") > src.count("}}"):
+        errs.append("opmaak: dubbele accolade {{ of }} die niet in de bron staat")
+
     # beslissingen
-    plain = BACKTICK.sub("§", PLACEHOLDER.sub("§", tr))
+    plain =BACKTICK.sub("§", PLACEHOLDER.sub("§", tr))
     for rx, msg in ERRORS_NL:
         if rx.search(plain):
             errs.append(msg)

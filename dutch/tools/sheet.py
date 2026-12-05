@@ -9,8 +9,10 @@
     python tools/sheet.py read  <blad.xlsx> <proposals.json>   # neemt jouw correcties over in proposals.json
 
 Weigert te schrijven als het blad open is (lock-bestand ernaast).
+Na het schrijven opent het blad in het standaardprogramma voor .xlsx; --geen-open slaat dat over.
 """
 import json
+import os
 import pathlib
 import sys
 
@@ -39,6 +41,7 @@ QUESTION = PatternFill("solid", fgColor="F8CBAD")
 CHANGED = PatternFill("solid", fgColor="C6EFCE")
 READ = PatternFill("solid", fgColor="DDEBF7")
 REVIEW = PatternFill("solid", fgColor="E4DFEC")  # paars: ongewijzigd, alleen reviewen
+OPEN = True  # blad na schrijven openen (uit met --geen-open)
 
 
 def _text(v):
@@ -130,6 +133,9 @@ def write(proposals, xlsx, prev=None, correction=False):
     json.dump(rows, open(_basis(xlsx), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     n_changed = sum(1 for r in rows if r.get("changed"))
     print(f"{len(rows)} rijen geschreven naar {xlsx}" + (f" ({n_changed} gewijzigd, bovenaan)" if prev else ""))
+    # Vertaler 04-12-2026: een nieuw blad meteen openen in het standaardprogramma voor .xlsx
+    if OPEN and hasattr(os, "startfile"):
+        os.startfile(str(pathlib.Path(xlsx).resolve()))
 
 
 def read(xlsx, proposals):
@@ -176,5 +182,6 @@ def read(xlsx, proposals):
 if __name__ == "__main__":
     args = sys.argv[1:]
     prev = args[args.index("--prev") + 1] if "--prev" in args else None
+    OPEN = "--geen-open" not in args
     cmd, a, b = args[:3]
     write(a, b, prev, "--correctie" in args) if cmd == "write" else read(a, b)

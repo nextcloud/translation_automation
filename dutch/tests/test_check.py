@@ -56,6 +56,16 @@ CASES = [
     ("Starred", "Met ster", "ok"),
     ("One file", "Één bestand", "ERROR"),                                          # Eén met hoofdletter
     ("One file", "Eén bestand", "ok"),
+    ("See {linkstart}docs{linkend}", "Zie {{linkstart}docs{linkend}", "ERROR"),     # dubbele accolade
+    ("Hello {{ user }}", "Hallo {{ user }}", "ok"),
+    ("Syntax highlighting", "Syntaxisaccentuering", "LET OP"),                    # syntax highlighting → syntaxismarkering
+    ("Syntax highlighting", "Syntaxismarkering", "ok"),
+    ("Back button opens drawer", "Terugknop opent lade", "LET OP"),               # drawer → navigatiemenu
+    ("Back button opens drawer", "Terugknop opent navigatiemenu", "ok"),
+    ("Set permissions", "Machtigingen instellen", "LET OP"),                     # permission → rechten
+    ("Location permission denied", "Locatietoestemming geweigerd", "LET OP"),
+    ("Please grant \"Camera\" permission.", "Verleen het recht \"Camera\".", "ok"),
+    ("Recording consent", "Toestemming voor opname", "ok"),                       # consent blijft toestemming
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld — klik om uit te schakelen", "LET OP"),  # gedachtestreepje
     ("Feed updates enabled — click to disable", "Feedupdates ingeschakeld (klik om uit te schakelen)", "ok"),
     ("Quick toggles", "Snelle schakelaars", "LET OP"),                            # quick toggles → snelle instellingen
@@ -64,6 +74,24 @@ CASES = [
     ("New spreadsheet", "Nieuwe spreadsheet", "ok"),
     ("Collabora WOPI proof keys", "WOPI-proofsleutels van Collabora", "LET OP"),  # proof key → verificatiesleutel
     ("Collabora WOPI proof keys", "WOPI-verificatiesleutels van Collabora", "ok"),
+    ("Clear Username-LDAP User Mapping", "Gebruikersnaam-LDAP-gebruikersmapping wissen", "LET OP"),  # mapping → koppeling
+    ("Clear Username-LDAP User Mapping", "Koppeling gebruikersnaam-LDAP-gebruiker wissen", "ok"),
+    ("Quotas", "Quota's", "LET OP"),                                              # quota → quotum, mv. quota
+    ("Quotas", "Quota", "ok"),
+    ("Keyboard shortcuts", "Toetsenbordsnelkoppelingen", "LET OP"),             # shortcut key → sneltoets
+    ("Keyboard shortcuts", "Sneltoetsen", "ok"),
+    ("User Home Folder Naming Rule", "Naamgevingsregel voor thuismap", "LET OP"),  # home folder → basismap
+    ("User Home Folder Naming Rule", "Naamgevingsregel voor basismap van gebruiker", "ok"),
+    ("Latitude", "Latitude", "LET OP"),                                           # latitude → breedtegraad
+    ("Latitude", "Breedtegraad", "ok"),
+    ("New mount", "Nieuwe aankoppeling", "LET OP"),                              # mount → koppelpunt
+    ("New mount", "Nieuw koppelpunt", "ok"),
+    ("Unordered list", "Ongesorteerde lijst", "LET OP"),                          # unordered list → ongeordende lijst
+    ("Unordered list", "Ongeordende lijst", "ok"),
+    ("You cannot share the root folder", "Je kunt de root map niet delen", "LET OP"),  # root folder → hoofdmap
+    ("You cannot share the root folder", "Je kunt de hoofdmap niet delen", "ok"),
+    ("No backlinks available", "Geen backlinks beschikbaar", "LET OP"),          # backlink → terugverwijzing
+    ("No backlinks available", "Geen terugverwijzingen beschikbaar", "ok"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding

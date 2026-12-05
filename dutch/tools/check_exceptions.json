@@ -349,5 +349,23 @@
    "placeholder"
   ],
   "reden": "'50% of' bevat geen printf-placeholder; '% o' is een procentteken gevolgd door 'of'."
+ },
+ "Diagnosis &amp; Logs": {
+  "negeer": [
+   "HTML-entiteit"
+  ],
+  "reden": "Ampersand voluit als en (uitgangspunt); &amp; is hier alleen de XML-schrijfwijze van & (Talk Android, 4 dec 2026)."
+ },
+ "%nh": {
+  "negeer": [
+   "aanspreekvorm"
+  ],
+  "reden": "u is hier de afkorting van uur, niet de aanspreekvorm (5 dec 2026)."
+ },
+ "%dh": {
+  "negeer": [
+   "aanspreekvorm"
+  ],
+  "reden": "u is hier de afkorting van uur, niet de aanspreekvorm (5 dec 2026)."
  }
 }
