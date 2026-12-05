@@ -148,6 +148,14 @@ Tools are in [tools/](tools); they use only the Python standard library plus `op
    changed since fetching, uploads + marks reviewed, reads back and posts the notes as comments. Afterwards, fetch the
    resource again and run the checks once more.
 
+**Full reading round** (correction round in which every unreviewed translation still in use is read, not only
+what `check.py` flags): `python tools/leeslijst.py <resource> <round> app:<name>@<release>` (or `server:<dirs>`)
+writes `<round>/lijst.txt`; read every row and record only real corrections (decision conflicts or objective errors,
+never taste) in `<round>/keuzes.py` as `V = {nr: (proposal or [[old, new]], group, note[, question])}`; then
+`python tools/leesblad.py <round> [<round> …] --naam <name>` builds proposals, checks and sheets of at most 100 rows.
+`tools/herverdeel.py` merges sheets that are not yet uploaded and splits them into sheets of about 100 rows (it reads
+each sheet back first, so the translator's edits are kept).
+
 `tools/comments.py` replaces own comments (after approval). `tools/tx_api.py glossary nl --out …` exports the
 glossary (reference only).
 
