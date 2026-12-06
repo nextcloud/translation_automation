@@ -397,5 +397,17 @@
    "application → applicatie"
   ],
   "reden": "Toepassingen betekent hier use cases, niet applications (6 dec 2026)."
+ },
+ "Syncing %1 of %2  (%3 left)": {
+  "negeer": [
+   "dubbele spatie"
+  ],
+  "reden": "De bron heeft zelf een dubbele spatie; opmaak zoals de bron (desktopclient, 6 dec 2026)."
+ },
+ "More from %1  →": {
+  "negeer": [
+   "dubbele spatie"
+  ],
+  "reden": "De bron heeft zelf een dubbele spatie; opmaak zoals de bron (desktopclient, 6 dec 2026)."
  }
 }
