@@ -88,6 +88,13 @@ class RuleTests(unittest.TestCase):
             self.assertIn("nbsp-unit", codes("x", f"50 {unit}"))
             self.assertNotIn("nbsp-unit", codes("x", f"50{NBSP}{unit}"))
         self.assertIn("nbsp-unit", codes("{percent}%", "{percent} %"))
+        self.assertIn("nbsp-unit", codes("%1 %", "%1 %"))
+
+    def test_nbsp_unit_ignores_placeholders(self):
+        self.assertNotIn("nbsp-unit", codes("%1 %2 …", f"%1 %2{NBSP}…"))
+        self.assertNotIn("nbsp-unit", codes('Expected 204, but received "%1 %2".', '204 erwartet, aber "%1 %2" erhalten.'))
+        self.assertNotIn("nbsp-unit", codes("Today is: %1$s %2$s %3$s", "Heute ist: %1$s %2$s %3$s"))
+        self.assertNotIn("nbsp-unit", codes("%s %s", "%s %s"))
 
     def test_z_b(self):
         self.assertIn("z-b", codes("e.g. Foo", "z.B. Foo"))
@@ -237,6 +244,18 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("formal-in-informal", codes("x", "Sie haben die Datei geteilt.", "informal"))
         self.assertNotIn("formal-in-informal", codes("x", "Gib dein Passwort ein", "informal"))
 
+    def test_formal_in_informal_ihr(self):
+        self.assertIn(("error", "formal-in-informal"), severities("An administrator accessed your account", "Die Administration hat auf Ihr Konto zugegriffen", "informal"))
+        self.assertNotIn("formal-in-informal", codes("An administrator accessed your account", "Die Administration hat auf dein Konto zugegriffen", "informal"))
+
+    def test_formal_in_informal_sentence_start(self):
+        self.assertEqual({("hint", "formal-in-informal")}, severities("You are about to delete {count} item", "Sie sind dabei, {count} Element zu löschen", "informal"))
+        self.assertIn(("hint", "formal-in-informal"), severities("Your default vault password was updated.", "Ihr Standard-Tresor-Passwort wurde aktualisiert.", "informal"))
+        self.assertIn(("hint", "formal-in-informal"), severities("Error: Your password is wrong", "Fehler: Ihr Passwort ist falsch", "informal"))
+        # "Sie"/"Ihr" = "they"/"its", die Quelle spricht niemanden an
+        self.assertNotIn("formal-in-informal", codes("Could not read local file. It will be checked again.", "Lokale Datei konnte nicht gelesen werden. Sie wird erneut geprüft.", "informal"))
+        self.assertNotIn("formal-in-informal", codes("The file was removed. Its creation time was: {time}.", "Die Datei wurde entfernt. Ihr Erstellungszeitpunkt war: {time}.", "informal"))
+
     def test_placeholder_not_in_source(self):
         self.assertIn("placeholder", codes("on the configured connection (%s)", "auf der %n Verbindung (%s)"))
         self.assertNotIn("placeholder", codes("%n files", "Eine Datei"))
@@ -272,11 +291,16 @@ class RuleTests(unittest.TestCase):
         self.assertIn("term", codes("Group folders encryption", "Verschlüsselung von Team-Ordnern"))
         self.assertNotIn("term", codes("Group folders encryption", "Verschlüsselung von Gruppenordnern"))
         self.assertNotIn("term", codes("No group folders or team folders yet", "Keine Gruppenordner oder Team-Ordner"))
+        self.assertNotIn("term", codes("The Group folders app … assign that team to a Team\nfolder.", "Die App Gruppenordner … einem Team-Ordner zuzuweisen."))
+        self.assertIn("term", codes("Group\nfolders encryption", "Verschlüsselung von Team-Ordnern"))
 
     def test_times(self):
         self.assertIn("times", codes("Clicked {count} times", "{count} Mal angeklickt"))
         self.assertIn("times", codes("Occurred %n times", "Trat %n Mal auf"))
         self.assertIn("times", codes("3 times", "3 Mal"))
+        self.assertIn("times", codes("Downloaded %n times", "%n mal heruntergeladen"))
+        self.assertIn("times", codes("{count} times", "{count} mal"))
+        self.assertNotIn("times", codes("Try again", "Versuche es noch mal"))
         self.assertNotIn("times", codes("Occurred %n times", "Trat %n-mal auf"))
         self.assertNotIn("times", codes("for the %n time", "zum %n. Mal"))
         self.assertNotIn("times", codes("for the first time", "zum ersten Mal"))
@@ -296,6 +320,21 @@ class RuleTests(unittest.TestCase):
         self.assertIn("informal-in-formal", codes("x", "Gib dein Passwort ein", "formal"))
         self.assertNotIn("informal-in-formal", codes("x", "App deinstallieren", "formal"))
         self.assertNotIn("informal-in-formal", codes("x", "benutzer@deine-nextcloud.org", "formal"))
+
+    def test_informal_imperative_in_formal(self):
+        self.assertIn(("hint", "informal-in-formal"), severities("When notifications are not set up correctly, show a regular warning", "Wenn Benachrichtigungen nicht korrekt eingerichtet sind, zeige regelmäßig eine Warnung", "formal"))
+        self.assertIn("informal-in-formal", codes("Click the button", "Klicke auf die Schaltfläche", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Click the button", "Klicken Sie auf die Schaltfläche", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Loading …", f"Lade{NBSP}…", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Parts of the file", "Teile der Datei", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Checking storage …", f"Prüfe Speicher{NBSP}…", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Creating folder …", f"Erstelle Ordner{NBSP}…", "formal"))
+        self.assertIn("informal-in-formal", codes("Open with %@", "Öffne mit %@", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Show all", "Alle anzeigen", "formal"))
+
+    def test_informal_ignores_quoted_foreign_du(self):
+        self.assertNotIn("informal-in-formal", codes('use "TVA non applicable – article 293 B du CGI".', '"TVA non applicable – article 293 B du CGI" verwenden.', "formal"))
+        self.assertIn("informal-in-formal", codes("Use your device", '"Nutze dein Gerät" auswählen, wenn du willst', "formal"))
 
 
 class ParserTests(unittest.TestCase):

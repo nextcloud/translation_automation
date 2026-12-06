@@ -99,7 +99,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | guest user (Talk) | Gastbenutzer | nicht "Gastnutzer"; gilt auch für externe Gastbenutzer ohne Nextcloud-Konto. "guest" allein bleibt "Gast" |
 | team folder | Team-Ordner | (nicht Teamordner) |
 | group folder | Gruppenordner | eigenes Konzept neben "Team folder" ➡️ "Team-Ordner" (4.3), beide nicht vermischen |
-| *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
+| *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
@@ -193,16 +193,16 @@ python3 -m unittest discover -s tests
 |---|---|---|
 | `placeholder` | Fehler | Platzhalter (`%s`, `%1$s`, `%n`, `{user}`) wie in der Quelle (Regel 1); `%n` nur, wenn es in der Quelle steht |
 | `nbsp-ellipsis` | Fehler | nbsp vor "…" |
-| `nbsp-unit` | Fehler | nbsp zwischen Zahl und `%`, `°`, `€` |
+| `nbsp-unit` | Fehler | nbsp zwischen Zahl und `%`, `°`, `€`; Platzhalter wie `%1 %2` oder `%1$s %2$s` sind ausgenommen |
 | `z-b` | Fehler | "z.&nbsp;B." mit nbsp |
 | `quotes` | Fehler | keine deutschen Anführungszeichen |
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
 | `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"); "group folder" nicht als "Team-Ordner" |
-| `times` | Fehler | `%n-mal` statt `%n Mal` |
+| `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
-| `formal-in-informal` | Fehler | "Sie/Ihnen/Ihre" mitten im Satz in `de` |
-| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` |
+| `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
+| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …") |
 | `filler` | Hinweis | "wirklich"/"erfolgreich" ohne Entsprechung in der Quelle |
 | `warning` | Hinweis | "Warning" ➡️ "Achtung" |
 | `configuration` | Hinweis | "Konfiguration" statt "Einrichtung" |
