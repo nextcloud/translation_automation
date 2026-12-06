@@ -31,7 +31,7 @@ BACKTICK = re.compile(r"`[^`\n]+`")
 MD_LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
 MD_BOLD = re.compile(r"\*\*|__")
 MD_ITALIC = re.compile(r"(?<![*\w])\*(?![*\s])|(?<![_\w])_(?![_\s])")
-URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+")
+URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]\\]+|www\.[^\s<>\"')\]\\]+")  # \ stopt de URL (Android \n, 6 dec 2026)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 LITERAL_ESCAPE = re.compile(r"\\[ntr\\\"']")
 QUOTE_MARKS = re.compile(r"[“”„»«\"]")  # aanhalingstekens zoals de bron (beslissingen.md); ' en ’ (apostrof) tellen niet
@@ -89,7 +89,7 @@ WARN_NL = [
     (re.compile(r"\brijke tekst\b", re.I), "rich text → opgemaakte tekst"),
     (re.compile(r"\b(ge)?(sluimer\w*|snooze\w*|gesnoozed)", re.I), "snooze → uitstellen"),
     (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
-    (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
+    (re.compile(r"(?<!recht )\bcontacten\b", re.I), "contact → contactpersoon"),  # uitzondering: Android-recht Contacten (6 dec 2026)
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
     (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
     (re.compile(r"\bster gegeven\b", re.I), "starred → met ster"),

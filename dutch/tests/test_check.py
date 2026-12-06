@@ -104,6 +104,10 @@ CASES = [
     ("Allows external applications", "Geeft externe applicaties toegang", "ok"),
     ("Applies to", "Van toepassing op", "ok"),                                 # van toepassing blijft
     ("Excel add-in", "Excel-invoegtoepassing", "ok"),                          # add-in blijft
+    ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
+    ("Local contacts", "Lokale contacten", "LET OP"),                          # contact → contactpersoon
+    ("See https://x.org/a\\n\\nNew", "Zie https://x.org/a\\n\\nNieuw", "ok"),    # \n stopt de URL (Android)
+    ("See https://x.org/a\\n\\nNew", "Zie https://x.org/b\\n\\nNieuw", "ERROR"),
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding
