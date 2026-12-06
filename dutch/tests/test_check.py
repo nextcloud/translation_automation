@@ -96,6 +96,10 @@ CASES = [
     ("Make the selection bold", "Selectie vet maken", "ok"),
     ("Italic", "Schuingedrukt", "LET OP"),                                     # italic → cursief
     ("Italic", "Cursief", "ok"),
+    ("RSS feed", "RSS-kanaal", "LET OP"),                                      # feed → feed
+    ("RSS feed", "RSS-feed", "ok"),
+    ("Activity feed", "Activiteitenkanaal", "LET OP"),
+    ("Update channel", "Updatekanaal", "ok"),                                  # echt kanaal blijft
     ("Move thread", "Conversatie verplaatsen", "LET OP"),                         # thread → thread
     ("Notify about calls", "Melding over telefoongesprekken", "LET OP"),          # call → oproep
     ("@-mentions only", "Alleen @-benoemingen", "LET OP"),                        # mention → vermelding

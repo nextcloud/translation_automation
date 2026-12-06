@@ -123,6 +123,7 @@ WARN_NL = [
     (re.compile(r"\broot[- ]?map\w*|\broot[- ]?director\w*", re.I), "root directory/folder → hoofdmap"),
     (re.compile(r"\w*back-?links?\w*", re.I), "backlink → terugverwijzing"),
     (re.compile(r"\b(dik|schuin)gedrukt\w*", re.I), "bold/italic → vet/cursief"),
+    (re.compile(r"\w*activiteitenkana\w*|\b(rss|atom)[- ]?kana\w*|\bkanaal ?lezer\w*", re.I), "feed → feed (RSS-feed, activiteitenfeed)"),
 ]
 
 
