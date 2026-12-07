@@ -59,7 +59,7 @@ way within the rules.
 | Transifex language code | `nl` (project `o:nextcloud:p:nextcloud`) |
 | Form of address | informal *je/jij/jouw*, never *u/uw* |
 | Reference language | German `de` (informal *du*), read from the repositories' `l10n/de.json` (a Dutch-team token cannot read other languages via the API) |
-| Style references | Microsoft (Dutch style guide + terminology) and Google (Android `values-nl` system strings). Apple is not used. The Transifex glossary is **not** used (mostly unreviewed, inconsistent) |
+| Style references | Microsoft (Dutch style guide + terminology), Google (Android `values-nl` system strings) and, since 7 Dec 2026, Apple (localization glossaries) for text that belongs to macOS or iOS: menu paths, system components, permission dialogs. Our own decisions still win (for example infinitive buttons, not Apple's imperative). The Transifex glossary is **not** used (mostly unreviewed, inconsistent) |
 | Spelling | Woordenlijst Nederlandse Taal (woordenlijst.org; a JavaScript app, so ask the translator to look words up), Taaladvies (taaladvies.net) |
 
 ### Order of precedence
@@ -80,6 +80,7 @@ Keep downloaded copies in `sources/` next to the tools and never publish them:
 - `sources/styleguide.md`: Microsoft's Dutch style guide converted to Markdown (section numbers as headings);
 - `sources/ms-terminology/DUTCH.tbx`: Microsoft Terminology (lookup: `tools/msterm.py`);
 - `sources/android/*_values{,-nl}.xml`: AOSP framework and Settings strings (lookup: `tools/android.py`).
+- `sources/apple/{ios,macos}/`: Apple localization glossaries (Dutch), downloaded with an Apple ID from developer.apple.com and not redistributed (lookup: `tools/apple.py`, which builds `sources/apple/apple.tsv`).
 
 Code and other languages come from clones under `repos/`: a sparse clone of `nextcloud/server` (l10n + the app
 folders you need), worktrees of the supported `stable*` branches, and shallow clones of apps
