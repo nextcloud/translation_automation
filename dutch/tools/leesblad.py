@@ -15,6 +15,9 @@ import sys
 
 TOOLS = pathlib.Path(__file__).parent
 PY = sys.executable
+sys.path.insert(0, str(TOOLS))
+from dagelijks import EIGEN, REGEL  # noqa: E402
+RECENT_VANAF = "2026-11-30"  # werk van anderen vanaf deze datum geldt als recent (CLAUDE.md regel 2)
 
 
 def _keuzes(folder):
@@ -53,7 +56,22 @@ def main(folders, naam, uit):
         res = subprocess.run([PY, str(TOOLS / "make_proposals.py"), "build", str(folder)], capture_output=True, text=True)
         if res.returncode:
             sys.exit(f"{folder}: build mislukt:\n{res.stdout}\n{res.stderr}")
-        rows_all += json.load(open(folder / "proposals.json", encoding="utf-8"))
+        # recent werk van een andere vertaler (CLAUDE.md regel 2, 3 dec 2026): vaste regel achter de toelichting
+        props = json.load(open(folder / "proposals.json", encoding="utf-8"))
+        by_id = {x["id"]: x for x in fetched}
+        for r in props:
+            x = by_id.get(r["id"], {})
+            anders = x.get("translator") not in (None, EIGEN) and x.get("origin") != "TM"
+            recent = (x.get("datetime_translated") or "")[:10] >= RECENT_VANAF
+            if anders and recent and r.get("current") and r.get("proposed") != r.get("current"):
+                note = (r.get("note") or "").strip()
+                if not note:
+                    sys.exit(f"{folder}: correctie van recent werk van een ander zonder toelichting ({r['source']!r}); noem de afspraak.")
+                if REGEL not in note:
+                    r["note"] = note + " " + REGEL
+                r["group"] = "andere vertaler; " + r.get("group", "")
+        json.dump(props, open(folder / "proposals.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+        rows_all += props
         fetched_all += fetched
     uit.mkdir(parents=True, exist_ok=True)
     n_bladen = max(1, -(-len(rows_all) // 100))
