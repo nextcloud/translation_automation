@@ -104,6 +104,10 @@ CASES = [
     ("Allows external applications", "Geeft externe applicaties toegang", "ok"),
     ("Applies to", "Van toepassing op", "ok"),                                 # van toepassing blijft
     ("Excel add-in", "Excel-invoegtoepassing", "ok"),                          # add-in blijft
+    ("Enable Live Photo", "Live Foto inschakelen", "LET OP"),                  # Live Photo → bewegende foto / iOS Live Photo
+    ("Enable Live Photo", "Live Photo inschakelen", "ok"),
+    ("Governance", "Governance", "LET OP"),                                    # governance → gegevensbeheer
+    ("Governance", "Gegevensbeheer", "ok"),
     ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
     ("Local contacts", "Lokale contacten", "LET OP"),                          # contact → contactpersoon
     ("See https://x.org/a\\n\\nNew", "Zie https://x.org/a\\n\\nNieuw", "ok"),    # \n stopt de URL (Android)

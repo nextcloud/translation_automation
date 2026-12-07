@@ -125,6 +125,8 @@ WARN_NL = [
     (re.compile(r"\b(dik|schuin)gedrukt\w*", re.I), "bold/italic → vet/cursief"),
     (re.compile(r"\w*activiteitenkana\w*|\b(rss|atom)[- ]?kana\w*|\bkanaal ?lezer\w*", re.I), "feed → feed (RSS-feed, activiteitenfeed)"),
     (re.compile(r"(?<!van )\btoepassing(en)?\b", re.I), "application → applicatie (extern) / app (Nextcloud)"),
+    (re.compile(r"\blive[- ]?foto", re.I), "Live Photo → bewegende foto (iOS: Live Photo)"),
+    (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
 ]
 
 
