@@ -186,6 +186,9 @@ TERMS = {
     r"\bTeamordner": "Team-Ordner",
     r"\bLinkvorschau": "Link-Vorschau",
     r"\bGastnutzer": "Gastbenutzer",
+    # Groß-/Kleinschreibung beachten: Bezeichner wie "TrayAccountPopup" oder
+    # "error_popup" bleiben unberührt.
+    r"\bPop(?:-up|up|Up| up)": "Pop-Up",
 }
 
 
