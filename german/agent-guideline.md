@@ -233,7 +233,7 @@ https://app.transifex.com/nextcloud/nextcloud/translate/#<sprache>/<ressource>/1
 | `1` | **Pflicht.** Eine beliebige Zahl nach dem Slug | `1` |
 | `<filter>` | Suchfilter, URL-kodiert (3.2) | `translation_text%3AFreigabe%20von%20Anfragen` |
 
-* **Ohne die Zahl** (`…/#de/agora/?q=…`) zeigt Transifex die Auswahl "Ressource auswählen" statt des Editors. Der Link ist dann nutzlos.
+* **Ohne die Zahl** (`…/#de/spreed/?q=…`) zeigt Transifex die Auswahl "Ressource auswählen" statt des Editors. Der Link ist dann nutzlos.
 * Projekt-Slug für die Apps ist `nextcloud/nextcloud`. Die Benutzerdokumentation ist ein eigenes Projekt (`nextcloud/nextcloud-user-documentation`, siehe 1.8).
 
 ### 3.2 Filter
