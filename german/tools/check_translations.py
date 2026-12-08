@@ -260,22 +260,39 @@ _OLD_SPELLING = re.compile(
 
 _URL = re.compile(r"https?://\S+")
 
-_TIMES = re.compile(r"(?<!zum )(?<!zum )(?:\d+|%(?:\d+\$)?[dun]|\{[A-Za-z0-9_.-]+\})[  ]Mal\b")
+_TIMES = re.compile(r"(?<!zum )(?<!zum )(?:\d+|%(?:\d+\$)?[dun]|\{[A-Za-z0-9_.-]+\})[  ][Mm]al\b")
 
-_FORMAL_WORD = re.compile(r"\b(Sie|Ihnen|Ihre[mnrs]?)\b")
+_FORMAL_WORD = re.compile(r"\b(Sie|Ihnen|Ihr|Ihre[mnrs]?)\b")
+_YOU = re.compile(r"(?i)\b(?:you|your|yours|yourself)\b")
+
+# Häufige du-Imperative. Ohne Wörter, die auch Nomen oder Fortschrittsmeldungen
+# sind ("Teile", "Stelle", "Lade …", "Speichere …").
+_INFORMAL_IMPERATIVE = re.compile(
+    r"(?<![\w-])(?:[Zz]eige|[Kk]licke|[Ww]ähle|[Gg]ib|[Öö]ffne|[Üü]berprüfe|[Pp]rüfe|[Vv]ersuche|[Gg]ehe|[Tt]ippe"
+    r"|[Ff]üge|[Ss]chaue?|[Aa]ktiviere|[Dd]eaktiviere|[Bb]estätige|[Ee]rstelle|[Rr]ichte|[Bb]eachte|[Kk]ontaktiere"
+    r"|[Nn]utze|[Vv]erwende)(?=\s+(?!Sie\b)\w)"
+)
+# Fortschrittsmeldungen ("Checking storage …" ➡️ "Prüfe Speicher …") sind 1. Person, kein Imperativ.
+_PROGRESSIVE = re.compile(r"(?:^|[.:!?]\s+)(?:Status:\s+)?[A-Za-z]+ing\b")
+
+# Fremdsprachige Wendungen in Anführungszeichen, z. B. "TVA non applicable – article 293 B du CGI".
+_QUOTED_FOREIGN_DU = re.compile(r'"[^"\n]*\bdu\s+[A-Z]{2,}\b[^"\n]*"')
 
 
-def _has_formal_address(text: str) -> bool:
-    """Großgeschriebenes Sie/Ihnen/Ihre mitten im Satz.
+def _formal_address(text: str) -> tuple[bool, bool]:
+    """Großgeschriebenes Sie/Ihnen/Ihr/Ihre als (mitten im Satz, am Satzanfang).
 
-    Am Satzanfang ist die Großschreibung mehrdeutig ("Sie" = "they") und wird
-    deshalb nicht gemeldet.
+    Am Satzanfang ist die Großschreibung mehrdeutig ("Sie" = "they", "Ihr" =
+    "her"/"their") und wird deshalb getrennt gemeldet.
     """
+    inside = initial = False
     for match in _FORMAL_WORD.finditer(text):
         before = text[: match.start()].rstrip(" \"'(" + NBSP)
-        if before and before[-1] not in ".!?:\n":
-            return True
-    return False
+        if before and before[-1] not in ".!?:\n>":
+            inside = True
+        else:
+            initial = True
+    return inside, initial
 
 
 def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, str]]:
@@ -317,7 +334,10 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     if re.search(r" …", tgt):
         yield ERROR, "nbsp-ellipsis", "Vor \"…\" gehört ein geschütztes Leerzeichen (nbsp)"
 
-    if re.search(r"(?:\d|\}|%(?:\d+\$)?[sdf]) (?:%|°|€)", tgt):
+    if any(
+        m.group(1) != "%" or not _PLACEHOLDER.match(tgt, m.start(1))
+        for m in re.finditer(r"(?:\d|\}|%(?:\d+\$)?[sdf]) (%|°|€)", tgt)
+    ):
         yield ERROR, "nbsp-unit", "Zwischen Zahl und %, ° oder € gehört ein geschütztes Leerzeichen (nbsp)"
 
     if re.search(r"\b[zZ]\.[ \u202f]?B\.", tgt):
@@ -335,8 +355,8 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     yield from _proper_noun_findings(src, tgt)
 
     if (
-        re.search(r"(?i)\bgroup ?folders?\b", src)
-        and not re.search(r"(?i)\bteam ?folders?\b", src)
+        re.search(r"(?i)\bgroup\s?folders?\b", src)
+        and not re.search(r"(?i)\bteam\s?folders?\b", src)
         and re.search(r"Team-Ordner", tgt)
     ):
         yield ERROR, "term", "\"Group folder\" ist \"Gruppenordner\", nicht \"Team-Ordner\""
@@ -368,10 +388,18 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     ):
         yield HINT, "configuration", "Nomen: \"Konfiguration\" statt \"Einrichtung\""
 
-    if variant == "informal" and _has_formal_address(tgt):
-        yield ERROR, "formal-in-informal", "Formelle Anrede in der informellen Variante (de)"
-    if variant == "formal" and re.search(r"(?i)(?<![\w@.-])(du|dich|dein(e[mnrs]?)?)(?![\w@-])", tgt):
-        yield ERROR, "informal-in-formal", "Informelle Anrede in der formellen Variante (de_DE)"
+    if variant == "informal":
+        inside, initial = _formal_address(tgt)
+        if inside:
+            yield ERROR, "formal-in-informal", "Formelle Anrede in der informellen Variante (de)"
+        elif initial and _YOU.search(src):
+            yield HINT, "formal-in-informal", "Sie/Ihr/Ihre am Satzanfang, und die Quelle spricht den Benutzer an: in de \"du\"/\"dein\""
+    if variant == "formal":
+        text = _QUOTED_FOREIGN_DU.sub(" ", tgt)
+        if re.search(r"(?i)(?<![\w@.-])(du|dich|dein(e[mnrs]?)?)(?![\w@-])", text):
+            yield ERROR, "informal-in-formal", "Informelle Anrede in der formellen Variante (de_DE)"
+        elif _INFORMAL_IMPERATIVE.search(text) and not _PROGRESSIVE.search(src):
+            yield HINT, "informal-in-formal", "du-Imperativ in der formellen Variante (de_DE): \"Zeigen Sie\" statt \"Zeige\""
 
 
 def check_file(path: str, variant: str | None = None) -> list[Finding]:
