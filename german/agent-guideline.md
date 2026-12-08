@@ -215,3 +215,40 @@ python3 -m unittest discover -s tests
 | `proper-noun` | Fehler | Eigennamen, Protokolle und Abkürzungen aus 1.5.2 in offizieller Schreibweise (`WebDAV`, `PeerTube`, `macOS`); Code, URLs, Pfade, Dateinamen und `occ`-Befehle sind ausgenommen. Steht die falsche Schreibweise schon in der Quelle, nur Hinweis |
 
 Hinweise sind Kandidaten zur manuellen Prüfung. Mit `--strict` führen auch sie zu Exit-Code 1, mit `--no-hints` werden sie ausgeblendet.
+
+## 🔗 3. Links zu einem String auf Transifex
+
+Berichte, Issues und Übergaben verlinken jeden genannten String im Transifex-Editor, damit ein Mensch ihn mit einem Klick prüfen kann.
+
+### 3.1 Aufbau
+
+```
+https://app.transifex.com/nextcloud/nextcloud/translate/#<sprache>/<ressource>/1?q=<filter>
+```
+
+| Teil | Inhalt | Beispiel |
+|---|---|---|
+| `<sprache>` | Sprachcode | `de` oder `de_DE` |
+| `<ressource>` | Slug der Ressource, wie in der API | `agora`, `assistant`, `spreed` |
+| `1` | **Pflicht.** Eine beliebige Zahl nach dem Slug | `1` |
+| `<filter>` | Suchfilter, URL-kodiert (3.2) | `translation_text%3AFreigabe%20von%20Anfragen` |
+
+* **Ohne die Zahl** (`…/#de/agora/?q=…`) zeigt Transifex die Auswahl "Ressource auswählen" statt des Editors. Der Link ist dann nutzlos.
+* Projekt-Slug für die Apps ist `nextcloud/nextcloud`. Die Benutzerdokumentation ist ein eigenes Projekt (`nextcloud/nextcloud-user-documentation`, siehe 1.8).
+
+### 3.2 Filter
+
+Ein Link öffnet eine **Suche**, keinen einzelnen String: Die API (v3) liefert nur String-Hashes, nicht die numerischen IDs des Editors. Der Filter muss deshalb genau einen String treffen.
+
+* `translation_text:<text>` sucht in der Übersetzung. **Bevorzugt**, getestet.
+* `text:<text>` sucht im englischen Quelltext. Nur für unübersetzte Strings verwenden; dieser Filter ist nicht getestet.
+* **Suchtext wählen:** ein kurzes, eindeutiges Stück aus dem String, ohne Platzhalter, HTML, geschützte Leerzeichen, "…" oder Anführungszeichen. Vor dem Verlinken mit den von Transifex geladenen Strings prüfen, dass das Stück nur in **einem** String der Ressource und Sprache vorkommt.
+* **Nach einer Änderung** mit dem **neuen** Text verlinken; der alte findet nichts mehr.
+* **URL-Kodierung** des ganzen Filters, z. B. mit `urllib.parse.quote(filter, safe="")`: `:` ➡️ `%3A`, Leerzeichen ➡️ `%20`, `"` ➡️ `%22`, Umlaute als UTF-8 (`ä` ➡️ `%C3%A4`).
+
+### 3.3 Beispiel
+
+String aus `agora`, Übersetzung "Freigabe von Anfragen global aktivieren, standardmäßig haben …":
+
+* `de`: `https://app.transifex.com/nextcloud/nextcloud/translate/#de/agora/1?q=translation_text%3AFreigabe%20von%20Anfragen%20global`
+* `de_DE`: `https://app.transifex.com/nextcloud/nextcloud/translate/#de_DE/agora/1?q=translation_text%3AFreigabe%20von%20Anfragen%20global`
