@@ -415,5 +415,11 @@
    "HTML-tags"
   ],
   "reden": "De punthaken horen bij de tekst (Notities iOS), het is geen HTML (8 dec 2026)."
+ },
+ "ℹ A Markdown rendering Dashboard widget to welcome all users.\n\n⚙ Configure via `Settings > Administration > Theming > Welcome widget`\n\n📄 Pick a Markdown document to be rendered in the widget\n\n💡 If no document is chosen, the widget won't be shown\n\n📝 Edit the Markdown document to update the widget in real-time\n\n🖼 Images are also supported\n\n💬 Configure a contact person to directly start a chat with (requires [Nextcloud Talk](https://apps.nextcloud.com/apps/spreed) to be installed)": {
+  "negeer": [
+   "code tussen backticks"
+  ],
+  "reden": "Het menupad tussen backticks is interfacetekst, geen code; het volgt de Nederlandse interface (Instellingen > Beheer > Thema's > Welkomstwidget). Besluit 8-12-2026."
  }
 }
