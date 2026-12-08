@@ -61,6 +61,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 * `Benutzer` statt `Nutzer` und nicht `Benutzende`, aber nur für Nextcloud-Konten: `Privatnutzer`, `Mastodon-Konten`. Ausnahme: "guest user" in Talk ist immer `Gastbenutzer`, auch ohne Nextcloud-Konto.
 * `Moderation` statt `Moderator`/`Moderatorin`,
 * `Gruppenordner` für "group folder" und `Team-Ordner` für "Team folder": zwei verschiedene Dinge.
+* `Thema` für "thread" in Talk, nicht `Thread`: `Themen`, `Thementitel`, `Themen-Benachrichtigungen`.
 * `%n-mal`, `3-mal` statt `%n Mal`.
 * Ein Bindestrich wird immer dann verwendet, wenn er das Wort schneller und besser erfassbar macht.
 
@@ -100,6 +101,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | team folder | Team-Ordner | (nicht Teamordner) |
 | group folder | Gruppenordner | eigenes Konzept neben "Team folder" ➡️ "Team-Ordner" (4.3), beide nicht vermischen |
 | *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
+| thread (Talk) | Thema | nicht "Thread", in `de` und `de_DE`; Plural "Themen", Zusammensetzungen "Thementitel", "Themen-ID", "Themen-Benachrichtigungen" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
