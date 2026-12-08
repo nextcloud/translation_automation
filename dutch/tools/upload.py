@@ -117,11 +117,17 @@ def run(proposals, dry_run):
 
     # 1. concurrency-controle
     current = _current(rows)
-    to_send, skipped = [], []
+    to_send, skipped, hervat = [], [], []
     for r in rows:
         now = current[r["id"]]
         then = fetched[r["id"]]
-        if now.get("strings") != then.get("translation") or bool(now.get("reviewed")) != bool(then.get("reviewed")):
+        if now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
+            # Hervatten na een onderbroken upload (time-out, 8 dec 2026): de string bevat al precies de goedgekeurde
+            # tekst en is gereviewd, dus dit is ons eigen werk. Opnieuw sturen is onschadelijk en zorgt voor
+            # terugleescontrole en opmerking.
+            hervat.append(r["nr"])
+            to_send.append(r)
+        elif now.get("strings") != then.get("translation") or bool(now.get("reviewed")) != bool(then.get("reviewed")):
             skipped.append({"nr": r["nr"], "id": r["id"], "reden": "gewijzigd sinds ophalen",
                             "toen": then.get("translation"), "nu": now.get("strings"),
                             "reviewed_nu": now.get("reviewed")})
@@ -130,7 +136,8 @@ def run(proposals, dry_run):
     plan = {"datetime": _now(), "dry_run": dry_run, "te_uploaden": [r["nr"] for r in to_send],
             "overgeslagen": skipped}
     _save(folder / "upload_plan.json", plan)
-    print(f"Te uploaden: {len(to_send)} rijen; overgeslagen (gewijzigd): {len(skipped)}  [{time.time() - t0:.1f} s]")
+    print(f"Te uploaden: {len(to_send)} rijen" + (f" (waarvan {len(hervat)} al eerder aangekomen, hervat)" if hervat else "")
+          + f"; overgeslagen (gewijzigd): {len(skipped)}  [{time.time() - t0:.1f} s]")
     for s in skipped:
         print(f"  OVERGESLAGEN rij {s['nr']}: nu {s['nu']!r} (reviewed={s['reviewed_nu']})")
     if dry_run:

@@ -110,6 +110,9 @@ CASES = [
     ("Governance", "Gegevensbeheer", "ok"),
     ("You demoted {user} from moderator", "Je hebt {user} gedegradeerd als moderator", "LET OP"),  # demote → moderatorrol afnemen
     ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "ok"),
+    ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
+    ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
+    ("Impersonate user", "Je voordoen als gebruiker", "ok"),
     ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
     ("Local contacts", "Lokale contacten", "LET OP"),                          # contact → contactpersoon
     ("See https://x.org/a\\n\\nNew", "Zie https://x.org/a\\n\\nNieuw", "ok"),    # \n stopt de URL (Android)

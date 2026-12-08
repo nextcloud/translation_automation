@@ -128,6 +128,7 @@ WARN_NL = [
     (re.compile(r"\blive[- ]?foto", re.I), "Live Photo → bewegende foto (iOS: Live Photo)"),
     (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
     (re.compile(r"(gedegradeerd|degraderen) (als|van) moderator|als moderator gedegradeerd", re.I), "demote from moderator → de moderatorrol afnemen"),
+    (re.compile(r"\bna(ge)?boots\w*", re.I), "impersonate → zich voordoen als"),
 ]
 
 
