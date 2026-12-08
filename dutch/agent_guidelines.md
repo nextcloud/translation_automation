@@ -59,7 +59,7 @@ way within the rules.
 | Transifex language code | `nl` (project `o:nextcloud:p:nextcloud`) |
 | Form of address | informal *je/jij/jouw*, never *u/uw* |
 | Reference language | German `de` (informal *du*), read from the repositories' `l10n/de.json` (a Dutch-team token cannot read other languages via the API) |
-| Style references | Microsoft (Dutch style guide + terminology) and Google (Android `values-nl` system strings). Apple is not used. The Transifex glossary is **not** used (mostly unreviewed, inconsistent) |
+| Style references | Microsoft (Dutch style guide + terminology), Google (Android `values-nl` system strings) and, since 7 Dec 2026, Apple (localization glossaries) for text that belongs to macOS or iOS: menu paths, system components, permission dialogs. Our own decisions still win (for example infinitive buttons, not Apple's imperative). The Transifex glossary is **not** used (mostly unreviewed, inconsistent) |
 | Spelling | Woordenlijst Nederlandse Taal (woordenlijst.org; a JavaScript app, so ask the translator to look words up), Taaladvies (taaladvies.net) |
 
 ### Order of precedence
@@ -80,6 +80,7 @@ Keep downloaded copies in `sources/` next to the tools and never publish them:
 - `sources/styleguide.md`: Microsoft's Dutch style guide converted to Markdown (section numbers as headings);
 - `sources/ms-terminology/DUTCH.tbx`: Microsoft Terminology (lookup: `tools/msterm.py`);
 - `sources/android/*_values{,-nl}.xml`: AOSP framework and Settings strings (lookup: `tools/android.py`).
+- `sources/apple/{ios,macos}/`: Apple localization glossaries (Dutch), downloaded with an Apple ID from developer.apple.com and not redistributed (lookup: `tools/apple.py`, which builds `sources/apple/apple.tsv`).
 
 Code and other languages come from clones under `repos/`: a sparse clone of `nextcloud/server` (l10n + the app
 folders you need), worktrees of the supported `stable*` branches, and shallow clones of apps
@@ -147,6 +148,15 @@ Tools are in [tools/](tools); they use only the Python standard library plus `op
    `--dry-run`. It refuses without approval or after changes, checks the resource accepts translations, skips strings
    changed since fetching, uploads + marks reviewed, reads back and posts the notes as comments. Afterwards, fetch the
    resource again and run the checks once more.
+
+**Full reading round** (correction round in which every translation still in use is read, unreviewed and
+reviewed alike, since old reviews by others do not count; only strings the translator approved on a sheet since
+30 Nov 2026 are skipped; not only what `check.py` flags): `python tools/leeslijst.py <resource> <round> app:<name>@<release>` (or `server:<dirs>`)
+writes `<round>/lijst.txt`; read every row and record only real corrections (decision conflicts or objective errors,
+never taste) in `<round>/keuzes.py` as `V = {nr: (proposal or [[old, new]], group, note[, question])}`; then
+`python tools/leesblad.py <round> [<round> …] --naam <name>` builds proposals, checks and sheets of at most 100 rows.
+`tools/herverdeel.py` merges sheets that are not yet uploaded and splits them into sheets of about 100 rows (it reads
+each sheet back first, so the translator's edits are kept).
 
 `tools/comments.py` replaces own comments (after approval). `tools/tx_api.py glossary nl --out …` exports the
 glossary (reference only).

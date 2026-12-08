@@ -31,7 +31,7 @@ BACKTICK = re.compile(r"`[^`\n]+`")
 MD_LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
 MD_BOLD = re.compile(r"\*\*|__")
 MD_ITALIC = re.compile(r"(?<![*\w])\*(?![*\s])|(?<![_\w])_(?![_\s])")
-URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+")
+URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]\\]+|www\.[^\s<>\"')\]\\]+")  # \ stopt de URL (Android \n, 6 dec 2026)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 LITERAL_ESCAPE = re.compile(r"\\[ntr\\\"']")
 QUOTE_MARKS = re.compile(r"[“”„»«\"]")  # aanhalingstekens zoals de bron (beslissingen.md); ' en ’ (apostrof) tellen niet
@@ -89,7 +89,7 @@ WARN_NL = [
     (re.compile(r"\brijke tekst\b", re.I), "rich text → opgemaakte tekst"),
     (re.compile(r"\b(ge)?(sluimer\w*|snooze\w*|gesnoozed)", re.I), "snooze → uitstellen"),
     (re.compile(r"\b(ge)?transcribe(er|ert|erd|erde|ren)\w*", re.I), "transcribe → transcriptie (werkwoord vermijden)"),
-    (re.compile(r"\bcontacten\b", re.I), "contact → contactpersoon"),
+    (re.compile(r"(?<!recht )\bcontacten\b", re.I), "contact → contactpersoon"),  # uitzondering: Android-recht Contacten (6 dec 2026)
     (re.compile(r"vergaderruimte", re.I), "breakout room → aparte ruimte, room → ruimte"),
     (re.compile(r"voice[- ]?rooms?|spraak room", re.I), "voice room → spraakruimte"),
     (re.compile(r"\bster gegeven\b", re.I), "starred → met ster"),
@@ -97,6 +97,9 @@ WARN_NL = [
     (re.compile(r"\bsnelle schakelaars?\b|\bsnelkeuzes?\b", re.I), "quick toggles / quick settings → snelle instellingen"),
     (re.compile(r"\w*werkblad\w*", re.I), "spreadsheet → spreadsheet (werkblad alleen voor worksheet)"),
     (re.compile(r"\w*proofsleutel\w*|\bproof[- ]?keys?\b", re.I), "proof key → verificatiesleutel"),
+    (re.compile(r"syntax(is)?(accentuering|kleuring|hervorhebung)|syntax highlighting", re.I), "syntax highlighting → syntaxismarkering"),
+    (re.compile(r"\b(opent|open|openen|sluit|sluiten) (de )?lade\b|\bnavigatielade\b|\bdrawer\b", re.I), "navigation drawer → navigatiemenu"),
+    (re.compile(r"\w*machtiging\w*|\btoestemming \"|\w+toestemming\w*", re.I), "permission → recht/rechten (Android: Google; server: deelrechten)"),
     (re.compile(r"\bconversatie", re.I), "conversation → gesprek; thread → thread"),
     (re.compile(r"\btelefoongesprek", re.I), "call → oproep"),
     (re.compile(r"\b(@-)?benoeming|\bvernoem", re.I), "mention → vermelden / vermelding"),
@@ -110,6 +113,20 @@ WARN_NL = [
     (re.compile(r"^admin$|\badmins?\b(?!-)", re.I), "admin → beheerder"),
     (re.compile(r"\bupdaten\b|\bgeüpdatet\b", re.I), "update → bijwerken (Microsoft-terminologie)"),
     (re.compile(r"\b(leegmaken|schoonmaken) op afstand\b|\btoestel(len)?\b", re.I), "wissen op afstand / apparaat"),
+    (re.compile(r"\bmappings?\b|\w+mapping\w*", re.I), "mapping (LDAP) → koppeling"),
+    (re.compile(r"\bquota's\b|\bquotas\b|\bquotum's\b", re.I), "quota → quotum, meervoud quota"),
+    (re.compile(r"\bshortcuts?\b|\btoetsenbordsnelkoppeling\w*|\bsnelkoppelingstoets\w*", re.I), "shortcut key → sneltoets"),
+    (re.compile(r"\bthuismap\w*|\bhome[- ]?map\w*|\bhome[- ]?folder\b|\bthuisdirector\w*", re.I), "home folder → basismap"),
+    (re.compile(r"\b(latitude|longitude)\b", re.I), "latitude/longitude → breedtegraad/lengtegraad"),
+    (re.compile(r"\w*aankoppel\w*", re.I), "mount → koppelen; mount point → koppelpunt"),
+    (re.compile(r"\b(on)?gesorteerde lijst\b", re.I), "ordered/unordered list → geordende/ongeordende lijst"),
+    (re.compile(r"\broot[- ]?map\w*|\broot[- ]?director\w*", re.I), "root directory/folder → hoofdmap"),
+    (re.compile(r"\w*back-?links?\w*", re.I), "backlink → terugverwijzing"),
+    (re.compile(r"\b(dik|schuin)gedrukt\w*", re.I), "bold/italic → vet/cursief"),
+    (re.compile(r"\w*activiteitenkana\w*|\b(rss|atom)[- ]?kana\w*|\bkanaal ?lezer\w*", re.I), "feed → feed (RSS-feed, activiteitenfeed)"),
+    (re.compile(r"(?<!van )\btoepassing(en)?\b", re.I), "application → applicatie (extern) / app (Nextcloud)"),
+    (re.compile(r"\blive[- ]?foto", re.I), "Live Photo → bewegende foto (iOS: Live Photo)"),
+    (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
 ]
 
 
@@ -206,8 +223,12 @@ def check_pair(src, tr):
     if fs and ft and fs.isupper() != ft.isupper() and not starts_special:
         warns.append("beginhoofdletter wijkt af van de bron")
 
+    # dubbele accolade die niet in de bron staat (gemiste tikfout: {{linkstart}, 5 dec 2026)
+    if tr.count("{{") > src.count("{{") or tr.count("}}") > src.count("}}"):
+        errs.append("opmaak: dubbele accolade {{ of }} die niet in de bron staat")
+
     # beslissingen
-    plain = BACKTICK.sub("§", PLACEHOLDER.sub("§", tr))
+    plain =BACKTICK.sub("§", PLACEHOLDER.sub("§", tr))
     for rx, msg in ERRORS_NL:
         if rx.search(plain):
             errs.append(msg)

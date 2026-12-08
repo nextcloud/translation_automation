@@ -6,15 +6,22 @@
     Rijen met "alleen reviewen" in de groep (ongewijzigd voorgelegd) krijgen een paarse markering.
     python tools/sheet.py write <proposals.json> <blad.xlsx> --correctie
         correctieblad: "Huidig Nederlands" staat direct na "Engels" (het is de tekst die verandert).
+        de gewijzigde woorden in het voorstel staan vet (niet als meer dan de helft van de zin anders is).
     python tools/sheet.py read  <blad.xlsx> <proposals.json>   # neemt jouw correcties over in proposals.json
 
 Weigert te schrijven als het blad open is (lock-bestand ernaast).
+Na het schrijven opent het blad in het standaardprogramma voor .xlsx; --geen-open slaat dat over.
 """
+import difflib
 import json
+import os
 import pathlib
+import re
 import sys
 
 from openpyxl import Workbook, load_workbook
+from openpyxl.cell.rich_text import CellRichText, TextBlock
+from openpyxl.cell.text import InlineFont
 from openpyxl.styles import Alignment, Font, PatternFill
 
 COLS = [  # (kop, veld, breedte) — volgorde op verzoek van de vertaler (30-11-2026)
@@ -39,6 +46,8 @@ QUESTION = PatternFill("solid", fgColor="F8CBAD")
 CHANGED = PatternFill("solid", fgColor="C6EFCE")
 READ = PatternFill("solid", fgColor="DDEBF7")
 REVIEW = PatternFill("solid", fgColor="E4DFEC")  # paars: ongewijzigd, alleen reviewen
+BOLD = InlineFont(b=True)
+OPEN = True  # blad na schrijven openen (uit met --geen-open)
 
 
 def _text(v):
@@ -57,6 +66,40 @@ def _basis(xlsx):
 def _locked(path):
     p = pathlib.Path(path)
     return any((p.parent / n).exists() for n in (f".~lock.{p.name}#", f"~${p.name}"))
+
+
+_TOK = re.compile(r"\s+|\w+|[^\w\s]")
+BOLD_MAX = 0.5  # meer dan de helft van de woorden gewijzigd = hele zin anders: niets vet
+
+
+def _bold_changes(old, new):
+    """Voorstel als rich text met de gewijzigde woorden vet (vertaler, 06-12-2026).
+    Geeft None als er niets zinnigs vet te maken is (geen oude tekst, meervoud, of grotendeels herschreven)."""
+    if not isinstance(old, str) or not isinstance(new, str) or not old or old == new:
+        return None
+    a, b = _TOK.findall(old), _TOK.findall(new)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    marked = [False] * len(b)
+    for op, _, _, j1, j2 in sm.get_opcodes():
+        if op in ("replace", "insert"):
+            for j in range(j1, j2):
+                marked[j] = not b[j].isspace()
+    words = [t for t in b if not t.isspace()]
+    n_marked = sum(1 for t, m in zip(b, marked) if m)
+    if not n_marked or not words or n_marked / len(words) > BOLD_MAX:
+        return None
+    # aaneengesloten vette stukken samenvoegen (spaties ertussen ook vet)
+    for j in range(1, len(b) - 1):
+        if b[j].isspace() and marked[j - 1] and marked[j + 1]:
+            marked[j] = True
+    parts, buf, cur = [], "", marked[0]
+    for t, m in zip(b, marked):
+        if m != cur:
+            parts.append(TextBlock(BOLD, buf) if cur else buf)
+            buf, cur = "", m
+        buf += t
+    parts.append(TextBlock(BOLD, buf) if cur else buf)
+    return CellRichText(parts)
 
 
 def write(proposals, xlsx, prev=None, correction=False):
@@ -97,8 +140,13 @@ def write(proposals, xlsx, prev=None, correction=False):
             return 1
         return 2
     order = sorted(rows, key=lambda r: (rank(r), r["nr"]))
+    i_prop = FIELDS.index("proposed")
     for r in order:
-        ws.append([_text(r.get(f)) for _, f, _ in COLS])
+        vals = [_text(r.get(f)) for _, f, _ in COLS]
+        rich = _bold_changes(r.get("current"), r.get("proposed")) if correction else None
+        if rich is not None:
+            vals[i_prop] = rich
+        ws.append(vals)
     for idx, (_, field, width) in enumerate(COLS, 1):
         letter = ws.cell(1, idx).column_letter
         ws.column_dimensions[letter].width = width
@@ -130,6 +178,9 @@ def write(proposals, xlsx, prev=None, correction=False):
     json.dump(rows, open(_basis(xlsx), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     n_changed = sum(1 for r in rows if r.get("changed"))
     print(f"{len(rows)} rijen geschreven naar {xlsx}" + (f" ({n_changed} gewijzigd, bovenaan)" if prev else ""))
+    # Vertaler 04-12-2026: een nieuw blad meteen openen in het standaardprogramma voor .xlsx
+    if OPEN and hasattr(os, "startfile"):
+        os.startfile(str(pathlib.Path(xlsx).resolve()))
 
 
 def read(xlsx, proposals):
@@ -176,5 +227,6 @@ def read(xlsx, proposals):
 if __name__ == "__main__":
     args = sys.argv[1:]
     prev = args[args.index("--prev") + 1] if "--prev" in args else None
+    OPEN = "--geen-open" not in args
     cmd, a, b = args[:3]
     write(a, b, prev, "--correctie" in args) if cmd == "write" else read(a, b)
