@@ -114,6 +114,19 @@ class RuleTests(unittest.TestCase):
         self.assertIn("term", codes("Link preview", "Linkvorschau"))
         self.assertNotIn("term", codes("Team folder", "Team-Ordner"))
 
+    def test_pop_up_term(self):
+        self.assertIn("term", codes("Use a popup to authenticate", "Popup zur Authentifizierung verwenden"))
+        self.assertIn("term", codes("Use a pop-up to authenticate", "Pop-up zur Authentifizierung verwenden"))
+        self.assertIn("term", codes("Please allow pop-up windows.", "Bitte Pop-up-Fenster erlauben."))
+        self.assertIn("term", codes("please allow popups", "bitte Pop-ups erlauben"))
+        self.assertIn("term", codes("Authorization pop-up closed", "Anmelde-Pop-up wurde geschlossen"))
+        self.assertIn("term", codes("Show popup", "PopUp anzeigen"))
+        self.assertNotIn("term", codes("Use a popup to authenticate", "Pop-Up zur Authentifizierung verwenden"))
+        self.assertNotIn("term", codes("please allow popups", "bitte Pop-Ups erlauben"))
+        self.assertNotIn("term", codes("Authorization pop-up closed", "Anmelde-Pop-Up wurde geschlossen"))
+        self.assertNotIn("term", codes("TrayAccountPopup", "TrayAccountPopup"))
+        self.assertNotIn("term", codes("error_popup", "error_popup"))
+
     def test_guest_user_term(self):
         self.assertIn("term", codes("external guest users", "externe Gastnutzer"))
         self.assertIn("term", codes("for guest users", "für Gastnutzern"))
