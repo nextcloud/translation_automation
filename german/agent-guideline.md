@@ -103,6 +103,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
 | thread (Talk) | Thema | nicht "Thread", in `de` und `de_DE`; Plural "Themen", Zusammensetzungen "Thementitel", "Themen-ID", "Themen-Benachrichtigungen" |
 | access token | Zugriffstoken | kein Schlüssel, also nicht "Zugriffsschlüssel"; Zusammensetzungen "OAuth-Zugriffstoken", "Standard-Zugriffstoken". "access key" bleibt "Zugriffsschlüssel" |
+| token | das Token | Artikel "das" wie im [Duden](https://www.duden.de/rechtschreibung/Token), auch in allen Zusammensetzungen: "Ungültiges Zugriffstoken", "Persönliches Zugriffstoken", "das API-Token", "Das Token ist abgelaufen" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
@@ -202,6 +203,7 @@ python3 -m unittest discover -s tests
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
 | `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"); "group folder" nicht als "Team-Ordner"; "access token" nicht als "Zugriffsschlüssel" |
+| `token-article` | Hinweis | "der Token", "einen Token", "Ungültiger Token" statt "das Token"; "der"/"den" kann auch Plural sein ("Anzahl der Token") |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |

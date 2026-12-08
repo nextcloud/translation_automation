@@ -275,6 +275,16 @@ _INFORMAL_IMPERATIVE = re.compile(
 # Fortschrittsmeldungen ("Checking storage …" ➡️ "Prüfe Speicher …") sind 1. Person, kein Imperativ.
 _PROGRESSIVE = re.compile(r"(?:^|[.:!?]\s+)(?:Status:\s+)?[A-Za-z]+ing\b")
 
+# "das Token" (agent-guideline.md 1.5.1): männliche Artikel und Adjektivendungen vor
+# "Token" oder einer Zusammensetzung. "der"/"den" kann auch Plural sein, daher Hinweis.
+_TOKEN_MASCULINE = re.compile(
+    r"(?<![\w-])(?!(?:Immer|Aber|Oder|Über|Hier|Wieder|Weiter|Später|Vorher)\b)"
+    r"(?:(?:[Dd]er|[Dd]en|[Ee]inen|[Kk]einen|[Dd]einen|[Ii]hren|[Dd]ieser|[Dd]iesen|[A-ZÄÖÜ][a-zäöü]+er)"
+    r"\s+(?:[a-zäöü][\w()]*(?:er|en)\s+)?"
+    r"|(?:[Ee]in|[Kk]ein|[Dd]ein|[Ii]hr|[Ss]ein)\s+[a-zäöü][\w()]*er\s+)"
+    r"[\w()-]*[Tt]oken\b(?![-\w])"
+)
+
 # Fremdsprachige Wendungen in Anführungszeichen, z. B. "TVA non applicable – article 293 B du CGI".
 _QUOTED_FOREIGN_DU = re.compile(r'"[^"\n]*\bdu\s+[A-Z]{2,}\b[^"\n]*"')
 
@@ -363,6 +373,9 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
 
     if re.search(r"(?i)\baccess[\s-]?tokens?\b", src) and re.search(r"(?i)zugriffsschlüssel", tgt):
         yield ERROR, "term", "\"Access token\" ist \"Zugriffstoken\", nicht \"Zugriffsschlüssel\""
+
+    if _TOKEN_MASCULINE.search(tgt):
+        yield HINT, "token-article", "Artikel \"das\": \"das Token\", \"Ungültiges Zugriffstoken\""
 
     if _TIMES.search(tgt):
         yield ERROR, "times", "Mit Ziffer oder Platzhalter \"-mal\" schreiben: \"%n-mal\", \"3-mal\""
