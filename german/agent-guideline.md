@@ -10,6 +10,11 @@ Nextcloud unterscheidet strikt zwischen dem lockeren "du" (`de`) und dem geschä
 * **Regel:** Keine passiv-aggressiven oder zu roboterhaften Formulierungen.
 * **Hinweis:** Die direkte Anrede ("du"/"Sie") wo sinnvoll möglich ganz vermieden
   * `Do you want to delete this file?` ➡️ `Soll diese Datei gelöscht werden?` statt `Willst du …`/`Wollen Sie …`
+* **Ausnahme: Prompts an die KI.** Beispiel-Prompts, die der Benutzer an die KI schickt (Assistant), sprechen die KI an, nicht den Benutzer. Sie werden in `de` **und** `de_DE` ohne Anrede übersetzt, wo das nicht geht informell ("du"), nie mit "Sie":
+  * `Can you create a share link for me?` ➡️ `Erstelle einen Freigabelink für mich`
+  * `Which actions can you do for me?` ➡️ `Welche Aktionen kannst du für mich ausführen?`
+  * `Can you give me a route from Munich to Berlin using public transport?` ➡️ `Ich hätte gerne eine Verbindung von München nach Berlin mit öffentlichen Verkehrsmitteln`
+  * Texte, in denen die KI oder die App den Benutzer anspricht ("What can I help you with today?"), bleiben in `de_DE` formell.
 * Der Platzhalter "Hier wird nur de_DE verwendet" wird nicht mehr verwendet. Wird eine informelle Übersetzung angefertigt, darf sie **keine** formelle Anrede enthalten – kein Copy & Paste aus `de_DE`.
 
 ### 1.2. Variablen, Platzhalter & Code sind heilig
@@ -204,7 +209,7 @@ python3 -m unittest discover -s tests
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
-| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …") |
+| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …"). Bekannte Prompts an die KI aus 1.1 (Liste `_AI_PROMPTS`) sind ausgenommen |
 | `filler` | Hinweis | "wirklich"/"erfolgreich" ohne Entsprechung in der Quelle |
 | `warning` | Hinweis | "Warning" ➡️ "Achtung" |
 | `configuration` | Hinweis | "Konfiguration" statt "Einrichtung" |

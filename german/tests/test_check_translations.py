@@ -332,6 +332,12 @@ class RuleTests(unittest.TestCase):
         self.assertIn("informal-in-formal", codes("Open with %@", "Öffne mit %@", "formal"))
         self.assertNotIn("informal-in-formal", codes("Show all", "Alle anzeigen", "formal"))
 
+    def test_ai_prompts_may_be_informal(self):
+        self.assertNotIn("informal-in-formal", codes("Which actions can you do for me?", "Welche Aktionen kannst du für mich ausführen?", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Can you create a share link for me?", "Erstelle einen Freigabelink für mich", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Create a scheduled task to send me the weather every morning ", "Erstelle eine geplante Aufgabe, die mir jeden Morgen die Wettervorhersage schickt ", "formal"))
+        self.assertIn("informal-in-formal", codes("Which actions can you do?", "Welche Aktionen kannst du ausführen?", "formal"))
+
     def test_informal_ignores_quoted_foreign_du(self):
         self.assertNotIn("informal-in-formal", codes('use "TVA non applicable – article 293 B du CGI".', '"TVA non applicable – article 293 B du CGI" verwenden.', "formal"))
         self.assertIn("informal-in-formal", codes("Use your device", '"Nutze dein Gerät" auswählen, wenn du willst', "formal"))
