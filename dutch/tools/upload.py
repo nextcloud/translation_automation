@@ -21,6 +21,7 @@ import json
 import pathlib
 import sys
 import time
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -28,6 +29,8 @@ import tx_api  # noqa: E402
 from check import check_row  # noqa: E402
 
 LANG = "nl"
+ORG = "o:nextcloud"
+from dagelijks import EIGEN, PROJECT  # noqa: E402
 BULK_FROM = 10        # meer rijen dan dit per resource: controle en teruglezen in bulk
 COMMENT_WORKERS = 4   # opmerkingen tegelijk plaatsen
 
@@ -166,13 +169,30 @@ def run(proposals, dry_run):
     todo = [r for r in ok_rows if (r.get("note") or "").strip() and r["id"] not in comments]
 
     def post(r):
+        """Eén opmerking per string (vertaler, 8 dec 2026): de nieuwe, goedgekeurde toelichting vervangt onze eerdere
+        toelichtingen op die string. Eigen berichten met een @-vermelding (gesprek met collega's) blijven staan."""
         note = r["note"].strip()
         try:
+            oud, _ = tx_api.get_all("/resource_string_comments", {
+                "filter[organization]": ORG, "filter[project]": PROJECT,
+                "filter[resource_string]": r["string_id"], "filter[author]": EIGEN})
+            oud = [c for c in oud if (c["relationships"].get("language") or {}).get("data", {}).get("id") == f"l:{LANG}"
+                   and "@" not in c["attributes"]["message"]]
             resp = tx_api.post_comment(r["string_id"], LANG, note)
-            return r, {"nr": r["nr"], "comment_id": (resp or {}).get("data", {}).get("id"),
-                       "message": note, "datetime": _now()}
+            entry = {"nr": r["nr"], "comment_id": (resp or {}).get("data", {}).get("id"),
+                     "message": note, "datetime": _now()}
         except tx_api.TxError as e:
             return r, {"nr": r["nr"], "fout": str(e)}
+        vervangen = []
+        for c in oud:
+            try:
+                tx_api._request("DELETE", tx_api._url("/resource_string_comments/" + urllib.parse.quote(c["id"], safe="")))
+                vervangen.append(c["attributes"]["message"])
+            except tx_api.TxError as e:
+                entry["fout_vervangen"] = str(e)
+        if vervangen:
+            entry["vervangen"] = vervangen
+        return r, entry
 
     posted = 0
     # Transifex kent geen bulk voor opmerkingen; een paar tegelijk blijft ruim onder 500 verzoeken/minuut
@@ -181,8 +201,10 @@ def run(proposals, dry_run):
             comments[r["id"]] = entry
             posted += "fout" not in entry
             _save(cpath, comments)
-    fouten = [e for e in comments.values() if "fout" in e]
-    print(f"Opmerkingen geplaatst: {posted}" + (f"; fouten: {len(fouten)}" if fouten else "")
+    fouten = [e for e in comments.values() if "fout" in e or "fout_vervangen" in e]
+    n_verv = sum(1 for r in todo if comments.get(r["id"], {}).get("vervangen"))
+    print(f"Opmerkingen geplaatst: {posted}" + (f" (waarvan {n_verv} ter vervanging van een eerdere)" if n_verv else "")
+          + (f"; fouten: {len(fouten)}" if fouten else "")
           + f"  [{time.time() - t0:.1f} s]")
 
 
