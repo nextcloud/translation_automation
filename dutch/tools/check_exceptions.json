@@ -409,5 +409,11 @@
    "dubbele spatie"
   ],
   "reden": "De bron heeft zelf een dubbele spatie; opmaak zoals de bron (desktopclient, 6 dec 2026)."
+ },
+ "<Please provide as much details as possible about what you were doing when the crash occurred.>": {
+  "negeer": [
+   "HTML-tags"
+  ],
+  "reden": "De punthaken horen bij de tekst (Notities iOS), het is geen HTML (8 dec 2026)."
  }
 }

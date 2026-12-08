@@ -127,6 +127,7 @@ WARN_NL = [
     (re.compile(r"(?<!van )\btoepassing(en)?\b", re.I), "application → applicatie (extern) / app (Nextcloud)"),
     (re.compile(r"\blive[- ]?foto", re.I), "Live Photo → bewegende foto (iOS: Live Photo)"),
     (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
+    (re.compile(r"(gedegradeerd|degraderen) (als|van) moderator|als moderator gedegradeerd", re.I), "demote from moderator → de moderatorrol afnemen"),
 ]
 
 

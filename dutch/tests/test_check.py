@@ -108,6 +108,8 @@ CASES = [
     ("Enable Live Photo", "Live Photo inschakelen", "ok"),
     ("Governance", "Governance", "LET OP"),                                    # governance → gegevensbeheer
     ("Governance", "Gegevensbeheer", "ok"),
+    ("You demoted {user} from moderator", "Je hebt {user} gedegradeerd als moderator", "LET OP"),  # demote → moderatorrol afnemen
+    ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "ok"),
     ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
     ("Local contacts", "Lokale contacten", "LET OP"),                          # contact → contactpersoon
     ("See https://x.org/a\\n\\nNew", "Zie https://x.org/a\\n\\nNieuw", "ok"),    # \n stopt de URL (Android)
