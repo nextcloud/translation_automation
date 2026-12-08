@@ -361,6 +361,9 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     ):
         yield ERROR, "term", "\"Group folder\" ist \"Gruppenordner\", nicht \"Team-Ordner\""
 
+    if re.search(r"(?i)\baccess[\s-]?tokens?\b", src) and re.search(r"(?i)zugriffsschlüssel", tgt):
+        yield ERROR, "term", "\"Access token\" ist \"Zugriffstoken\", nicht \"Zugriffsschlüssel\""
+
     if _TIMES.search(tgt):
         yield ERROR, "times", "Mit Ziffer oder Platzhalter \"-mal\" schreiben: \"%n-mal\", \"3-mal\""
 

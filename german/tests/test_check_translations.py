@@ -294,6 +294,11 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("The Group folders app … assign that team to a Team\nfolder.", "Die App Gruppenordner … einem Team-Ordner zuzuweisen."))
         self.assertIn("term", codes("Group\nfolders encryption", "Verschlüsselung von Team-Ordnern"))
 
+    def test_access_token(self):
+        self.assertIn("term", codes("Personal access token", "Persönlicher Zugriffsschlüssel"))
+        self.assertNotIn("term", codes("Personal access token", "Persönlicher Zugriffstoken"))
+        self.assertNotIn("term", codes("Secret access key", "Geheimer Zugriffsschlüssel"))
+
     def test_times(self):
         self.assertIn("times", codes("Clicked {count} times", "{count} Mal angeklickt"))
         self.assertIn("times", codes("Occurred %n times", "Trat %n Mal auf"))
