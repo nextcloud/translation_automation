@@ -114,6 +114,14 @@ class RuleTests(unittest.TestCase):
         self.assertIn("term", codes("Link preview", "Linkvorschau"))
         self.assertNotIn("term", codes("Team folder", "Team-Ordner"))
 
+    def test_example_domain_term(self):
+        self.assertIn("term", codes("name@example.org", "name@beispiel.de"))
+        self.assertIn("term", codes("https://matrix.example.com", "https://matrix.beispiel.com"))
+        self.assertIn("term", codes("e.g. https://example.org", "z.\u00a0B. https://Beispiel.org"))
+        self.assertNotIn("term", codes("name@example.com", "name@example.org"))
+        self.assertNotIn("term", codes("For example", "Zum Beispiel"))
+        self.assertNotIn("term", codes("Example: test", "Beispiel. Test"))
+
     def test_pop_up_term(self):
         self.assertIn("term", codes("Use a popup to authenticate", "Popup zur Authentifizierung verwenden"))
         self.assertIn("term", codes("Use a pop-up to authenticate", "Pop-up zur Authentifizierung verwenden"))

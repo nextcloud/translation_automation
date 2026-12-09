@@ -63,6 +63,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 * `Gruppenordner` für "group folder" und `Team-Ordner` für "Team folder": zwei verschiedene Dinge.
 * `Thema` für "thread" in Talk, nicht `Thread`: `Themen`, `Thementitel`, `Themen-Benachrichtigungen`.
 * `Pop-Up` für "popup" und "pop-up", nicht `Popup` oder `Pop-up`: `Pop-Ups`, `Pop-Up-Fenster`.
+* Beispieldomain `example.org`, auch wenn die Quelle `example.com` verwendet. Keine `beispiel.de` oder andere erfundene Domains: Sie sind nicht reserviert und können registriert werden.
 * `ablösen` für "unpin" als Gegenstück zu `anheften` ("pin"), nicht `abheften`, `lösen` oder `Fixierung aufheben`: `Nachricht ablösen`, `abgelöst`.
 * `%n-mal`, `3-mal` statt `%n Mal`.
 * Ein Bindestrich wird immer dann verwendet, wenn er das Wort schneller und besser erfassbar macht.
@@ -105,6 +106,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
 | popup, pop-up | Pop-Up | in `de` und `de_DE`, nicht "Popup" oder "Pop-up"; Plural "Pop-Ups", Zusammensetzungen "Pop-Up-Fenster", "Anmelde-Pop-Up". Bezeichner im Code (`TrayAccountPopup`) bleiben |
 | thread (Talk) | Thema | nicht "Thread", in `de` und `de_DE`; Plural "Themen", Zusammensetzungen "Thementitel", "Themen-ID", "Themen-Benachrichtigungen" |
+| example.com, example.org | example.org | in `de` und `de_DE`, auch für "example.com"; nicht "beispiel.de", "beispiel.com" oder erfundene Domains wie "MeineNeueNextcloud.de", denn nur example.com/.org/.net sind für Beispiele reserviert ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)). Subdomains und Adressen bleiben: `name@example.org`, `mail.example.org`, `https://example.org/pfad` |
 | pin / unpin | anheften / ablösen | nicht "abheften", "lösen" oder "Fixierung aufheben"; "Unpin message" ➡️ "Nachricht ablösen", "Message unpinned" ➡️ "Nachricht abgelöst", "Until unpin" ➡️ "Bis zum Ablösen" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
@@ -204,7 +206,7 @@ python3 -m unittest discover -s tests
 | `quotes` | Fehler | keine deutschen Anführungszeichen |
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
-| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"); "group folder" nicht als "Team-Ordner" |
+| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"); "group folder" nicht als "Team-Ordner" |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |

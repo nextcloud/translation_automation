@@ -189,6 +189,8 @@ TERMS = {
     # Groß-/Kleinschreibung beachten: Bezeichner wie "TrayAccountPopup" oder
     # "error_popup" bleiben unberührt.
     r"\bPop(?:-up|up|Up| up)": "Pop-Up",
+    # Nur example.com/.org/.net sind für Beispiele reserviert (RFC 2606).
+    r"(?i)\bbeispiel\.(?:de|com|org|net)\b": "example.org",
 }
 
 
