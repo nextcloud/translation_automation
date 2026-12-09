@@ -122,6 +122,12 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("For example", "Zum Beispiel"))
         self.assertNotIn("term", codes("Example: test", "Beispiel. Test"))
 
+    def test_handle_carefully_term(self):
+        self.assertIn("term", codes("This token must be handled carefully.", "Dieses Token muss vorsichtig behandelt werden."))
+        self.assertIn("term", codes("Handle the key carefully", "Den Schlüssel vorsichtig verwalten"))
+        self.assertNotIn("term", codes("This token must be handled carefully.", "Dieses Token muss vertraulich behandelt werden."))
+        self.assertNotIn("term", codes("Be careful when deleting.", "Sei vorsichtig beim Löschen."))
+
     def test_pop_up_term(self):
         self.assertIn("term", codes("Use a popup to authenticate", "Popup zur Authentifizierung verwenden"))
         self.assertIn("term", codes("Use a pop-up to authenticate", "Pop-up zur Authentifizierung verwenden"))

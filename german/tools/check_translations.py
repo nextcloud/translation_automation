@@ -191,6 +191,9 @@ TERMS = {
     r"\bPop(?:-up|up|Up| up)": "Pop-Up",
     # Nur example.com/.org/.net sind für Beispiele reserviert (RFC 2606).
     r"(?i)\bbeispiel\.(?:de|com|org|net)\b": "example.org",
+    # "handle carefully" meint den sorgfältigen Umgang mit Daten. "Sei vorsichtig"
+    # allein bleibt erlaubt.
+    r"(?i)\bvorsichtig(?:\s+zu)?\s+(?:behandel|behandl|handhab|verwalt|verarbeit)": "sorgfältig behandeln\" oder \"vertraulich behandeln",
 }
 
 
