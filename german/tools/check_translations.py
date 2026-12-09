@@ -194,6 +194,8 @@ TERMS = {
     # "handle carefully" meint den sorgfältigen Umgang mit Daten. "Sei vorsichtig"
     # allein bleibt erlaubt.
     r"(?i)\bvorsichtig(?:\s+zu)?\s+(?:behandel|behandl|handhab|verwalt|verarbeit)": "sorgfältig behandeln\" oder \"vertraulich behandeln",
+    # GitHub und GitLab übersetzen ihre Plattformbegriffe nicht.
+    r"(?i)\bpull-?(?:anfrage|anforderung)|\bpull request|\bzusammenführungs-?(?:anfrage|anforderung)|\bmerge-?(?:anfrage|anforderung)|\bmerge request": "Pull-Request\" bzw. \"Merge-Request",
 }
 
 

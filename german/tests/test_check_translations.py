@@ -128,6 +128,13 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("This token must be handled carefully.", "Dieses Token muss vertraulich behandelt werden."))
         self.assertNotIn("term", codes("Be careful when deleting.", "Sei vorsichtig beim Löschen."))
 
+    def test_pull_request_term(self):
+        self.assertIn("term", codes("Open pull request", "Offene Pull-Anfrage"))
+        self.assertIn("term", codes("GitLab merge requests", "GitLab-Zusammenführungsanfragen"))
+        self.assertIn("term", codes("GitHub pull requests", "GitHub Pull Requests"))
+        self.assertNotIn("term", codes("Open pull request", "Offener Pull-Request"))
+        self.assertNotIn("term", codes("GitLab merge requests", "GitLab-Merge-Requests"))
+
     def test_pop_up_term(self):
         self.assertIn("term", codes("Use a popup to authenticate", "Popup zur Authentifizierung verwenden"))
         self.assertIn("term", codes("Use a pop-up to authenticate", "Pop-up zur Authentifizierung verwenden"))
