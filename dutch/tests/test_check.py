@@ -113,6 +113,12 @@ CASES = [
     ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
     ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
+    ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
+    ("Set reminder", "Herinnering instellen", "ok"),
+    ("New comment", "Nieuwe opmerking", "LET OP"),                             # comment → reactie
+    ("New comment", "Nieuwe reactie", "ok"),
+    ("Login and username must differ", "Inlognaam en gebruikersnaam moeten verschillen", "ok"),  # uitzondering Login-rij
+    ("Login name", "Inlognaam", "LET OP"),                                      # zonder Username blijft het gebruikersnaam
     ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
     ("Local contacts", "Lokale contacten", "LET OP"),                          # contact → contactpersoon
     ("See https://x.org/a\\n\\nNew", "Zie https://x.org/a\\n\\nNieuw", "ok"),    # \n stopt de URL (Android)

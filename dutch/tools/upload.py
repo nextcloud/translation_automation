@@ -173,7 +173,8 @@ def run(proposals, dry_run):
     # 4. opmerkingen (idempotent)
     cpath = folder / "comments.json"
     comments = _load(cpath) if cpath.exists() else {}
-    todo = [r for r in ok_rows if (r.get("note") or "").strip() and r["id"] not in comments]
+    # opnieuw proberen wat nog geen opmerking heeft (ook na een fout of time-out, 9 dec 2026)
+    todo = [r for r in ok_rows if (r.get("note") or "").strip() and not comments.get(r["id"], {}).get("comment_id")]
 
     def post(r):
         """Eén opmerking per string (vertaler, 8 dec 2026): de nieuwe, goedgekeurde toelichting vervangt onze eerdere
@@ -188,15 +189,16 @@ def run(proposals, dry_run):
             resp = tx_api.post_comment(r["string_id"], LANG, note)
             entry = {"nr": r["nr"], "comment_id": (resp or {}).get("data", {}).get("id"),
                      "message": note, "datetime": _now()}
-        except tx_api.TxError as e:
-            return r, {"nr": r["nr"], "fout": str(e)}
+        except (tx_api.TxError, OSError) as e:
+            # OSError omvat time-outs; bij opnieuw draaien vervangt de nieuwe opmerking een eventueel toch geplaatste
+            return r, {"nr": r["nr"], "fout": str(e) or type(e).__name__}
         vervangen = []
         for c in oud:
             try:
                 tx_api._request("DELETE", tx_api._url("/resource_string_comments/" + urllib.parse.quote(c["id"], safe="")))
                 vervangen.append(c["attributes"]["message"])
-            except tx_api.TxError as e:
-                entry["fout_vervangen"] = str(e)
+            except (tx_api.TxError, OSError) as e:
+                entry["fout_vervangen"] = str(e) or type(e).__name__
         if vervangen:
             entry["vervangen"] = vervangen
         return r, entry
