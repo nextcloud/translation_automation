@@ -61,7 +61,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 
 #### 1.4.4 Beschlossene Regeln
 
-* `Achtung` statt `Warnung`, `einrichten` statt `konfigurieren` (außer beim technischen Vorgang), keine Füllwörter wie `wirklich` oder `erfolgreich`, die nicht in der Quelle stehen.
+* `Achtung` statt `Warnung` als Dialogtitel, Hinweis ("Warning: …") und Callout-Stil; Stufen- und Typnamen wie Protokollstufe oder Status bleiben `Warnung`. `einrichten` statt `konfigurieren` (außer beim technischen Vorgang), keine Füllwörter wie `wirklich` oder `erfolgreich`, die nicht in der Quelle stehen.
 * `Administration` statt `Administrator`/`Administratorin`, für ein einzelnes Konto `Administrationskonto`.
 * `Benutzer` statt `Nutzer` und nicht `Benutzende`, aber nur für Nextcloud-Konten: `Privatnutzer`, `Mastodon-Konten`. Ausnahme: "guest user" in Talk ist immer `Gastbenutzer`, auch ohne Nextcloud-Konto.
 * `Moderation` statt `Moderator`/`Moderatorin`,
@@ -97,7 +97,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | Englisch | Deutsch | Anmerkung |
 |---|---|---|
 | *(nicht in der Quelle)* | ~~wirklich~~, ~~erfolgreich~~ | Füllwörter nicht hinzufügen. `File saved` ➡️ `Datei gespeichert` |
-| Warning | Achtung | nicht "Warnung"; Ausnahme: `Security warning` ➡️ `Sicherheitswarnung` |
+| Warning | Achtung | nicht "Warnung" als Dialogtitel, Hinweis ("Warning: …", "WARNING!") und Callout-Stil ("Warning callout" ➡️ "Achtung-Textbox"). Stufen- und Typnamen neben "Info", "Error" usw. bleiben "Warnung": Protokollstufe (Debug / Info / Warning / Error), Status (Failing / Alert / Notice / Warning). Ausnahme: `Security warning` ➡️ `Sicherheitswarnung` |
 | configure (Verb) | einrichten | "konfigurieren" nur beim technischen Vorgang, z. B. Konfigurationsdatei oder Datenbank |
 | configuration (Nomen) | Konfiguration | nicht "Einrichtung" |
 | Link preview | Link-Vorschau | (nicht Linkvorschau) |
@@ -219,7 +219,7 @@ python3 -m unittest discover -s tests
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
 | `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …"). Bekannte Prompts an die KI aus 1.1 (Liste `_AI_PROMPTS`) sind ausgenommen |
 | `filler` | Hinweis | "wirklich"/"erfolgreich" ohne Entsprechung in der Quelle |
-| `warning` | Hinweis | "Warning" ➡️ "Achtung" |
+| `warning` | Hinweis | "Warning" ➡️ "Achtung"; bei Stufen- und Typnamen (Protokollstufe, Status) ist "Warnung" richtig |
 | `configuration` | Hinweis | "Konfiguration" statt "Einrichtung" |
 | `placeholder-spacing` | Fehler | Platzhalter nicht an ein Wort kleben, wenn die Quelle ein Leerzeichen hat (Genitiv `{user}s` erlaubt) |
 | `doubled-word` | Fehler | doppeltes Wort ("mit mit"); bei Artikeln und "sie" nur Hinweis, da Relativsätze ("die die") korrekt sein können |
