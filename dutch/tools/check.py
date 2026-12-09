@@ -240,8 +240,10 @@ def check_pair(src, tr):
     # beslissingen die van de bron afhangen (9 dec 2026)
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
         warns.append("reminder → herinnering")
-    if re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bopmerking|\bcommentaar", tr, re.I):
-        warns.append("comment → reactie (alleen een metadataveld: opmerking)")
+    if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
+            and not re.search(r"\bcode\b", src, re.I)):
+        # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)
+        warns.append("comment → reactie (discussie) of opmerking (document, notitieveld); commentaar alleen bij code")
     if (re.search(r"\blogin\b", src, re.I) and re.search(r"\buser ?name\b", src, re.I)
             and re.search(r"\binlognaam\b", tr, re.I) and not re.search(r"\b[Ll]ogin\b", tr)):
         # Login en Username in één string: Login → inlognaam (uitzondering in de Login-rij)

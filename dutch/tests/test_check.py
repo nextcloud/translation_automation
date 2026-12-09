@@ -115,8 +115,10 @@ CASES = [
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
-    ("New comment", "Nieuwe opmerking", "LET OP"),                             # comment → reactie
+    ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
+    ("Add a comment…", "Opmerking toevoegen…", "ok"),                          # aantekening in een document (Tekst)
+    ("OPcache is configured to remove code comments.", "OPcache verwijdert commentaar in de code.", "ok"),
     ("Login and username must differ", "Inlognaam en gebruikersnaam moeten verschillen", "ok"),  # uitzondering Login-rij
     ("Login name", "Inlognaam", "LET OP"),                                      # zonder Username blijft het gebruikersnaam
     ("Contact permission is required.", "Het recht Contacten is vereist.", "ok"),  # Android-recht heet Contacten
