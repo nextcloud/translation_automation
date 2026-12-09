@@ -186,6 +186,14 @@ TERMS = {
     r"\bTeamordner": "Team-Ordner",
     r"\bLinkvorschau": "Link-Vorschau",
     r"\bGastnutzer": "Gastbenutzer",
+    # Groß-/Kleinschreibung beachten: Bezeichner wie "TrayAccountPopup" oder
+    # "error_popup" bleiben unberührt.
+    r"\bPop(?:-up|up|Up| up)": "Pop-Up",
+    # Nur example.com/.org/.net sind für Beispiele reserviert (RFC 2606).
+    r"(?i)\bbeispiel\.(?:de|com|org|net)\b": "example.org",
+    # "handle carefully" meint den sorgfältigen Umgang mit Daten. "Sei vorsichtig"
+    # allein bleibt erlaubt.
+    r"(?i)\bvorsichtig(?:\s+zu)?\s+(?:behandel|behandl|handhab|verwalt|verarbeit)": "sorgfältig behandeln\" oder \"vertraulich behandeln",
 }
 
 
@@ -284,6 +292,18 @@ _TOKEN_MASCULINE = re.compile(
     r"|(?:[Ee]in|[Kk]ein|[Dd]ein|[Ii]hr|[Ss]ein)\s+[a-zäöü][\w()]*er\s+)"
     r"[\w()-]*[Tt]oken\b(?![-\w])"
 )
+# Beispiel-Prompts an die KI (Assistant), agent-guideline.md 1.1: in de und de_DE
+# ohne Anrede oder informell. Die Prüfung "informal-in-formal" entfällt für sie.
+_AI_PROMPTS = frozenset({
+    "Can you create a share link for me?",
+    "Which actions can you do for me?",
+    "Can you give me a route from Munich to Berlin using public transport?",
+    "Create a scheduled task to send me the weather every morning",
+    "Transcribe a media file for me",
+    "Schedule an event for a Design meeting whenever I'm free tomorrow",
+    "Create a deck card in my Project board in the todo stack for creating the presentation",
+    "Send a request to the Assistant, for example: write a first draft of a presentation, give me suggestions for a presentation, write a draft reply to my colleague.",
+})
 
 # Fremdsprachige Wendungen in Anführungszeichen, z. B. "TVA non applicable – article 293 B du CGI".
 _QUOTED_FOREIGN_DU = re.compile(r'"[^"\n]*\bdu\s+[A-Z]{2,}\b[^"\n]*"')
@@ -410,7 +430,7 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
             yield ERROR, "formal-in-informal", "Formelle Anrede in der informellen Variante (de)"
         elif initial and _YOU.search(src):
             yield HINT, "formal-in-informal", "Sie/Ihr/Ihre am Satzanfang, und die Quelle spricht den Benutzer an: in de \"du\"/\"dein\""
-    if variant == "formal":
+    if variant == "formal" and src.strip() not in _AI_PROMPTS:
         text = _QUOTED_FOREIGN_DU.sub(" ", tgt)
         if re.search(r"(?i)(?<![\w@.-])(du|dich|dein(e[mnrs]?)?)(?![\w@-])", text):
             yield ERROR, "informal-in-formal", "Informelle Anrede in der formellen Variante (de_DE)"

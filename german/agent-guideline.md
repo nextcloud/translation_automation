@@ -10,6 +10,11 @@ Nextcloud unterscheidet strikt zwischen dem lockeren "du" (`de`) und dem geschä
 * **Regel:** Keine passiv-aggressiven oder zu roboterhaften Formulierungen.
 * **Hinweis:** Die direkte Anrede ("du"/"Sie") wo sinnvoll möglich ganz vermieden
   * `Do you want to delete this file?` ➡️ `Soll diese Datei gelöscht werden?` statt `Willst du …`/`Wollen Sie …`
+* **Ausnahme: Prompts an die KI.** Beispiel-Prompts, die der Benutzer an die KI schickt (Assistant), sprechen die KI an, nicht den Benutzer. Sie werden in `de` **und** `de_DE` ohne Anrede übersetzt, wo das nicht geht informell ("du"), nie mit "Sie":
+  * `Can you create a share link for me?` ➡️ `Erstelle einen Freigabelink für mich`
+  * `Which actions can you do for me?` ➡️ `Welche Aktionen kannst du für mich ausführen?`
+  * `Can you give me a route from Munich to Berlin using public transport?` ➡️ `Ich hätte gerne eine Verbindung von München nach Berlin mit öffentlichen Verkehrsmitteln`
+  * Texte, in denen die KI oder die App den Benutzer anspricht ("What can I help you with today?"), bleiben in `de_DE` formell.
 * Der Platzhalter "Hier wird nur de_DE verwendet" wird nicht mehr verwendet. Wird eine informelle Übersetzung angefertigt, darf sie **keine** formelle Anrede enthalten – kein Copy & Paste aus `de_DE`.
 
 ### 1.2. Variablen, Platzhalter & Code sind heilig
@@ -62,6 +67,10 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 * `Moderation` statt `Moderator`/`Moderatorin`,
 * `Gruppenordner` für "group folder" und `Team-Ordner` für "Team folder": zwei verschiedene Dinge.
 * `Thema` für "thread" in Talk, nicht `Thread`: `Themen`, `Thementitel`, `Themen-Benachrichtigungen`.
+* `Pop-Up` für "popup" und "pop-up", nicht `Popup` oder `Pop-up`: `Pop-Ups`, `Pop-Up-Fenster`.
+* Beispieldomain `example.org`, auch wenn die Quelle `example.com` verwendet. Keine `beispiel.de` oder andere erfundene Domains: Sie sind nicht reserviert und können registriert werden.
+* `ablösen` für "unpin" als Gegenstück zu `anheften` ("pin"), nicht `abheften`, `lösen` oder `Fixierung aufheben`: `Nachricht ablösen`, `abgelöst`.
+* `sorgfältig behandeln` oder `vertraulich behandeln` für "handle carefully", nicht `vorsichtig behandeln`: Gemeint ist der sorgfältige Umgang mit Daten, nicht mit etwas Zerbrechlichem. Für Geheimnisse wie Tokens, Schlüssel und Passwörter `vertraulich behandeln`.
 * `%n-mal`, `3-mal` statt `%n Mal`.
 * Ein Bindestrich wird immer dann verwendet, wenn er das Wort schneller und besser erfassbar macht.
 
@@ -101,9 +110,13 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | team folder | Team-Ordner | (nicht Teamordner) |
 | group folder | Gruppenordner | eigenes Konzept neben "Team folder" ➡️ "Team-Ordner" (4.3), beide nicht vermischen |
 | *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
+| popup, pop-up | Pop-Up | in `de` und `de_DE`, nicht "Popup" oder "Pop-up"; Plural "Pop-Ups", Zusammensetzungen "Pop-Up-Fenster", "Anmelde-Pop-Up". Bezeichner im Code (`TrayAccountPopup`) bleiben |
 | thread (Talk) | Thema | nicht "Thread", in `de` und `de_DE`; Plural "Themen", Zusammensetzungen "Thementitel", "Themen-ID", "Themen-Benachrichtigungen" |
 | access token | Zugriffstoken | kein Schlüssel, also nicht "Zugriffsschlüssel"; Zusammensetzungen "OAuth-Zugriffstoken", "Standard-Zugriffstoken". "access key" bleibt "Zugriffsschlüssel" |
 | token | das Token | Artikel "das" wie im [Duden](https://www.duden.de/rechtschreibung/Token), auch in allen Zusammensetzungen: "Ungültiges Zugriffstoken", "Persönliches Zugriffstoken", "das API-Token", "Das Token ist abgelaufen" |
+| example.com, example.org | example.org | in `de` und `de_DE`, auch für "example.com"; nicht "beispiel.de", "beispiel.com" oder erfundene Domains wie "MeineNeueNextcloud.de", denn nur example.com/.org/.net sind für Beispiele reserviert ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)). Subdomains und Adressen bleiben: `name@example.org`, `mail.example.org`, `https://example.org/pfad` |
+| pin / unpin | anheften / ablösen | nicht "abheften", "lösen" oder "Fixierung aufheben"; "Unpin message" ➡️ "Nachricht ablösen", "Message unpinned" ➡️ "Nachricht abgelöst", "Until unpin" ➡️ "Bis zum Ablösen" |
+| handle carefully | sorgfältig behandeln / sorgfältig verwalten; vertraulich behandeln | in `de` und `de_DE`, nicht "vorsichtig behandeln"; "vertraulich behandeln" für Geheimnisse wie Tokens, Schlüssel und Passwörter, "mit größter Sorgfalt verarbeiten" bei besonders kritischen Daten. "Be careful" allein bleibt "Vorsicht"/"vorsichtig sein" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
@@ -202,12 +215,12 @@ python3 -m unittest discover -s tests
 | `quotes` | Fehler | keine deutschen Anführungszeichen |
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
-| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"); "group folder" nicht als "Team-Ordner"; "access token" nicht als "Zugriffsschlüssel" |
 | `token-article` | Hinweis | "der Token", "einen Token", "Ungültiger Token" statt "das Token"; "der"/"den" kann auch Plural sein ("Anzahl der Token") |
+| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"); "group folder" nicht als "Team-Ordner"; "access token" nicht als "Zugriffsschlüssel" |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
-| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …") |
+| `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …"). Bekannte Prompts an die KI aus 1.1 (Liste `_AI_PROMPTS`) sind ausgenommen |
 | `filler` | Hinweis | "wirklich"/"erfolgreich" ohne Entsprechung in der Quelle |
 | `warning` | Hinweis | "Warning" ➡️ "Achtung" |
 | `configuration` | Hinweis | "Konfiguration" statt "Einrichtung" |
@@ -218,3 +231,40 @@ python3 -m unittest discover -s tests
 | `proper-noun` | Fehler | Eigennamen, Protokolle und Abkürzungen aus 1.5.2 in offizieller Schreibweise (`WebDAV`, `PeerTube`, `macOS`); Code, URLs, Pfade, Dateinamen und `occ`-Befehle sind ausgenommen. Steht die falsche Schreibweise schon in der Quelle, nur Hinweis |
 
 Hinweise sind Kandidaten zur manuellen Prüfung. Mit `--strict` führen auch sie zu Exit-Code 1, mit `--no-hints` werden sie ausgeblendet.
+
+## 🔗 3. Links zu einem String auf Transifex
+
+Berichte, Issues und Übergaben verlinken jeden genannten String im Transifex-Editor, damit ein Mensch ihn mit einem Klick prüfen kann.
+
+### 3.1 Aufbau
+
+```
+https://app.transifex.com/nextcloud/nextcloud/translate/#<sprache>/<ressource>/1?q=<filter>
+```
+
+| Teil | Inhalt | Beispiel |
+|---|---|---|
+| `<sprache>` | Sprachcode | `de` oder `de_DE` |
+| `<ressource>` | Slug der Ressource, wie in der API | `agora`, `assistant`, `spreed` |
+| `1` | **Pflicht.** Eine beliebige Zahl nach dem Slug | `1` |
+| `<filter>` | Suchfilter, URL-kodiert (3.2) | `translation_text%3AFreigabe%20von%20Anfragen` |
+
+* **Ohne die Zahl** (`…/#de/spreed/?q=…`) zeigt Transifex die Auswahl "Ressource auswählen" statt des Editors. Der Link ist dann nutzlos.
+* Projekt-Slug für die Apps ist `nextcloud/nextcloud`. Die Benutzerdokumentation ist ein eigenes Projekt (`nextcloud/nextcloud-user-documentation`, siehe 1.8).
+
+### 3.2 Filter
+
+Ein Link öffnet eine **Suche**, keinen einzelnen String: Die API (v3) liefert nur String-Hashes, nicht die numerischen IDs des Editors. Der Filter muss deshalb genau einen String treffen.
+
+* `translation_text:<text>` sucht in der Übersetzung. **Bevorzugt**, getestet.
+* `text:<text>` sucht im englischen Quelltext. Nur für unübersetzte Strings verwenden; dieser Filter ist nicht getestet.
+* **Suchtext wählen:** ein kurzes, eindeutiges Stück aus dem String, ohne Platzhalter, HTML, geschützte Leerzeichen, "…" oder Anführungszeichen. Vor dem Verlinken mit den von Transifex geladenen Strings prüfen, dass das Stück nur in **einem** String der Ressource und Sprache vorkommt.
+* **Nach einer Änderung** mit dem **neuen** Text verlinken; der alte findet nichts mehr.
+* **URL-Kodierung** des ganzen Filters, z. B. mit `urllib.parse.quote(filter, safe="")`: `:` ➡️ `%3A`, Leerzeichen ➡️ `%20`, `"` ➡️ `%22`, Umlaute als UTF-8 (`ä` ➡️ `%C3%A4`).
+
+### 3.3 Beispiel
+
+String aus `agora`, Übersetzung "Freigabe von Anfragen global aktivieren, standardmäßig haben …":
+
+* `de`: `https://app.transifex.com/nextcloud/nextcloud/translate/#de/agora/1?q=translation_text%3AFreigabe%20von%20Anfragen%20global`
+* `de_DE`: `https://app.transifex.com/nextcloud/nextcloud/translate/#de_DE/agora/1?q=translation_text%3AFreigabe%20von%20Anfragen%20global`

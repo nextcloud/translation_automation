@@ -114,6 +114,33 @@ class RuleTests(unittest.TestCase):
         self.assertIn("term", codes("Link preview", "Linkvorschau"))
         self.assertNotIn("term", codes("Team folder", "Team-Ordner"))
 
+    def test_example_domain_term(self):
+        self.assertIn("term", codes("name@example.org", "name@beispiel.de"))
+        self.assertIn("term", codes("https://matrix.example.com", "https://matrix.beispiel.com"))
+        self.assertIn("term", codes("e.g. https://example.org", "z.\u00a0B. https://Beispiel.org"))
+        self.assertNotIn("term", codes("name@example.com", "name@example.org"))
+        self.assertNotIn("term", codes("For example", "Zum Beispiel"))
+        self.assertNotIn("term", codes("Example: test", "Beispiel. Test"))
+
+    def test_handle_carefully_term(self):
+        self.assertIn("term", codes("This token must be handled carefully.", "Dieses Token muss vorsichtig behandelt werden."))
+        self.assertIn("term", codes("Handle the key carefully", "Den Schlüssel vorsichtig verwalten"))
+        self.assertNotIn("term", codes("This token must be handled carefully.", "Dieses Token muss vertraulich behandelt werden."))
+        self.assertNotIn("term", codes("Be careful when deleting.", "Sei vorsichtig beim Löschen."))
+
+    def test_pop_up_term(self):
+        self.assertIn("term", codes("Use a popup to authenticate", "Popup zur Authentifizierung verwenden"))
+        self.assertIn("term", codes("Use a pop-up to authenticate", "Pop-up zur Authentifizierung verwenden"))
+        self.assertIn("term", codes("Please allow pop-up windows.", "Bitte Pop-up-Fenster erlauben."))
+        self.assertIn("term", codes("please allow popups", "bitte Pop-ups erlauben"))
+        self.assertIn("term", codes("Authorization pop-up closed", "Anmelde-Pop-up wurde geschlossen"))
+        self.assertIn("term", codes("Show popup", "PopUp anzeigen"))
+        self.assertNotIn("term", codes("Use a popup to authenticate", "Pop-Up zur Authentifizierung verwenden"))
+        self.assertNotIn("term", codes("please allow popups", "bitte Pop-Ups erlauben"))
+        self.assertNotIn("term", codes("Authorization pop-up closed", "Anmelde-Pop-Up wurde geschlossen"))
+        self.assertNotIn("term", codes("TrayAccountPopup", "TrayAccountPopup"))
+        self.assertNotIn("term", codes("error_popup", "error_popup"))
+
     def test_guest_user_term(self):
         self.assertIn("term", codes("external guest users", "externe Gastnutzer"))
         self.assertIn("term", codes("for guest users", "für Gastnutzern"))
@@ -344,6 +371,12 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("informal-in-formal", codes("Creating folder …", f"Erstelle Ordner{NBSP}…", "formal"))
         self.assertIn("informal-in-formal", codes("Open with %@", "Öffne mit %@", "formal"))
         self.assertNotIn("informal-in-formal", codes("Show all", "Alle anzeigen", "formal"))
+
+    def test_ai_prompts_may_be_informal(self):
+        self.assertNotIn("informal-in-formal", codes("Which actions can you do for me?", "Welche Aktionen kannst du für mich ausführen?", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Can you create a share link for me?", "Erstelle einen Freigabelink für mich", "formal"))
+        self.assertNotIn("informal-in-formal", codes("Create a scheduled task to send me the weather every morning ", "Erstelle eine geplante Aufgabe, die mir jeden Morgen die Wettervorhersage schickt ", "formal"))
+        self.assertIn("informal-in-formal", codes("Which actions can you do?", "Welche Aktionen kannst du ausführen?", "formal"))
 
     def test_informal_ignores_quoted_foreign_du(self):
         self.assertNotIn("informal-in-formal", codes('use "TVA non applicable – article 293 B du CGI".', '"TVA non applicable – article 293 B du CGI" verwenden.', "formal"))
