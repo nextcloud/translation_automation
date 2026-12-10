@@ -242,6 +242,8 @@ def check_pair(src, tr):
         warns.append("respondent → invuller")
     if re.search(r"\bupload inactivity\b", src, re.I) and re.search(r"uitblijvend|inactiviteit", tr, re.I):
         warns.append("upload inactivity → omschrijven (als er een tijd niets wordt geüpload)")
+    if re.search(r"\bplaceholders?\b", src, re.I) and re.search(r"tijdelijke aanduiding|plaatshouder", tr, re.I):
+        warns.append("placeholder → placeholder (blijft Engels)")
     if re.search(r"\bhover(ing|s)?\b", src, re.I) and not re.search(r"aanwijz|wijs .*aan", tr, re.I):
         warns.append("hover → aanwijzen (met de muis)")
     if re.search(r"\bpasskeys?\b", src, re.I) and not re.search(r"toegangssleutel", tr, re.I):

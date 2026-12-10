@@ -117,6 +117,8 @@ CASES = [
     ("Add passkey or security key", "Toegangssleutel of beveiligingssleutel toevoegen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
+    ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels
+    ("A placeholder must not be part of a web address.", "Een placeholder mag geen deel van een webadres zijn.", "ok"),
     ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen op uitblijvende uploads en krijg meldingen.", "LET OP"),  # upload inactivity → omschrijven
     ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen en krijg een melding als er een tijd geen nieuwe bestanden worden geüpload.", "ok"),
     ("Log out after inactivity", "Afmelden na inactiviteit", "ok"),           # sessies: inactiviteit blijft
