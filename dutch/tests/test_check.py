@@ -113,6 +113,13 @@ CASES = [
     ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
     ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
+    ("Add passkey or security key", "Wachtwoordsleutel of beveiligingssleutel toevoegen", "LET OP"),  # passkey → toegangssleutel
+    ("Add passkey or security key", "Toegangssleutel of beveiligingssleutel toevoegen", "ok"),
+    ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen op uitblijvende uploads en krijg meldingen.", "LET OP"),  # upload inactivity → omschrijven
+    ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen en krijg een melding als er een tijd geen nieuwe bestanden worden geüpload.", "ok"),
+    ("Log out after inactivity", "Afmelden na inactiviteit", "ok"),           # sessies: inactiviteit blijft
+    ("Respondents go to the next question.", "Respondenten gaan naar de volgende vraag.", "LET OP"),  # respondent → invuller
+    ("Respondents go to the next question.", "Invullers gaan naar de volgende vraag.", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar

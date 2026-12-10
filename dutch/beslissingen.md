@@ -34,7 +34,7 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 Per domein; binnen een domein op beslisdatum (oudste eerst). Een term staat in het domein waar hij het meest
 voorkomt; de kolom *Context* zegt waar hij nog meer geldt.
 
-Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-profiel) · [Bestanden, delen en Office](#bestanden-delen-en-office) · [Agenda, taken en contactpersonen](#agenda-taken-en-contactpersonen) · [E-mail](#e-mail) · [Talk](#talk) · [AI en Assistent](#ai-en-assistent) · [Beheer, beveiliging en LDAP](#beheer-beveiliging-en-ldap) · [Foto's en media](#fotos-en-media) · [Andere apps: Deck, Notes, Collectives](#andere-apps-deck-notes-collectives) · [Mobiele apps (Android en iOS)](#mobiele-apps-android-en-ios)
+Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-profiel) · [Bestanden, delen en Office](#bestanden-delen-en-office) · [Agenda, taken en contactpersonen](#agenda-taken-en-contactpersonen) · [E-mail](#e-mail) · [Talk](#talk) · [AI en Assistent](#ai-en-assistent) · [Beheer, beveiliging en LDAP](#beheer-beveiliging-en-ldap) · [Foto's en media](#fotos-en-media) · [Andere apps: Deck, Notes, Collectives, Forms](#andere-apps-deck-notes-collectives-forms) · [Mobiele apps (Android en iOS)](#mobiele-apps-android-en-ios)
 
 ### Algemeen: interface, tekst en profiel
 
@@ -87,6 +87,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | mount / mount point | koppelen (ww.); koppelpunt, meervoud koppelpunten (zn., ook voor *a mount*): *New mount* → *Nieuw koppelpunt*, *Mount options* → *Koppelopties* | Externe opslag, AppAPI, serverinfo | aankoppelen, aankoppeling, aankoppelpunt, koppeling (dat is *mapping*) | Microsoft-terminologie *mount* → *koppelen*, *mount point* → *koppelpunt*; Android *Koppelen* | Microsoft Terminology; Android values-nl; besluit vertaler | 05-12-2026 |
 | root directory / root folder | hoofdmap, meervoud hoofdmappen; *root* als gebruiker of in rechten blijft *root* (*root-rechten*, zie *root helper*) | Bestanden, Delen, Memories, systeemmeldingen | root map, rootmap, basismap (dat is *home folder*) | Microsoft-terminologie *root directory/folder* → *hoofdmap*; bestaand nl 20× | Microsoft Terminology; besluit vertaler | 05-12-2026 |
 | governance (bestanden: gevoeligheid, bewaartermijn, bewaarplicht) | gegevensbeheer (*Governance* → *Gegevensbeheer*, *Governance labels* → *labels voor gegevensbeheer*) | Bestandsdetails in iOS, Android en de desktopclient | Governance | Gewone woorden boven vaktaal; Microsoft-terminologie *data governance* → *gegevensbeheer* | Microsoft Terminology; besluit vertaler | 07-12-2026 |
+| upload inactivity | omschrijven: *als er een tijd niets (in een map) wordt geüpload*; *Monitor folders for file upload inactivity and receive notifications.* → *Bewaak mappen en krijg een melding als er een tijd geen nieuwe bestanden worden geüpload.* | Uploadmonitor: melding als er in een bewaakte map geen uploads binnenkomen | op uitblijvende uploads, uploadinactiviteit | Stijf en vaag; de omschrijving zegt wat de gebruiker ziet. *inactivity* bij sessies (*after inactivity*) blijft *inactiviteit* (Microsoft) | Besluit vertaler | 10-12-2026 |
 
 ### Agenda, taken en contactpersonen
 
@@ -162,6 +163,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | quota | quotum, meervoud quota (*Default quota* → *Standaardquotum*); samenstellingen aaneen | Instellingen, LDAP, Groepsmappen: maximale opslagruimte | limiet, quota's | Microsoft-terminologie *quota* → *quotum*; meervoud volgens Woordenlijst | Microsoft Terminology; Woordenlijst; besluit vertaler | 05-12-2026 |
 | home folder (LDAP, gebruiker) | basismap | LDAP/AD-integratie: de persoonlijke map van een gebruiker | thuismap, home-map | Microsoft-terminologie *home folder* → *basismap* | Microsoft Terminology; besluit vertaler | 05-12-2026 |
 | impersonate (gebruiker) | zich voordoen als (*Impersonate user* → *Je voordoen als gebruiker*; *This user cannot be impersonated* → *Je kunt je niet voordoen als deze gebruiker*); knop *Impersonate* → *Voordoen als*; *impersonation* omschrijven (*het zich voordoen als een gebruiker*) | App Impersonate en andere plekken waar een beheerder als een andere gebruiker werkt | nabootsen, imiteren | *Nabootsen* betekent nadoen of namaken; hier werkt de beheerder echt als die gebruiker | Besluit vertaler | 08-12-2026 |
+| passkey | toegangssleutel, meervoud toegangssleutels (*Add passkey or security key* → *Toegangssleutel of beveiligingssleutel toevoegen*); *security key* blijft *beveiligingssleutel* | Inloggen zonder wachtwoord en tweestapsverificatie (WebAuthn/FIDO2) | wachtwoordsleutel, passkey | Google (Android-instellingen) gebruikt *toegangssleutel*; Microsoft-terminologie kent *wachtwoordsleutel* alleen voor Bluetooth | Android values-nl; besluit vertaler | 10-12-2026 |
 
 ### Foto's en media
 
@@ -171,7 +173,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | picture-in-picture | scherm-in-scherm | Video's (Memories, Talk) | afbeelding-in-afbeelding (Microsoft) | Microsoft en Google verschillen; *scherm-in-scherm* kent iedereen van de telefoon | Android `values-nl`; besluit vertaler | 02-12-2026 |
 | fotofilters (namen) | Beschrijvende namen vertalen (*Vivid* → *Levendig*, *Cool* → *Koel*, *Bold Warm* → *Krachtig warm*, *Silvertone* → *Zilvertint*, *Fade* → *Vervaagd*); eigennamen blijven (*Valencia*, *Clarendon*, *Lark*, *Gingham*, *Willow*, *Noir*, *X-Pro II*) | Fotobewerker van Memories | alles vertalen of alles Engels | Gebruikers lezen wat een filter doet; eigennamen zeggen in geen enkele taal iets | Besluit vertaler | 02-12-2026 |
 
-### Andere apps: Deck, Notes, Collectives
+### Andere apps: Deck, Notes, Collectives, Forms
 
 | Engels | Nederlands | Context | Afgewezen | Reden | Bron | Datum |
 |---|---|---|---|---|---|---|
@@ -179,6 +181,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | Collectives (app-naam) | Collectives (merknaam, onvertaald); het gewone woord *collective* → *collectief*, meervoud *collectieven*; *Collectives app* → *Collectives-app* | App Collectives | Collectieven (als app-naam) | Werkt als productnaam, net als Talk en Deck | Besluit vertaler | 30-11-2026 |
 | stack (Deck) | lijst | De kolommen van een Deck-bord; de interface noemt ze *list* | stapel | Deck gebruikt al 28× *lijst*; Engelse interface zegt *list* | Bestaande vertalingen; besluit vertaler | 30-11-2026 |
 | backlink | terugverwijzing, meervoud terugverwijzingen (*3 backlinks* → *3 terugverwijzingen*, tab *Backlinks* → *Terugverwijzingen*) | Collectives: pagina's die naar deze pagina linken | backlink, verwijzing | Gewone woorden boven vaktaal; Microsoft heeft geen term | Besluit vertaler | 05-12-2026 |
+| respondent (Forms) | invuller, meervoud invullers (*Respondents now go to the next question* → *Invullers gaan nu naar de volgende vraag*) | Forms: wie een formulier invult | respondent, deelnemer | Gewoon Nederlands; *deelnemer* betekent in Talk en Agenda al iets anders. Andere talen omschrijven ook (de *Antwortende*, es *quienes respondan*, da *dem, der svarer*) | Woordenlijst (invuller); besluit vertaler | 10-12-2026 |
 
 ### Mobiele apps (Android en iOS)
 

@@ -238,6 +238,12 @@ def check_pair(src, tr):
         if rx.search(plain):
             warns.append(msg)
     # beslissingen die van de bron afhangen (9 dec 2026)
+    if re.search(r"\brespondents?\b", src, re.I) and re.search(r"\brespondent", tr, re.I):
+        warns.append("respondent → invuller")
+    if re.search(r"\bupload inactivity\b", src, re.I) and re.search(r"uitblijvend|inactiviteit", tr, re.I):
+        warns.append("upload inactivity → omschrijven (als er een tijd niets wordt geüpload)")
+    if re.search(r"\bpasskeys?\b", src, re.I) and not re.search(r"toegangssleutel", tr, re.I):
+        warns.append("passkey → toegangssleutel")
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
         warns.append("reminder → herinnering")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)

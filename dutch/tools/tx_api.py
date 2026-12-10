@@ -56,6 +56,10 @@ def _request(method, url, body=None, content_type="application/vnd.api+json"):
             if e.code == 429 and attempt < 4:
                 time.sleep(int(e.headers.get("Retry-After", "5")))
                 continue
+            # Alleen lezen is veilig te herhalen: bij een tijdelijke serverfout (502/503/504) opnieuw proberen.
+            if method == "GET" and e.code in (502, 503, 504) and attempt < 4:
+                time.sleep(5 * (attempt + 1))
+                continue
             try:
                 detail = json.loads(e.read())
                 msgs = [x.get("detail") or x.get("title", "") for x in detail.get("errors", [])]
@@ -63,6 +67,12 @@ def _request(method, url, body=None, content_type="application/vnd.api+json"):
             except Exception:
                 msg = e.reason
             raise TxError(e.code, msg) from None
+        except (TimeoutError, urllib.error.URLError) as e:
+            # Time-out of verbindingsfout: alleen bij lezen herhalen; schrijven niet (kan al aangekomen zijn).
+            if method == "GET" and attempt < 4:
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise
 
 
 def _url(path, params=None):
