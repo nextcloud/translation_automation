@@ -115,6 +115,8 @@ CASES = [
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
     ("Add passkey or security key", "Wachtwoordsleutel of beveiligingssleutel toevoegen", "LET OP"),  # passkey → toegangssleutel
     ("Add passkey or security key", "Toegangssleutel of beveiligingssleutel toevoegen", "ok"),
+    ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
+    ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
     ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen op uitblijvende uploads en krijg meldingen.", "LET OP"),  # upload inactivity → omschrijven
     ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen en krijg een melding als er een tijd geen nieuwe bestanden worden geüpload.", "ok"),
     ("Log out after inactivity", "Afmelden na inactiviteit", "ok"),           # sessies: inactiviteit blijft
