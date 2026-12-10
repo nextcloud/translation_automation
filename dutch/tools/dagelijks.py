@@ -6,7 +6,8 @@
 
 ophalen:   haalt per resource de niet-gereviewde vertalingen sinds --sinds op die door een andere vertaler zijn gemaakt
            (groep "andere vertaler") of door het vertaalgeheugen zijn ingevuld (groep "auto-filled"), plus nieuwe
-           onvertaalde strings (groep "nieuw") in resources die sinds --vorige-stats gegroeid zijn. Schrijft
+           onvertaalde strings (groep "nieuw") die sinds --sinds zijn aangemaakt of waarvan de bron is gewijzigd
+           (Transifex wist dan de vertaling), in resources die gegroeid of bijgewerkt zijn. Schrijft
            <rondemap>/fetched.json en een nieuwe momentopname stats.json. --zonder slaat nieuwe strings van grote,
            nog grotendeels onvertaalde apps over (groep C).
 sjabloon:  verdeelt de rijen over blad1, blad2, … (max. 100 per blad; andere vertalers en nieuw eerst, daarna auto-filled)
@@ -85,9 +86,15 @@ def ophalen(folder, sinds, vorige=None, zonder=()):
             if groep:
                 rows.append(_flat(t, strings.get(t["relationships"]["resource_string"]["data"]["id"], {}), groep))
     if vorige:
-        old = {x["id"]: x["attributes"]["total_strings"] for x in _load(vorige)}
+        # Gegroeid, of meer onvertaald dan vorige keer: een gewijzigde bronstring (bv. %@ → %1$@) wist de
+        # vertaling zonder dat het totaal groeit (Bestanden iOS, 8 dec 2026).
+        def _open(a):
+            return a["total_strings"] - a["translated_strings"]
+        old = {x["id"]: x["attributes"] for x in _load(vorige)}
         grown = [x["id"].rsplit(":l:", 1)[0] for x in stats
-                 if x["attributes"]["total_strings"] > old.get(x["id"], 0)]
+                 if x["id"] not in old or x["attributes"]["total_strings"] > old[x["id"]]["total_strings"]
+                 or _open(x["attributes"]) > _open(old[x["id"]])
+                 or (_open(x["attributes"]) and (x["attributes"].get("last_update") or "") > sinds)]
         for r in grown:
             if r.split(":r:")[1] in zonder:
                 continue
@@ -96,7 +103,9 @@ def ophalen(folder, sinds, vorige=None, zonder=()):
             strings = {s["id"]: s for s in inc}
             for t in data:
                 s = strings.get(t["relationships"]["resource_string"]["data"]["id"], {})
-                if _empty(t["attributes"].get("strings")) and (s.get("attributes", {}).get("datetime_created") or "") > sinds:
+                sa = s.get("attributes", {})
+                nieuw = max(sa.get("datetime_created") or "", sa.get("strings_datetime_modified") or "")
+                if _empty(t["attributes"].get("strings")) and nieuw > sinds:
                     rows.append(_flat(t, s, "nieuw"))
     _save(folder / "fetched.json", rows)
     # Nieuwe vertalers (handmatig werk, niet het vertaalgeheugen) melden voor een welkomstbericht (4 dec 2026)

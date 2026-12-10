@@ -61,7 +61,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 
 #### 1.4.4 Beschlossene Regeln
 
-* `Achtung` statt `Warnung`, `einrichten` statt `konfigurieren` (außer beim technischen Vorgang), keine Füllwörter wie `wirklich` oder `erfolgreich`, die nicht in der Quelle stehen.
+* `Achtung` statt `Warnung` als Dialogtitel, Hinweis ("Warning: …") und Callout-Stil; Stufen- und Typnamen wie Protokollstufe oder Status bleiben `Warnung`. `einrichten` statt `konfigurieren` (außer beim technischen Vorgang), keine Füllwörter wie `wirklich` oder `erfolgreich`, die nicht in der Quelle stehen.
 * `Administration` statt `Administrator`/`Administratorin`, für ein einzelnes Konto `Administrationskonto`.
 * `Benutzer` statt `Nutzer` und nicht `Benutzende`, aber nur für Nextcloud-Konten: `Privatnutzer`, `Mastodon-Konten`. Ausnahme: "guest user" in Talk ist immer `Gastbenutzer`, auch ohne Nextcloud-Konto.
 * `Moderation` statt `Moderator`/`Moderatorin`,
@@ -98,7 +98,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | Englisch | Deutsch | Anmerkung |
 |---|---|---|
 | *(nicht in der Quelle)* | ~~wirklich~~, ~~erfolgreich~~ | Füllwörter nicht hinzufügen. `File saved` ➡️ `Datei gespeichert` |
-| Warning | Achtung | nicht "Warnung"; Ausnahme: `Security warning` ➡️ `Sicherheitswarnung` |
+| Warning | Achtung | nicht "Warnung" als Dialogtitel, Hinweis ("Warning: …", "WARNING!") und Callout-Stil ("Warning callout" ➡️ "Achtung-Textbox"). Stufen- und Typnamen neben "Info", "Error" usw. bleiben "Warnung": Protokollstufe (Debug / Info / Warning / Error), Status (Failing / Alert / Notice / Warning). Ausnahme: `Security warning` ➡️ `Sicherheitswarnung` |
 | configure (Verb) | einrichten | "konfigurieren" nur beim technischen Vorgang, z. B. Konfigurationsdatei oder Datenbank |
 | configuration (Nomen) | Konfiguration | nicht "Einrichtung" |
 | Link preview | Link-Vorschau | (nicht Linkvorschau) |
@@ -113,6 +113,8 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | *n* times | `%n-mal`, `3-mal`, ausgeschrieben `dreimal` | nicht `%n Mal` oder `%n mal`; als Nomen aber `zum %n. Mal`, `zum ersten Mal` [Duden](https://www.duden.de/rechtschreibung/mal_zu_irgendeiner_Zeit) |
 | popup, pop-up | Pop-Up | in `de` und `de_DE`, nicht "Popup" oder "Pop-up"; Plural "Pop-Ups", Zusammensetzungen "Pop-Up-Fenster", "Anmelde-Pop-Up". Bezeichner im Code (`TrayAccountPopup`) bleiben |
 | thread (Talk) | Thema | nicht "Thread", in `de` und `de_DE`; Plural "Themen", Zusammensetzungen "Thementitel", "Themen-ID", "Themen-Benachrichtigungen" |
+| access token | Zugriffstoken | kein Schlüssel, also nicht "Zugriffsschlüssel"; Zusammensetzungen "OAuth-Zugriffstoken", "Standard-Zugriffstoken". "access key" bleibt "Zugriffsschlüssel" |
+| token | das Token | Artikel "das" wie im [Duden](https://www.duden.de/rechtschreibung/Token), auch in allen Zusammensetzungen: "Ungültiges Zugriffstoken", "Persönliches Zugriffstoken", "das API-Token", "Das Token ist abgelaufen" |
 | example.com, example.org | example.org | in `de` und `de_DE`, auch für "example.com"; nicht "beispiel.de", "beispiel.com" oder erfundene Domains wie "MeineNeueNextcloud.de", denn nur example.com/.org/.net sind für Beispiele reserviert ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)). Subdomains und Adressen bleiben: `name@example.org`, `mail.example.org`, `https://example.org/pfad` |
 | pin / unpin | anheften / ablösen | nicht "abheften", "lösen" oder "Fixierung aufheben"; "Unpin message" ➡️ "Nachricht ablösen", "Message unpinned" ➡️ "Nachricht abgelöst", "Until unpin" ➡️ "Bis zum Ablösen" |
 | handle carefully | sorgfältig behandeln / sorgfältig verwalten; vertraulich behandeln | in `de` und `de_DE`, nicht "vorsichtig behandeln"; "vertraulich behandeln" für Geheimnisse wie Tokens, Schlüssel und Passwörter, "mit größter Sorgfalt verarbeiten" bei besonders kritischen Daten. "Be careful" allein bleibt "Vorsicht"/"vorsichtig sein" |
@@ -216,12 +218,13 @@ python3 -m unittest discover -s tests
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
 | `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"), Pull-Request/Merge-Request (nicht "Pull-Anfrage"/"Zusammenführungsanfrage"); "group folder" nicht als "Team-Ordner" |
+| `token-article` | Hinweis | "der Token", "einen Token", "Ungültiger Token" statt "das Token"; "der"/"den" kann auch Plural sein ("Anzahl der Token") |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
 | `informal-in-formal` | Fehler | "du/dich/dein" in `de_DE` (nicht in zitierten fremdsprachigen Wendungen wie "… du CGI"); häufige du-Imperative ("Zeige", "Klicke", "Wähle") als Hinweis, außer bei Fortschrittsmeldungen ("Checking …" ➡️ "Prüfe …"). Bekannte Prompts an die KI aus 1.1 (Liste `_AI_PROMPTS`) sind ausgenommen |
 | `filler` | Hinweis | "wirklich"/"erfolgreich" ohne Entsprechung in der Quelle |
-| `warning` | Hinweis | "Warning" ➡️ "Achtung" |
+| `warning` | Hinweis | "Warning" ➡️ "Achtung"; bei Stufen- und Typnamen (Protokollstufe, Status) ist "Warnung" richtig |
 | `configuration` | Hinweis | "Konfiguration" statt "Einrichtung" |
 | `placeholder-spacing` | Fehler | Platzhalter nicht an ein Wort kleben, wenn die Quelle ein Leerzeichen hat (Genitiv `{user}s` erlaubt) |
 | `doubled-word` | Fehler | doppeltes Wort ("mit mit"); bei Artikeln und "sie" nur Hinweis, da Relativsätze ("die die") korrekt sein können |

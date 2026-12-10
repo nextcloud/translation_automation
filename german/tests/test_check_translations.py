@@ -328,6 +328,19 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("The Group folders app … assign that team to a Team\nfolder.", "Die App Gruppenordner … einem Team-Ordner zuzuweisen."))
         self.assertIn("term", codes("Group\nfolders encryption", "Verschlüsselung von Team-Ordnern"))
 
+    def test_access_token(self):
+        self.assertIn("term", codes("Personal access token", "Persönlicher Zugriffsschlüssel"))
+        self.assertNotIn("term", codes("Personal access token", "Persönlicher Zugriffstoken"))
+        self.assertNotIn("term", codes("Secret access key", "Geheimer Zugriffsschlüssel"))
+
+    def test_token_article(self):
+        for wrong in ("Ungültiger Zugriffstoken", "Der Token ist ungültig", "Gib deinen Matrix-Zugriffstoken ein",
+                      "Ein neuer Token kann erstellt werden", "ohne den eigentlichen Token", "Falls dein zählerbasierter (HOTP-)Token"):
+            self.assertIn(("hint", "token-article"), severities("x", wrong), wrong)
+        for right in ("Ungültiges Zugriffstoken", "Das Token ist ungültig", "Mindestens einen Client auswählen, bevor der Token-Austausch aktiviert wird",
+                      "Immer Aktualisierungstoken bereitstellen", "Sollen Anfragen mit einem ID-Token oder Zugriffstoken zugelassen werden?"):
+            self.assertNotIn("token-article", codes("x", right), right)
+
     def test_times(self):
         self.assertIn("times", codes("Clicked {count} times", "{count} Mal angeklickt"))
         self.assertIn("times", codes("Occurred %n times", "Trat %n Mal auf"))

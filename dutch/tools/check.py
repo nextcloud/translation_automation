@@ -66,7 +66,7 @@ WARN_NL = [
     (re.compile(r"\b(server|client)[- ]side\b|\bfull[- ]disk\b", re.I), "server-side → aan serverzijde; full-disk → volledige schijf…"),
     (re.compile(r"\b[Aa]pp-[a-z]"), "app-samenstelling aaneen (appwachtwoord)"),
     (re.compile(r"\bAI(?=[a-z])|\bAI (apps?|taken|taak|functies?|functionaliteit|modellen?|providers?|integraties?|chat|tekst|afbeeldingen?)\b"), "afkorting + woord: AI-… met koppelteken"),
-    (re.compile(r"\b[Ll]ogin(naam)?\b|\binlognaam\b"), "Login (zn.) → gebruikersnaam"),
+    (re.compile(r"\b[Ll]ogin(naam)?\b|\b[Ii]nlognaam\b"), "Login (zn.) → gebruikersnaam"),
     (re.compile(r"\b([Ii]nput|[Oo]utput)\b"), "input/output → invoer/uitvoer"),
     (re.compile(r"a\.u\.b\.|\balsjeblieft\b|\balstublieft\b", re.I), "please: weglaten of herschrijven"),
     (re.compile(r"\bNextcloud (?!(?:niet|te|mag|mogen|heeft|hebben|is|zijn|wordt|worden|werkt|werken|weer|kan|kunnen|"
@@ -127,6 +127,8 @@ WARN_NL = [
     (re.compile(r"(?<!van )\btoepassing(en)?\b", re.I), "application → applicatie (extern) / app (Nextcloud)"),
     (re.compile(r"\blive[- ]?foto", re.I), "Live Photo → bewegende foto (iOS: Live Photo)"),
     (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
+    (re.compile(r"(gedegradeerd|degraderen) (als|van) moderator|als moderator gedegradeerd", re.I), "demote from moderator → de moderatorrol afnemen"),
+    (re.compile(r"\bna(ge)?boots\w*", re.I), "impersonate → zich voordoen als"),
 ]
 
 
@@ -235,6 +237,17 @@ def check_pair(src, tr):
     for rx, msg in WARN_NL:
         if rx.search(plain):
             warns.append(msg)
+    # beslissingen die van de bron afhangen (9 dec 2026)
+    if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
+        warns.append("reminder → herinnering")
+    if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
+            and not re.search(r"\bcode\b", src, re.I)):
+        # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)
+        warns.append("comment → reactie (discussie) of opmerking (document, notitieveld); commentaar alleen bij code")
+    if (re.search(r"\blogin\b", src, re.I) and re.search(r"\buser ?name\b", src, re.I)
+            and re.search(r"\binlognaam\b", tr, re.I) and not re.search(r"\b[Ll]ogin\b", tr)):
+        # Login en Username in één string: Login → inlognaam (uitzondering in de Login-rij)
+        warns = [w for w in warns if w != "Login (zn.) → gebruikersnaam"]
     if is_imperative_button(src, tr):
         warns.append("knop/label in gebiedende wijs: infinitief gebruiken")
     return errs, warns

@@ -3,7 +3,7 @@
     python tools/comments.py mark-approved <comments_fix.json> "<letterlijke goedkeuring>"
     python tools/comments.py run <comments_fix.json> [--dry-run]
 
-comments_fix.json: lijst van {nr, id, string_id, old_comment_id, message}.
+comments_fix.json: lijst van {nr, id, string_id, old_comment_id of old_comment_ids (lijst), message}.
 Per rij: nieuwe opmerking plaatsen; daarna de oude (eigen, uit comments.json van de ronde) verwijderen.
 Lukt verwijderen niet, dan blijft de oude staan en wordt dat gemeld. Resultaat: comments_fix_results.json.
 """
@@ -37,6 +37,11 @@ def mark_approved(path, quote):
     print(f"Goedkeuring vastgelegd voor {len(rows)} opmerkingen")
 
 
+def _olds(r):
+    """Oude eigen opmerkingen die na het plaatsen van de nieuwe weg moeten (één of meer; samenvoegen, 8 dec 2026)."""
+    return r.get("old_comment_ids") or ([r["old_comment_id"]] if r.get("old_comment_id") else [])
+
+
 def run(path, dry_run):
     ap = _approval_path(path)
     if not ap.exists() or json.load(open(ap, encoding="utf-8"))["sha256"] != _sha(path):
@@ -45,7 +50,7 @@ def run(path, dry_run):
     res_path = pathlib.Path(path).parent / "comments_fix_results.json"
     results = json.load(open(res_path, encoding="utf-8")) if res_path.exists() else {}
     todo = [r for r in rows if results.get(r["id"], {}).get("new_comment_id") is None]
-    print(f"Te plaatsen: {len(todo)}; te verwijderen (oud): {sum(1 for r in todo if r.get('old_comment_id'))}")
+    print(f"Te plaatsen: {len(todo)}; te verwijderen (oud): {sum(len(_olds(r)) for r in todo)}")
     if dry_run:
         print("Dry run: niets geschreven.")
         return
@@ -59,14 +64,14 @@ def run(path, dry_run):
             res["fout_plaatsen"] = str(e)
             json.dump(results, open(res_path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
             continue
-        if r.get("old_comment_id"):
-            try:
-                tx_api._request("DELETE", tx_api._url("/resource_string_comments/"
-                                                      + urllib.parse.quote(r["old_comment_id"], safe="")))
-                res["oud_verwijderd"] = True
-            except tx_api.TxError as e:
-                res["oud_verwijderd"] = False
-                res["fout_verwijderen"] = str(e)
+        if _olds(r):
+            res["oud_verwijderd"] = True
+            for old in _olds(r):
+                try:
+                    tx_api._request("DELETE", tx_api._url("/resource_string_comments/" + urllib.parse.quote(old, safe="")))
+                except tx_api.TxError as e:
+                    res["oud_verwijderd"] = False
+                    res["fout_verwijderen"] = f"{old}: {e}"
         json.dump(results, open(res_path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     placed = sum(1 for v in results.values() if v.get("new_comment_id"))
     deleted = sum(1 for v in results.values() if v.get("oud_verwijderd"))
