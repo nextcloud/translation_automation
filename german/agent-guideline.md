@@ -71,6 +71,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 * Beispieldomain `example.org`, auch wenn die Quelle `example.com` verwendet. Keine `beispiel.de` oder andere erfundene Domains: Sie sind nicht reserviert und können registriert werden.
 * `ablösen` für "unpin" als Gegenstück zu `anheften` ("pin"), nicht `abheften`, `lösen` oder `Fixierung aufheben`: `Nachricht ablösen`, `abgelöst`.
 * `sorgfältig behandeln` oder `vertraulich behandeln` für "handle carefully", nicht `vorsichtig behandeln`: Gemeint ist der sorgfältige Umgang mit Daten, nicht mit etwas Zerbrechlichem. Für Geheimnisse wie Tokens, Schlüssel und Passwörter `vertraulich behandeln`.
+* Bei GitHub und GitLab bleiben die Plattformbegriffe englisch, weil die Dienste sie auch in ihrer deutschen Oberfläche nicht übersetzen: `Issue`, `Pull-Request`, `Merge-Request`, nicht `Thema`, `Problem`, `Pull-Anfrage` oder `Zusammenführungsanfrage`. Mit Bindestrich wie andere englische Zusammensetzungen: `GitHub-Issues`, `Offener Pull-Request`.
 * `%n-mal`, `3-mal` statt `%n Mal`.
 * Ein Bindestrich wird immer dann verwendet, wenn er das Wort schneller und besser erfassbar macht.
 
@@ -117,6 +118,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | example.com, example.org | example.org | in `de` und `de_DE`, auch für "example.com"; nicht "beispiel.de", "beispiel.com" oder erfundene Domains wie "MeineNeueNextcloud.de", denn nur example.com/.org/.net sind für Beispiele reserviert ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)). Subdomains und Adressen bleiben: `name@example.org`, `mail.example.org`, `https://example.org/pfad` |
 | pin / unpin | anheften / ablösen | nicht "abheften", "lösen" oder "Fixierung aufheben"; "Unpin message" ➡️ "Nachricht ablösen", "Message unpinned" ➡️ "Nachricht abgelöst", "Until unpin" ➡️ "Bis zum Ablösen" |
 | handle carefully | sorgfältig behandeln / sorgfältig verwalten; vertraulich behandeln | in `de` und `de_DE`, nicht "vorsichtig behandeln"; "vertraulich behandeln" für Geheimnisse wie Tokens, Schlüssel und Passwörter, "mit größter Sorgfalt verarbeiten" bei besonders kritischen Daten. "Be careful" allein bleibt "Vorsicht"/"vorsichtig sein" |
+| issue, pull request, merge request (GitHub, GitLab) | Issue, Pull-Request, Merge-Request | in `de` und `de_DE`; nicht "Thema", "Problem", "Pull-Anfrage", "Pull-Anforderung" oder "Zusammenführungsanfrage". Plural "Issues", "Pull-Requests"; "Open issue" ➡️ "Offenes Issue", "Merged pull request" ➡️ "Zusammengeführter Pull-Request". "Issue" im Sinne von Problem bleibt "Problem" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
@@ -215,8 +217,8 @@ python3 -m unittest discover -s tests
 | `quotes` | Fehler | keine deutschen Anführungszeichen |
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
+| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"), Pull-Request/Merge-Request (nicht "Pull-Anfrage"/"Zusammenführungsanfrage"); "group folder" nicht als "Team-Ordner" |
 | `token-article` | Hinweis | "der Token", "einen Token", "Ungültiger Token" statt "das Token"; "der"/"den" kann auch Plural sein ("Anzahl der Token") |
-| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"); "group folder" nicht als "Team-Ordner"; "access token" nicht als "Zugriffsschlüssel" |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
 | `formal-in-informal` | Fehler | "Sie/Ihnen/Ihr/Ihre" mitten im Satz in `de`; am Satzanfang nur Hinweis und nur, wenn die Quelle "you/your" enthält ("Sie" kann auch "they" sein) |
