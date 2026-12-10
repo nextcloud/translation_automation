@@ -1,7 +1,9 @@
 """Correctieblad maken uit een leesronde: keuzes.py (V = {nr: (voorstel of [[oud, nieuw]], groep, toelichting)}) in de
 rondemap → drafts → proposals → check → blad(en) van max. 100 rijen (zonder openen).
 
-    python tools/leesblad.py <rondemap> [<rondemap> …] --naam <bladnaam> [--uit <map>]
+    python tools/leesblad.py <rondemap> [<rondemap> …] --naam <bladnaam> [--uit <map>] [--zonder <proposals.json> …]
+
+--zonder laat rijen weg die al apart zijn geüpload (op id; de optie mag vaker voorkomen).
 
 Meerdere rondemappen (bv. kleine apps) komen samen op één reeks bladen; de groep krijgt de resource erbij.
 Alleen lokaal; uploaden gaat zoals altijd met upload.py na goedkeuring per blad.
@@ -27,7 +29,8 @@ def _keuzes(folder):
     return mod.V
 
 
-def main(folders, naam, uit):
+def main(folders, naam, uit, zonder=()):
+    weg = {r["id"] for z in zonder for r in json.load(open(z, encoding="utf-8"))}
     rows_all, fetched_all = [], []
     for folder in folders:
         V = _keuzes(folder)
@@ -71,7 +74,7 @@ def main(folders, naam, uit):
                     r["note"] = note + " " + REGEL
                 r["group"] = "andere vertaler; " + r.get("group", "")
         json.dump(props, open(folder / "proposals.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-        rows_all += props
+        rows_all += [r for r in props if r["id"] not in weg]
         fetched_all += fetched
     uit.mkdir(parents=True, exist_ok=True)
     n_bladen = max(1, -(-len(rows_all) // 100))
@@ -99,6 +102,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     naam = a[a.index("--naam") + 1]
     uit = pathlib.Path(a[a.index("--uit") + 1]) if "--uit" in a else None
-    skip = {a.index("--naam") + 1} | ({a.index("--uit") + 1} if "--uit" in a else set())
+    zonder = [a[i + 1] for i, x in enumerate(a) if x == "--zonder"]
+    skip = {a.index("--naam") + 1} | ({a.index("--uit") + 1} if "--uit" in a else set()) | {i + 1 for i, x in enumerate(a) if x == "--zonder"}
     folders = [pathlib.Path(x) for i, x in enumerate(a) if not x.startswith("--") and i not in skip]
-    main(folders, naam, uit or folders[0])
+    main(folders, naam, uit or folders[0], zonder)
