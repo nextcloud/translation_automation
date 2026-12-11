@@ -56,8 +56,10 @@ def _request(method, url, body=None, content_type="application/vnd.api+json"):
             if e.code == 429 and attempt < 4:
                 time.sleep(int(e.headers.get("Retry-After", "5")))
                 continue
-            # Alleen lezen is veilig te herhalen: bij een tijdelijke serverfout (502/503/504) opnieuw proberen.
-            if method == "GET" and e.code in (502, 503, 504) and attempt < 4:
+            # Lezen en PATCH (zelfde tekst + reviewed nog eens zetten) zijn veilig te herhalen: bij een tijdelijke
+            # serverfout (502/503/504) opnieuw proberen, zodat een upload niet opnieuw gestart (en goedgekeurd) hoeft
+            # te worden (vertaler, 11 dec 2026: één toestemmingsvraag per upload). POST (opmerkingen) niet.
+            if method in ("GET", "PATCH") and e.code in (502, 503, 504) and attempt < 4:
                 time.sleep(5 * (attempt + 1))
                 continue
             try:
@@ -68,8 +70,8 @@ def _request(method, url, body=None, content_type="application/vnd.api+json"):
                 msg = e.reason
             raise TxError(e.code, msg) from None
         except (TimeoutError, urllib.error.URLError) as e:
-            # Time-out of verbindingsfout: alleen bij lezen herhalen; schrijven niet (kan al aangekomen zijn).
-            if method == "GET" and attempt < 4:
+            # Time-out of verbindingsfout: lezen en PATCH herhalen (idempotent); POST niet (kan al aangekomen zijn).
+            if method in ("GET", "PATCH") and attempt < 4:
                 time.sleep(5 * (attempt + 1))
                 continue
             raise
