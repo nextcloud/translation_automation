@@ -115,6 +115,10 @@ CASES = [
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
     ("Add passkey or security key", "Wachtwoordsleutel of beveiligingssleutel toevoegen", "LET OP"),  # passkey → toegangssleutel
     ("Add passkey or security key", "Toegangssleutel of beveiligingssleutel toevoegen", "ok"),
+    ("Test deploy", "Implementatie testen", "LET OP"),  # deploy → uitrol
+    ("Deploy daemon", "Deploy-daemon", "LET OP"),
+    ("Test deploy", "Uitroltest", "ok"),
+    ("Deploy and enable", "Uitrollen en inschakelen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
     ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels

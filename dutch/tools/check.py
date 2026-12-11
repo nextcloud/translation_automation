@@ -246,6 +246,9 @@ def check_pair(src, tr):
         warns.append("placeholder → placeholder (blijft Engels)")
     if re.search(r"\bhover(ing|s)?\b", src, re.I) and not re.search(r"aanwijz|wijs .*aan", tr, re.I):
         warns.append("hover → aanwijzen (met de muis)")
+    # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
+    if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
+        warns.append("deploy → uitrol / uitrollen")
     if re.search(r"\bpasskeys?\b", src, re.I) and not re.search(r"toegangssleutel", tr, re.I):
         warns.append("passkey → toegangssleutel")
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):

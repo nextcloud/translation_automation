@@ -77,6 +77,7 @@ def main(folders, naam, uit, zonder=()):
         rows_all += [r for r in props if r["id"] not in weg]
         fetched_all += fetched
     uit.mkdir(parents=True, exist_ok=True)
+    n_err = 0
     n_bladen = max(1, -(-len(rows_all) // 100))
     size = -(-len(rows_all) // n_bladen)
     for k in range(n_bladen):
@@ -93,7 +94,11 @@ def main(folders, naam, uit, zonder=()):
         print(f"{d}: {len(part)} rijen | {last}")
         for e in errs:
             print("   ", e)
+        n_err += sum("ERROR:" in e for e in errs)  # niet de samenvattingsregel "… 0 met ERROR"
     print(f"Totaal {len(rows_all)} rijen op {n_bladen} blad(en).")
+    if n_err:
+        # Een blad met ERROR mag niet ter goedkeuring (CLAUDE.md §9); niet alleen melden maar hard stoppen.
+        sys.exit(f"STOP: {n_err} regel(s) met ERROR. Eerst herstellen, dit blad niet voorleggen.")
 
 
 if __name__ == "__main__":
