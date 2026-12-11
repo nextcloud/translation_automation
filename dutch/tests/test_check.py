@@ -123,6 +123,9 @@ CASES = [
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
+    ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
+    ("Federated users", "Gefedereerde gebruikers", "ok"),
+    ("Federated Cloud ID", "Federated Cloud ID", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
     ("Check password against the list of breached passwords", "Wachtwoord controleren met de lijst van gelekte wachtwoorden", "ok"),
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register

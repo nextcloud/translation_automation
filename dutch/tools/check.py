@@ -251,6 +251,9 @@ def check_pair(src, tr):
     # compromised → gecompromitteerd (besluit vertaler 11 dec 2026)
     if re.search(r"\bcompromised\b", src, re.I) and not re.search(r"gecompromitteerd", plain, re.I):
         warns.append("compromised → gecompromitteerd")
+    # federated → gefedereerd, niet federatief (besluit vertaler 11 dec 2026)
+    if re.search(r"\bfederated\b", src, re.I) and re.search(r"federatie[fv]", plain, re.I):
+        warns.append("federated → gefedereerd (niet federatief)")
     # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
     if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
         warns.append("deploy → uitrol / uitrollen")
