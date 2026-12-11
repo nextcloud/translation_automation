@@ -84,16 +84,27 @@ def _current(rows):
     for r in rows:
         by_res.setdefault(r["id"].split(":s:")[0], []).append(r["id"])
     out = {}
+
+    def een(i):
+        # Een string die sinds het ophalen uit de bron is verwijderd geeft 404: niet stoppen, maar overslaan en melden
+        # (11 dec 2026, android-notes). Andere fouten blijven fataal.
+        try:
+            return tx_api.translation(i)
+        except tx_api.TxError as e:
+            if e.status == 404:
+                return {"_verwijderd": True}
+            raise
+
     for res, ids in by_res.items():
         if len(ids) <= BULK_FROM:
             for i in ids:
-                out[i] = tx_api.translation(i)
+                out[i] = een(i)
         else:
             data, _ = tx_api.get_all("/resource_translations", {
                 "filter[resource]": res, "filter[language]": f"l:{LANG}", "limit": 1000})
             alle = {t["id"]: t["attributes"] for t in data}
             for i in ids:
-                out[i] = alle[i] if i in alle else tx_api.translation(i)
+                out[i] = alle[i] if i in alle else een(i)
     return out
 
 
@@ -125,7 +136,10 @@ def run(proposals, dry_run):
     for r in rows:
         now = current[r["id"]]
         then = fetched[r["id"]]
-        if now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
+        if now.get("_verwijderd"):
+            skipped.append({"nr": r["nr"], "id": r["id"], "reden": "string bestaat niet meer op Transifex (uit de bron verwijderd)",
+                            "toen": then.get("translation"), "nu": None, "reviewed_nu": None})
+        elif now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
             # Hervatten na een onderbroken upload (time-out, 8 dec 2026): de string bevat al precies de goedgekeurde
             # tekst en is gereviewd, dus dit is ons eigen werk. Opnieuw sturen is onschadelijk en zorgt voor
             # terugleescontrole en opmerking.
@@ -143,7 +157,8 @@ def run(proposals, dry_run):
     print(f"Te uploaden: {len(to_send)} rijen" + (f" (waarvan {len(hervat)} al eerder aangekomen, hervat)" if hervat else "")
           + f"; overgeslagen (gewijzigd): {len(skipped)}  [{time.time() - t0:.1f} s]")
     for s in skipped:
-        print(f"  OVERGESLAGEN rij {s['nr']}: nu {s['nu']!r} (reviewed={s['reviewed_nu']})")
+        print(f"  OVERGESLAGEN rij {s['nr']}: " + (s["reden"] if s["nu"] is None and s["reviewed_nu"] is None
+                                                     else f"nu {s['nu']!r} (reviewed={s['reviewed_nu']})"))
     if dry_run:
         print("Dry run: niets geschreven naar Transifex.")
         return
