@@ -254,6 +254,9 @@ def check_pair(src, tr):
     # federated → gefedereerd, niet federatief (besluit vertaler 11 dec 2026)
     if re.search(r"\bfederated\b", src, re.I) and re.search(r"federatie[fv]", plain, re.I):
         warns.append("federated → gefedereerd (niet federatief)")
+    # interfere → botsen met (of omschrijven), niet interfereren (besluit vertaler 11 dec 2026)
+    if re.search(r"\binterfer", src, re.I) and re.search(r"interfer", plain, re.I):
+        warns.append("interfere → botsen met (niet interfereren)")
     # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
     if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
         warns.append("deploy → uitrol / uitrollen")

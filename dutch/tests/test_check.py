@@ -126,6 +126,8 @@ CASES = [
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
     ("Federated Cloud ID", "Federated Cloud ID", "ok"),
+    ("Shortcuts can interfere with tools", "Sneltoetsen kunnen interfereren met tools", "LET OP"),  # interfere → botsen met
+    ("Shortcuts can interfere with tools", "Sneltoetsen kunnen botsen met hulpmiddelen", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
     ("Check password against the list of breached passwords", "Wachtwoord controleren met de lijst van gelekte wachtwoorden", "ok"),
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register
