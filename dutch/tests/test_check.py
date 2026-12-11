@@ -122,6 +122,9 @@ CASES = [
     ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
+    ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
+    ("Check password against the list of breached passwords", "Wachtwoord controleren met de lijst van gelekte wachtwoorden", "ok"),
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register
     ("Please enter a registry domain", "Vul een registrydomein in", "LET OP"),
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-register", "ok"),
