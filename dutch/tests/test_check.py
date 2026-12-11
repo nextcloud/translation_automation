@@ -119,6 +119,10 @@ CASES = [
     ("Deploy daemon", "Deploy-daemon", "LET OP"),
     ("Test deploy", "Uitroltest", "ok"),
     ("Deploy and enable", "Uitrollen en inschakelen", "ok"),
+    ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
+    ("Scheduled data load", "Geplande datalading", "LET OP"),
+    ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Schedule automatic data loads in the background", "Automatisch gegevens laden op de achtergrond plannen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
     ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels
