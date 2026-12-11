@@ -113,6 +113,32 @@ CASES = [
     ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
     ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
+    ("Add passkey or security key", "Wachtwoordsleutel of beveiligingssleutel toevoegen", "LET OP"),  # passkey → toegangssleutel
+    ("Add passkey or security key", "Toegangssleutel of beveiligingssleutel toevoegen", "ok"),
+    ("Test deploy", "Implementatie testen", "LET OP"),  # deploy → uitrol
+    ("Deploy daemon", "Deploy-daemon", "LET OP"),
+    ("Test deploy", "Uitroltest", "ok"),
+    ("Deploy and enable", "Uitrollen en inschakelen", "ok"),
+    ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
+    ("Scheduled data load", "Geplande datalading", "LET OP"),
+    ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
+    ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
+    ("Check password against the list of breached passwords", "Wachtwoord controleren met de lijst van gelekte wachtwoorden", "ok"),
+    ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register
+    ("Please enter a registry domain", "Vul een registrydomein in", "LET OP"),
+    ("Error adding Docker registry", "Fout bij het toevoegen van Docker-register", "ok"),
+    ("Daemon registration form", "Registratieformulier voor daemon", "ok"),
+    ("Schedule automatic data loads in the background", "Automatisch gegevens laden op de achtergrond plannen", "ok"),
+    ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
+    ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
+    ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels
+    ("A placeholder must not be part of a web address.", "Een placeholder mag geen deel van een webadres zijn.", "ok"),
+    ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen op uitblijvende uploads en krijg meldingen.", "LET OP"),  # upload inactivity → omschrijven
+    ("Monitor folders for file upload inactivity and receive notifications.", "Bewaak mappen en krijg een melding als er een tijd geen nieuwe bestanden worden geüpload.", "ok"),
+    ("Log out after inactivity", "Afmelden na inactiviteit", "ok"),           # sessies: inactiviteit blijft
+    ("Respondents go to the next question.", "Respondenten gaan naar de volgende vraag.", "LET OP"),  # respondent → invuller
+    ("Respondents go to the next question.", "Invullers gaan naar de volgende vraag.", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar

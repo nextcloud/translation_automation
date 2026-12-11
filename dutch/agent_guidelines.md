@@ -120,6 +120,33 @@ space). Never let a note suggest a change that did not happen. Keep it short.
 
 ## 6. Workflow per round
 
+> **A correction round is always `check.py` and reading.** `check.py` alone is not a correction round, and
+> neither is reading alone. Reading means every translation still in use (unreviewed and reviewed), row by row, with
+> (1) [beslissingen.md](beslissingen.md) at hand: every source term that has a decision is checked; (2) consistency
+> within the app: when a term is corrected in one string, it is corrected in every string of that app with the same
+> source term (*Dismiss all* → *sluiten* means *Dismiss* and *Failed to dismiss* → *sluiten* too); (3) spelling per
+> the Woordenlijst. Only then is an app done. Do not read more apps at once than can be read carefully: when 30+ apps
+> were read in one day, 7 errors that already went against existing decisions stayed in one small app.
+>
+> **Lessons from the full re-check of 10–11 Dec 2026** (451 corrections in ~90 resources; 423 in work by others,
+> almost all never reviewed; 20 in the translator's own manual work of 28–29 Nov that never went through a sheet;
+> 8 in rows the translator had approved, made inconsistent by later decisions). About two thirds were spelling,
+> meaning, grammar and consistency, which no script finds: earlier "correction rounds" had been `check.py` plus
+> targeted searches, not reading.
+> 1. **A new decision is applied everywhere at once.** Search every resource (web, Android, iOS, desktop), including
+>    reviewed strings and strings the translator approved earlier, and put every conflict on a correction sheet.
+>    Approved is not frozen: a later decision overrides it. (*promote/demote* was fixed in Talk web but stayed
+>    *promoveren/degraderen* in Talk Android.)
+> 2. **Every term decision gets a `check.py` rule in the same step**, with a test. *deploy → uitrol* had no rule and
+>    56 rows in AppAPI slipped through.
+> 3. **Cross-app terms:** when a term is checked, compare the same source term across the apps of one product
+>    (*mnemonic* → *geheugensteun*, *sign up* → *registreren*).
+> 4. **An app is "read" only when the number of rows read equals the number of rows in its list**; record the count in
+>    the round's progress file. Work in portions that can be read carefully.
+> 5. **Never present a sheet with an ERROR row.** `leesblad.py` now stops with exit code 1 when any row has an
+>    ERROR (four sheets had a normal space before `…` typed by hand in `keuzes.py`; type ` …`).
+> 6. **Lists of country and language names** are checked against the Taalunie list of country and language names.
+
 Tools are in [tools/](tools); they use only the Python standard library plus `openpyxl`.
 
 1. **Fetch:** `python tools/tx_api.py translations o:nextcloud:p:nextcloud:r:<resource> nl --out <round>/fetched.json`.

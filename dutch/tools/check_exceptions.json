@@ -464,5 +464,11 @@
    "placeholder"
   ],
   "reden": "'{percent}% files' is een procentteken gevolgd door een woord, geen placeholder '% f'. 9-12-2026."
+ },
+ "**👤➡ User migration app for Nextcloud**\n\nThis app allows users to easily migrate from one instance to another using an export of their account.\n\n- **🐱 Log in to cat.example.com/nextcloud**\n- **⚙ Go into `Personal settings` > `Data migration`**\n- **☑ Select what you want to export** (settings, files, profile information, profile picture, calendars, contacts…)\n- **⚙ Start the export** and wait for the server to process it\n- **📁 Download the resulting file called `user.nextcloud_export`**\n- **🐶 Open an account on dog.example.com/nextcloud**\n- **🡅 Upload `user.nextcloud_export` into your files**\n- **⚙ Go into `Personal settings` > `Data migration` and start the import**\n- **🎉 Enjoy your stay on your new instance** and close you old account": {
+  "negeer": [
+   "code tussen backticks"
+  ],
+  "reden": "Menunamen tussen backticks (Persoonlijke instellingen > Gegevensmigratie) zijn interfacetekst, geen code; ze volgen de Nederlandse interface."
  }
 }

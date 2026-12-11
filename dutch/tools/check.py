@@ -56,6 +56,8 @@ WARN_NL = [
     (re.compile(r"\bsub-?admin\w*|\bsubbeheerder\w*", re.I), "sub-admin → groepsbeheerder"),
     (re.compile(r"\blog[- ]?niveau\w*|\blog ?level\w*", re.I), "log level → logboekniveau"),
     (re.compile(r"\bpoll(en|t|ing)\b", re.I), "polling → automatisch vernieuwen"),
+    (re.compile(r"\bdata[- ]?load\w*|\bdatalading\w*", re.I), "data load (Analytics) → gegevensimport"),
+    (re.compile(r"registr(y|ies)", re.I), "registry → register (Docker-register, registerdomein)"),
     (re.compile(r"\ber een(?=\s+(van|vanuit|uit|aan|voor|in|toe|bij)\b|[.,!?]|$)"), "telwoord: er één (Taalunie: accenten bij verwarring met het lidwoord)"),
     (re.compile(r"\bHub \d+ (Summer|Spring|Fall|Autumn)\b"), "releasenaam: seizoen vertalen (Zomer/Winter/Lente/Herfst)"),
     (re.compile(r"\b(af(ge)?dwing\w*|afgedwongen)\b|\b(geforceerd|forceren|forceer\w*)\b(?!\s+(ingeschakeld|inschakelen|activer))", re.I),
@@ -238,6 +240,22 @@ def check_pair(src, tr):
         if rx.search(plain):
             warns.append(msg)
     # beslissingen die van de bron afhangen (9 dec 2026)
+    if re.search(r"\brespondents?\b", src, re.I) and re.search(r"\brespondent", tr, re.I):
+        warns.append("respondent → invuller")
+    if re.search(r"\bupload inactivity\b", src, re.I) and re.search(r"uitblijvend|inactiviteit", tr, re.I):
+        warns.append("upload inactivity → omschrijven (als er een tijd niets wordt geüpload)")
+    if re.search(r"\bplaceholders?\b", src, re.I) and re.search(r"tijdelijke aanduiding|plaatshouder", tr, re.I):
+        warns.append("placeholder → placeholder (blijft Engels)")
+    if re.search(r"\bhover(ing|s)?\b", src, re.I) and not re.search(r"aanwijz|wijs .*aan", tr, re.I):
+        warns.append("hover → aanwijzen (met de muis)")
+    # compromised → gecompromitteerd (besluit vertaler 11 dec 2026)
+    if re.search(r"\bcompromised\b", src, re.I) and not re.search(r"gecompromitteerd", plain, re.I):
+        warns.append("compromised → gecompromitteerd")
+    # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
+    if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
+        warns.append("deploy → uitrol / uitrollen")
+    if re.search(r"\bpasskeys?\b", src, re.I) and not re.search(r"toegangssleutel", tr, re.I):
+        warns.append("passkey → toegangssleutel")
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
         warns.append("reminder → herinnering")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)

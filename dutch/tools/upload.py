@@ -2,8 +2,12 @@
 de toelichting als opmerking.
 
     python tools/upload.py mark-approved <proposals.json> "<letterlijke goedkeuring van de vertaler>"
-    python tools/upload.py run <proposals.json> --dry-run      # alles lezen en controleren, niets schrijven
-    python tools/upload.py run <proposals.json>                # echt uploaden
+    python tools/upload.py plan <proposals.json> [...]         # proefrun: alles lezen en controleren, niets schrijven
+    python tools/upload.py run <proposals.json> [...]          # echt uploaden; meerdere bladen in één keer mag
+
+Eén toestemmingsvraag per upload (vertaler, 11 dec 2026): de proefrun heet "plan" (geen vraag), "run" neemt
+meerdere goedgekeurde bladen tegelijk, en tijdelijke serverfouten (502/503/504, time-outs) bij lezen en
+wegschrijven worden binnen de run herhaald, net als mislukte opmerkingen (twee extra rondes).
 
 Veiligheden:
 - weigert zonder approved.json in de rondemap, of als proposals.json na de goedkeuring is gewijzigd (sha256);
@@ -80,16 +84,27 @@ def _current(rows):
     for r in rows:
         by_res.setdefault(r["id"].split(":s:")[0], []).append(r["id"])
     out = {}
+
+    def een(i):
+        # Een string die sinds het ophalen uit de bron is verwijderd geeft 404: niet stoppen, maar overslaan en melden
+        # (11 dec 2026, android-notes). Andere fouten blijven fataal.
+        try:
+            return tx_api.translation(i)
+        except tx_api.TxError as e:
+            if e.status == 404:
+                return {"_verwijderd": True}
+            raise
+
     for res, ids in by_res.items():
         if len(ids) <= BULK_FROM:
             for i in ids:
-                out[i] = tx_api.translation(i)
+                out[i] = een(i)
         else:
             data, _ = tx_api.get_all("/resource_translations", {
                 "filter[resource]": res, "filter[language]": f"l:{LANG}", "limit": 1000})
             alle = {t["id"]: t["attributes"] for t in data}
             for i in ids:
-                out[i] = alle[i] if i in alle else tx_api.translation(i)
+                out[i] = alle[i] if i in alle else een(i)
     return out
 
 
@@ -121,7 +136,10 @@ def run(proposals, dry_run):
     for r in rows:
         now = current[r["id"]]
         then = fetched[r["id"]]
-        if now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
+        if now.get("_verwijderd"):
+            skipped.append({"nr": r["nr"], "id": r["id"], "reden": "string bestaat niet meer op Transifex (uit de bron verwijderd)",
+                            "toen": then.get("translation"), "nu": None, "reviewed_nu": None})
+        elif now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
             # Hervatten na een onderbroken upload (time-out, 8 dec 2026): de string bevat al precies de goedgekeurde
             # tekst en is gereviewd, dus dit is ons eigen werk. Opnieuw sturen is onschadelijk en zorgt voor
             # terugleescontrole en opmerking.
@@ -139,7 +157,8 @@ def run(proposals, dry_run):
     print(f"Te uploaden: {len(to_send)} rijen" + (f" (waarvan {len(hervat)} al eerder aangekomen, hervat)" if hervat else "")
           + f"; overgeslagen (gewijzigd): {len(skipped)}  [{time.time() - t0:.1f} s]")
     for s in skipped:
-        print(f"  OVERGESLAGEN rij {s['nr']}: nu {s['nu']!r} (reviewed={s['reviewed_nu']})")
+        print(f"  OVERGESLAGEN rij {s['nr']}: " + (s["reden"] if s["nu"] is None and s["reviewed_nu"] is None
+                                                     else f"nu {s['nu']!r} (reviewed={s['reviewed_nu']})"))
     if dry_run:
         print("Dry run: niets geschreven naar Transifex.")
         return
@@ -204,12 +223,21 @@ def run(proposals, dry_run):
         return r, entry
 
     posted = 0
-    # Transifex kent geen bulk voor opmerkingen; een paar tegelijk blijft ruim onder 500 verzoeken/minuut
-    with ThreadPoolExecutor(max_workers=COMMENT_WORKERS) as pool:
-        for r, entry in pool.map(post, todo):
-            comments[r["id"]] = entry
-            posted += "fout" not in entry
-            _save(cpath, comments)
+    # Transifex kent geen bulk voor opmerkingen; een paar tegelijk blijft ruim onder 500 verzoeken/minuut.
+    # Mislukte opmerkingen nog twee keer proberen binnen dezelfde run (één toestemmingsvraag per upload, 11 dec 2026).
+    # Geen dubbele: post() haalt eerst onze eigen opmerkingen op en verwijdert die na het plaatsen van de nieuwe,
+    # dus ook een opmerking die bij een fout toch was aangekomen.
+    for ronde in range(3):
+        if ronde:
+            todo = [r for r in todo if "fout" in comments.get(r["id"], {})]
+            if not todo:
+                break
+            time.sleep(10 * ronde)
+        with ThreadPoolExecutor(max_workers=COMMENT_WORKERS) as pool:
+            for r, entry in pool.map(post, todo):
+                comments[r["id"]] = entry
+                posted += "fout" not in entry
+                _save(cpath, comments)
     fouten = [e for e in comments.values() if "fout" in e or "fout_vervangen" in e]
     n_verv = sum(1 for r in todo if comments.get(r["id"], {}).get("vervangen"))
     print(f"Opmerkingen geplaatst: {posted}" + (f" (waarvan {n_verv} ter vervanging van een eerdere)" if n_verv else "")
@@ -221,7 +249,14 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) >= 3 and args[0] == "mark-approved":
         mark_approved(args[1], args[2])
-    elif len(args) >= 2 and args[0] == "run":
-        run(args[1], "--dry-run" in args)
+    elif len(args) >= 2 and args[0] in ("run", "plan"):
+        # plan = proefrun (valt niet onder de toestemmingsvraag); run mag meerdere bladen tegelijk krijgen,
+        # zodat één upload één vraag is (vertaler, 11 dec 2026). Elk blad wordt los gecontroleerd en goedgekeurd.
+        paths = [a for a in args[1:] if not a.startswith("--")]
+        dry = args[0] == "plan" or "--dry-run" in args
+        for p in paths:
+            if len(paths) > 1:
+                print(f"== {p}")
+            run(p, dry)
     else:
         sys.exit(__doc__)
