@@ -57,6 +57,7 @@ WARN_NL = [
     (re.compile(r"\blog[- ]?niveau\w*|\blog ?level\w*", re.I), "log level → logboekniveau"),
     (re.compile(r"\bpoll(en|t|ing)\b", re.I), "polling → automatisch vernieuwen"),
     (re.compile(r"\bdata[- ]?load\w*|\bdatalading\w*", re.I), "data load (Analytics) → gegevensimport"),
+    (re.compile(r"registr(y|ies)", re.I), "registry → register (Docker-register, registerdomein)"),
     (re.compile(r"\ber een(?=\s+(van|vanuit|uit|aan|voor|in|toe|bij)\b|[.,!?]|$)"), "telwoord: er één (Taalunie: accenten bij verwarring met het lidwoord)"),
     (re.compile(r"\bHub \d+ (Summer|Spring|Fall|Autumn)\b"), "releasenaam: seizoen vertalen (Zomer/Winter/Lente/Herfst)"),
     (re.compile(r"\b(af(ge)?dwing\w*|afgedwongen)\b|\b(geforceerd|forceren|forceer\w*)\b(?!\s+(ingeschakeld|inschakelen|activer))", re.I),

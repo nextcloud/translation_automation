@@ -122,6 +122,10 @@ CASES = [
     ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register
+    ("Please enter a registry domain", "Vul een registrydomein in", "LET OP"),
+    ("Error adding Docker registry", "Fout bij het toevoegen van Docker-register", "ok"),
+    ("Daemon registration form", "Registratieformulier voor daemon", "ok"),
     ("Schedule automatic data loads in the background", "Automatisch gegevens laden op de achtergrond plannen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
