@@ -215,6 +215,15 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | shopping trip (Pantry) | boodschappenronde, kort *ronde* (*Finish trip* → *Ronde afronden*; *Shopping history* → *Boodschappengeschiedenis*) | Pantry: één keer boodschappen doen, eventueel samen met huisgenoten | boodschappentocht, winkelronde | Gewoon Nederlands voor één keer boodschappen doen | Besluit vertaler | 12-12-2026 |
 | staple (Pantry) | basisproduct (itemtypen *Staple / One-time / Recurring* → *Basisproduct / Eenmalig / Terugkerend*) | Pantry: item dat na afvinken op de lijst blijft | vast item | Zegt wat het is (melk, brood) | Besluit vertaler | 12-12-2026 |
 
+### Forum
+
+| Engels | Nederlands | Context | Afgewezen | Reden | Bron | Datum |
+|---|---|---|---|---|---|---|
+| thread (Forum) | onderwerp, meervoud onderwerpen (*New thread* → *Nieuw onderwerp*, *Pin thread* → *Onderwerp vastmaken*) | Forum-app: een forumdraad met titel en antwoorden. In Talk en Mail blijft het *thread* (rij *thread*) | draad, draadje, topic, thread, conversatie | Gewoon woord voor een forumonderwerp; Duits *Thema* | Microsoft Terminology (topic → onderwerp); besluit vertaler | 12-12-2026 |
+| post (Forum) | bericht, meervoud berichten (*React to posts* → *Reageren op berichten*) | Forum-app: één bericht in een onderwerp | post, posts | Gewoon Nederlands | Microsoft Terminology; besluit vertaler | 12-12-2026 |
+| reply (Forum) | antwoord (zn.), antwoorden / beantwoorden (ww.) (*Write your reply …* → *Schrijf je antwoord …*); *reaction* blijft *reactie* (emojireacties) | Forum-app: antwoorden in een onderwerp, ook geneste antwoorden | reactie | *Reactie* is al de emojireactie (*Add reaction* → *Reactie toevoegen*) | Microsoft Terminology (reply → antwoord); besluit vertaler | 12-12-2026 |
+| header (Forum) | kop (*Create header* → *Kop maken*, *category header* → *categoriekop*) | Forum-app: kopje boven een groep categorieën op de beginpagina | header, groep, kopje | Duits *Überschrift*, Zweeds *rubrik*; *groep* is al een gebruikersgroep | Besluit vertaler | 12-12-2026 |
+
 ### Mobiele apps (Android en iOS)
 
 | Engels | Nederlands | Context | Afgewezen | Reden | Bron | Datum |

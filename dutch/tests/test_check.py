@@ -175,6 +175,14 @@ CASES = [
     ("Finish trip", "Ronde afronden", "ok"),
     ("Staple", "Vast item", "LET OP"),                                               # Pantry: staple → basisproduct
     ("Staple", "Basisproduct", "ok"),
+    ("Move thread", "Verplaats draadje", "LET OP"),                                # thread → onderwerp (Forum)
+    ("Move thread", "Onderwerp verplaatsen", "ok"),
+    ("React to posts", "Reageren op posts", "LET OP"),                              # post (Forum) → bericht
+    ("React to posts", "Reageren op berichten", "ok"),
+    ("Write your reply …", "Schrijf je reactie\u00a0…", "LET OP"),                  # reply → antwoord
+    ("Write your reply …", "Schrijf je antwoord\u00a0…", "ok"),
+    ("Edit category header", "Categorieheader bewerken", "LET OP"),                 # header (Forum) → kop
+    ("Edit category header", "Categoriekop bewerken", "ok"),
     ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
     ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),

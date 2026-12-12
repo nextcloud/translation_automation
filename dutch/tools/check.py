@@ -300,6 +300,15 @@ def check_pair(src, tr):
         warns.append("shopping trip (Pantry) → boodschappenronde")
     if re.search(r"\bstaples?\b", src, re.I) and not re.search(r"basisproduct", plain, re.I):
         warns.append("staple (Pantry) → basisproduct")
+    # Forum-termen (besluit vertaler 12 dec 2026); thread blijft thread in Talk en Mail
+    if re.search(r"\bthreads?\b", src, re.I) and re.search(r"\bdra(?:ad|adje|adjes|den)\b", plain, re.I):
+        warns.append("thread → thread (Talk, Mail) of onderwerp (Forum), niet draad")
+    if re.search(r"\bposts?\b", src, re.I) and re.search(r"\bposts\b", plain, re.I):
+        warns.append("post (Forum) → bericht")
+    if re.search(r"\brepl(?:y|ies)\b", src, re.I) and re.search(r"\breactie", plain, re.I):
+        warns.append("reply → antwoord (reactie is reaction of comment)")
+    if re.search(r"\bcategor(?:y|ies) header|\bheader\b.*\bcategor", src, re.I) and re.search(r"header", plain, re.I):
+        warns.append("header (Forum, kopje boven categorieën) → kop")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):
