@@ -164,6 +164,7 @@ CASES = [
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-servers: %s", "ok"),
     ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers aan te bieden.", "LET OP"),  # expose → beschikbaar maken
     ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers beschikbaar te maken.", "ok"),
+    ("Metadata may be exposed to these providers.", "Metagegevens kunnen zichtbaar zijn voor deze providers.", "ok"),  # expose = zichtbaar, geen modellen
     ("Learn more about AI providers", "Meer informatie over AI-aanbieders", "LET OP"),   # provider → provider
     ("Learn more about AI providers", "Meer informatie over AI-providers", "ok"),
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen

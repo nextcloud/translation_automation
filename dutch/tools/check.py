@@ -292,7 +292,7 @@ def check_pair(src, tr):
     if re.search(r"\bguilds?\b", src, re.I) and re.search(r"\bgilde", plain, re.I):
         warns.append("guild (Discord) → server")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
-    if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\b(?:models?|providers?)\b", src, re.I) \
+    if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):
         warns.append("expose (modellen/providers) → beschikbaar maken")
     # provider → provider, niet aanbieder/leverancier (besluit vertaler 12 dec 2026)
