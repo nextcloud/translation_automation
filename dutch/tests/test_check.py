@@ -122,6 +122,15 @@ CASES = [
     ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Add track", "GPS-spoor toevoegen", "LET OP"),  # track → track
+    ("Download track", "Spoor downloaden", "LET OP"),
+    ("Add track", "Track toevoegen", "ok"),
+    ("Help us find and fix problems", "Help ons problemen op te sporen", "ok"),
+    ("Routing is currently disabled.", "Routing is momenteel uitgeschakeld.", "LET OP"),  # routing → routeplanning
+    ("Set the API key to use Mapbox routing service.", "Stel een API-sleutel in om de Mapbox routeringsservice te gebruiken.", "LET OP"),
+    ("Add a routing service", "Voeg een route service toe", "LET OP"),
+    ("Routing is currently disabled.", "Routeplanning is momenteel uitgeschakeld.", "ok"),
+    ("Set up a routing engine", "Een routeplanner instellen", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),

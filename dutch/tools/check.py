@@ -131,6 +131,8 @@ WARN_NL = [
     (re.compile(r"\w*governance\w*", re.I), "governance → gegevensbeheer"),
     (re.compile(r"(gedegradeerd|degraderen) (als|van) moderator|als moderator gedegradeerd", re.I), "demote from moderator → de moderatorrol afnemen"),
     (re.compile(r"\bna(ge)?boots\w*", re.I), "impersonate → zich voordoen als"),
+    (re.compile(r"\b(gps|gpx)[- ]?spo(o|re)\w*|\bspoor\b", re.I), "track (GPS/GPX) → track"),
+    (re.compile(r"\brouting\w*|\brouterings?\w*|\broute[- ]?service\w*", re.I), "routing → routeplanning (routing engine → routeplanner)"),
 ]
 
 

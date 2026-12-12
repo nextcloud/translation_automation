@@ -470,5 +470,11 @@
    "code tussen backticks"
   ],
   "reden": "Menunamen tussen backticks (Persoonlijke instellingen > Gegevensmigratie) zijn interfacetekst, geen code; ze volgen de Nederlandse interface."
+ },
+ "{hours} h {minutes} min": {
+  "negeer": [
+   "aanspreekvorm"
+  ],
+  "reden": "'u' is hier de afkorting van uur (Taalunie), geen aanspreekvorm (Kaarten, 12 dec 2026)."
  }
 }
