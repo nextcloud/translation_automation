@@ -12,6 +12,8 @@ CASES = [
     ("Hello {name}", "Hallo {name}", "ok"),
     ("E.g. {pronounsExample}", "Bijvoorbeeld ${pronounsExample}", "ERROR"),      # extra $ maakt placeholder kapot
     ("%1$s shared %2$s", "%1$s heeft gedeeld", "ERROR"),                          # placeholder kwijt
+    ("You used 10% of the quota", "Je hebt 10% van het quotum gebruikt", "ok"),    # 50% of = percentage, geen % o
+    ("Max %d files", "Maximaal % d bestanden", "ERROR"),                           # spatievlag zonder cijfer ervoor telt nog
     ("%1$s shared %2$s", "%2$s gedeeld door %1$s", "ok"),                         # volgorde mag wisselen
     ("{{ user }} joined", "{{ gebruiker }} is toegevoegd", "ERROR"),
     ("Line one<br>Line two", "Regel een Regel twee", "ERROR"),                    # <br> kwijt

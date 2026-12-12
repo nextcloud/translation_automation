@@ -18,7 +18,9 @@ EXCEPTIONS = {k: v for k, v in json.loads(_EXC.read_text(encoding="utf-8")).item
 
 # --- wat exact gelijk moet blijven -------------------------------------------
 PLACEHOLDER = re.compile(
-    r"%%|%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]|%n|%\([A-Za-z_]\w*\)[sd]"  # printf / python
+    r"%%|(?<!\d)%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"                  # printf / python
+    r"|(?<=\d)%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"  # na een cijfer: geen spatievlag (50% of = percentage)
+    r"|%n|%\([A-Za-z_]\w*\)[sd]"
     r"|\$\{[A-Za-z0-9_.-]+\}"                                                    # ${name} (JS-template; ≠ {name})
     r"|\{\{\s*[^{}]+?\s*\}\}"                                                     # {{ user }}
     r"|\{[A-Za-z0-9_.$-]+\}"                                                      # {name}, {0}
