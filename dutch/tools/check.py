@@ -295,8 +295,10 @@ def check_pair(src, tr):
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):
         warns.append("expose (modellen/providers) → beschikbaar maken")
-    # provider → provider, niet aanbieder/leverancier (besluit vertaler 12 dec 2026)
-    if re.search(r"provider", src, re.I) and re.search(r"aanbieder|leverancier", plain, re.I):
+    # provider → provider, niet aanbieder/leverancier (besluit vertaler 12 dec 2026); bedrijven: aanbieder
+    # uitzondering: providers als bedrijven (API-, dienst-, externe aanbieders) mogen aanbieders heten
+    if re.search(r"provider", src, re.I) and re.search(r"aanbieder|leverancier", plain, re.I) \
+            and not re.search(r"\b(?:API|service|third[- ]party|these) providers?\b", src, re.I):
         warns.append("provider → provider (niet aanbieder)")
     # LibreSign, besluit vertaler 12 dec 2026 (tweede ronde)
     if re.search(r"\bworkers?\b", src, re.I) and (re.search(r"\bworker", plain, re.I) or not re.search(r"proces", plain, re.I)):

@@ -167,6 +167,7 @@ CASES = [
     ("Metadata may be exposed to these providers.", "Metagegevens kunnen zichtbaar zijn voor deze providers.", "ok"),  # expose = zichtbaar, geen modellen
     ("Learn more about AI providers", "Meer informatie over AI-aanbieders", "LET OP"),   # provider → provider
     ("Learn more about AI providers", "Meer informatie over AI-providers", "ok"),
+    ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
     ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),
     ("Create an application", "Een toepassing maken", "LET OP"),  # application (Tables) → app
