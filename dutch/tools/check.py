@@ -261,6 +261,23 @@ def check_pair(src, tr):
     # interfere → botsen met (of omschrijven), niet interfereren (besluit vertaler 11 dec 2026)
     if re.search(r"\binterfer", src, re.I) and re.search(r"interfer", plain, re.I):
         warns.append("interfere → botsen met (niet interfereren)")
+    # LibreSign-termen (besluit vertaler 12 dec 2026)
+    if re.search(r"\bsign(s|ed|ing|er|ers)?\b", src, re.I) and re.search(r"\b(ge)?(tekend|tekenen|teken|tekent)\b|\bsigne(er|ren|ert|erd)\w*", plain, re.I) \
+            and not re.search(r"\bteken(en|t)? (?:je )?(?:een |de |je )?(?:handtekening|vorm|lijn)", plain, re.I):
+        warns.append("sign → ondertekenen (niet tekenen/signeren); signer → ondertekenaar")
+    if re.search(r"\bsigners?\b", src, re.I) and re.search(r"signeerder|tekenaar\b|ondertekende\b(?! document)", plain, re.I):
+        warns.append("signer → ondertekenaar")
+    if re.search(r"\benvelopes?\b", src, re.I) and not re.search(r"envelop", plain, re.I):
+        warns.append("envelope → envelop")
+    if re.search(r"\bpolic(y|ies)\b", src, re.I) and not re.search(r"beleid", plain, re.I):
+        warns.append("policy → beleid")
+    if re.search(r"\bfooters?\b", src, re.I) and not re.search(r"voettekst", plain, re.I):
+        warns.append("footer → voettekst")
+    if re.search(r"\binitials\b", src, re.I) and not re.search(r"avatar|profile picture|user name", src, re.I) \
+            and re.search(r"initialen", plain, re.I):
+        warns.append("initials (bij ondertekenen) → paraaf")
+    if re.search(r"\btimestamps?\b", src, re.I) and re.search(r"\btimestamp|tijdsaanduiding", plain, re.I):
+        warns.append("timestamp → tijdstempel")
     # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
     if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
         warns.append("deploy → uitrol / uitrollen")

@@ -140,6 +140,23 @@ CASES = [
     ("Shuffle playlist", "Afspeellijst in willekeurige volgorde afspelen", "LET OP"),
     ("Shuffle playlist", "Afspeellijst shufflen", "ok"),
     ("Random order", "Willekeurige volgorde", "ok"),
+    ("You need to sign this document", "Je moet dit document signeren", "LET OP"),  # sign → ondertekenen
+    ("Sign the document.", "Teken het document", "LET OP"),
+    ("Sign the document.", "Onderteken het document.", "ok"),
+    ("Draw your signature", "Teken je handtekening", "ok"),
+    ("No signers.", "Geen signeerders.", "LET OP"),  # signer → ondertekenaar
+    ("No signers.", "Geen ondertekenaars.", "ok"),
+    ("Envelope not found", "Map niet gevonden", "LET OP"),  # envelope → envelop
+    ("Envelope not found", "Envelop niet gevonden", "ok"),
+    ("Not allowed to manage this group policy", "Je mag deze groepsregel niet beheren", "LET OP"),  # policy → beleid
+    ("Not allowed to manage this group policy", "Je mag dit groepsbeleid niet beheren", "ok"),
+    ("Footer template", "Sjabloon voor de onderkant", "LET OP"),  # footer → voettekst
+    ("Footer template", "Voettekstsjabloon", "ok"),
+    ("No initials, click here to create a new one", "Geen initialen, klik hier om er een te maken", "LET OP"),  # initials (ondertekenen) → paraaf
+    ("No initials, click here to create a new one", "Geen paraaf, klik hier om er een te maken", "ok"),
+    ("Show initials in avatar", "Initialen in avatar tonen", "ok"),  # buiten ondertekenen blijft initialen
+    ("Document timestamps", "Document-timestamps", "LET OP"),  # timestamp → tijdstempel
+    ("Document timestamps", "Documenttijdstempels", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
