@@ -291,6 +291,10 @@ def check_pair(src, tr):
     # guild (Discord) → server; alleen als de bron of context Discord noemt (besluit vertaler 12 dec 2026)
     if re.search(r"\bguilds?\b", src, re.I) and re.search(r"\bgilde", plain, re.I):
         warns.append("guild (Discord) → server")
+    # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
+    if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\b(?:models?|providers?)\b", src, re.I) \
+            and not re.search(r"beschikbaar", plain, re.I):
+        warns.append("expose (modellen/providers) → beschikbaar maken")
     # LibreSign, besluit vertaler 12 dec 2026 (tweede ronde)
     if re.search(r"\bworkers?\b", src, re.I) and (re.search(r"\bworker", plain, re.I) or not re.search(r"proces", plain, re.I)):
         warns.append("(background) worker → achtergrondproces")

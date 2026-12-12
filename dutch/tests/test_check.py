@@ -162,6 +162,8 @@ CASES = [
     ("Document timestamps", "Documenttijdstempels", "ok"),
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-gilden: %s", "LET OP"),  # guild → server
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-servers: %s", "ok"),
+    ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers aan te bieden.", "LET OP"),  # expose → beschikbaar maken
+    ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers beschikbaar te maken.", "ok"),
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
     ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),
     ("Create an application", "Een toepassing maken", "LET OP"),  # application (Tables) → app

@@ -141,6 +141,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | prompt (AI) | prompt | De opdracht of vraag aan een taalmodel | opdracht, invoer | Microsoft-terminologie *prompt*; gangbaar in Nederlandse AI-taal | Microsoft Terminology; besluit vertaler | 02-12-2026 |
 | agent (AI) | agent | Assistent: de AI die zelf acties uitvoert (*Context Agent* blijft als productnaam) | assistent, tussenpersoon | Gangbare AI-term; *assistent* is al de app | Besluit vertaler | 02-12-2026 |
 | LLM / large language model | taalmodel (ook als de bron *LLM* zegt) | Uitleg in beheer- en chatinstellingen | LLM, groot taalmodel | Begrijpelijk voor beheerders én gebruikers; de afkorting is Engels | Besluit vertaler | 02-12-2026 |
+| expose (modellen, providers) | beschikbaar maken (*Text models to expose* → *Tekstmodellen om beschikbaar te maken*; *Exposed models* → *Beschikbaar gemaakte modellen*; *expose its models as providers* → *de modellen ervan als providers beschikbaar maken*) | Beheerinstellingen van AI-integraties (OpenAI en LocalAI): welke modellen van een dienst Nextcloud aanbiedt | blootstellen, vrijgeven, aanbieden, publiceren | *Blootstellen* is een anglicisme en klinkt als een risico; *beschikbaar maken* zegt wat er gebeurt | Besluit vertaler | 12-12-2026 |
 
 ### Beheer, beveiliging en LDAP
 
