@@ -2,6 +2,8 @@
 de toelichting als opmerking.
 
     python tools/upload.py mark-approved <proposals.json> "<letterlijke goedkeuring van de vertaler>"
+    python tools/upload.py mark-approved <proposals.json> "<akkoord>" --ongereviewd   # niche-werkwijze (12 dec 2026):
+                                     # zonder reviewed uploaden; rijen met "reviewen": true worden wel gereviewd
     python tools/upload.py plan <proposals.json> [...]         # proefrun: alles lezen en controleren, niets schrijven
     python tools/upload.py run <proposals.json> [...]          # echt uploaden; meerdere bladen in één keer mag
 
@@ -61,7 +63,7 @@ def _now():
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
-def mark_approved(proposals, quote):
+def mark_approved(proposals, quote, ongereviewd=False):
     rows = _load(proposals)
     errors = [r["nr"] for r in rows if check_row(r).startswith("ERROR")]
     if errors:
@@ -73,8 +75,13 @@ def mark_approved(proposals, quote):
         "approved_ids": [r["id"] for r in rows],
         "approval_quote": quote,
         "datetime": _now(),
+        # Niche-werkwijze (vertaler, 12 dec 2026): uploaden zonder reviewed; alleen rijen met "reviewen": true
+        # (volledig in de chat voorgelegd en goedgekeurd) worden wel gereviewd.
+        "ongereviewd": ongereviewd,
     })
-    print(f"Goedkeuring vastgelegd voor {len(rows)} rijen in {folder / 'approved.json'}")
+    n_rev = sum(1 for r in rows if r.get("reviewen")) if ongereviewd else len(rows)
+    print(f"Goedkeuring vastgelegd voor {len(rows)} rijen in {folder / 'approved.json'}"
+          + (f" (ONGEREVIEWD uploaden; {n_rev} rijen wel reviewen)" if ongereviewd else ""))
 
 
 def _current(rows):
@@ -117,7 +124,14 @@ def run(proposals, dry_run):
     if appr["sha256"] != _sha(proposals):
         sys.exit("proposals.json is gewijzigd na de goedkeuring. Upload geweigerd; opnieuw laten goedkeuren.")
     rows = [r for r in _load(proposals) if r["id"] in set(appr["approved_ids"])]
-    bad = [r["nr"] for r in rows if check_row(r).startswith("ERROR")]
+    ongereviewd = bool(appr.get("ongereviewd"))
+
+    def want(r):
+        return not ongereviewd or bool(r.get("reviewen"))
+
+    if ongereviewd:
+        print(f"Modus ONGEREVIEWD: {sum(map(want, rows))} van {len(rows)} rijen worden gereviewd")
+    bad =[r["nr"] for r in rows if check_row(r).startswith("ERROR")]
     if bad:
         sys.exit(f"check.py geeft ERROR voor rijen {bad}. Upload geweigerd.")
 
@@ -139,7 +153,7 @@ def run(proposals, dry_run):
         if now.get("_verwijderd"):
             skipped.append({"nr": r["nr"], "id": r["id"], "reden": "string bestaat niet meer op Transifex (uit de bron verwijderd)",
                             "toen": then.get("translation"), "nu": None, "reviewed_nu": None})
-        elif now.get("strings") == _strings(r["proposed"]) and now.get("reviewed"):
+        elif now.get("strings") == _strings(r["proposed"]) and (now.get("reviewed") or not want(r)):
             # Hervatten na een onderbroken upload (time-out, 8 dec 2026): de string bevat al precies de goedgekeurde
             # tekst en is gereviewd, dus dit is ons eigen werk. Opnieuw sturen is onschadelijk en zorgt voor
             # terugleescontrole en opmerking.
@@ -164,8 +178,8 @@ def run(proposals, dry_run):
         return
 
     # 2. schrijven
-    items = [(r["id"], _strings(r["proposed"]), True) for r in to_send]
-    _save(folder / "upload_payload.json", [{"id": i, "strings": s, "reviewed": True} for i, s, _ in items])
+    items = [(r["id"], _strings(r["proposed"]), want(r)) for r in to_send]
+    _save(folder / "upload_payload.json", [{"id": i, "strings": s, "reviewed": rv} for i, s, rv in items])
     results = tx_api.patch_translations(items)
     _save(folder / "upload_results.json", {"datetime": _now(), "results": results, "skipped": skipped})
 
@@ -175,10 +189,10 @@ def run(proposals, dry_run):
     for r in to_send:
         now = current[r["id"]]
         text_ok = now.get("strings") == _strings(r["proposed"])
-        if text_ok and not now.get("reviewed"):
+        if text_ok and want(r) and not now.get("reviewed"):
             tx_api.patch_translations([(r["id"], None, True)])
             now = tx_api.translation(r["id"])
-        status = "ok" if text_ok and now.get("reviewed") else "AFWIJKING"
+        status = "ok" if text_ok and (now.get("reviewed") or not want(r)) else "AFWIJKING"
         readback.append({"nr": r["nr"], "id": r["id"], "status": status, "strings": now.get("strings"),
                          "reviewed": now.get("reviewed"), "upload": results.get(r["id"])})
         if status == "ok":
@@ -248,7 +262,8 @@ def run(proposals, dry_run):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) >= 3 and args[0] == "mark-approved":
-        mark_approved(args[1], args[2])
+        pos = [a for a in args[1:] if not a.startswith("--")]
+        mark_approved(pos[0], pos[1], ongereviewd="--ongereviewd" in args)
     elif len(args) >= 2 and args[0] in ("run", "plan"):
         # plan = proefrun (valt niet onder de toestemmingsvraag); run mag meerdere bladen tegelijk krijgen,
         # zodat één upload één vraag is (vertaler, 11 dec 2026). Elk blad wordt los gecontroleerd en goedgekeurd.

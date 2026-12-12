@@ -136,6 +136,10 @@ CASES = [
     ("Error creating new poll group.", "Fout bij het maken van een nieuwe peilingsgroep.", "ok"),
     ("All polls", "Alle peilingen", "ok"),
     ("Delete poll", "Peiling verwijderen", "ok"),
+    ("Shuffle playlist", "Afspeellijst shuffelen", "LET OP"),  # shuffle → shufflen
+    ("Shuffle playlist", "Afspeellijst in willekeurige volgorde afspelen", "LET OP"),
+    ("Shuffle playlist", "Afspeellijst shufflen", "ok"),
+    ("Sort in random order", "In willekeurige volgorde sorteren", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
