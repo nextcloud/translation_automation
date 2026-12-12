@@ -146,6 +146,7 @@ CASES = [
     ("Draw your signature", "Teken je handtekening", "ok"),
     ("No signers.", "Geen signeerders.", "LET OP"),  # signer → ondertekenaar
     ("No signers.", "Geen ondertekenaars.", "ok"),
+    ("Signer", "Ondertekenaar", "ok"),
     ("Envelope not found", "Map niet gevonden", "LET OP"),  # envelope → envelop
     ("Envelope not found", "Envelop niet gevonden", "ok"),
     ("Not allowed to manage this group policy", "Je mag deze groepsregel niet beheren", "LET OP"),  # policy → beleid
@@ -157,6 +158,14 @@ CASES = [
     ("Show initials in avatar", "Initialen in avatar tonen", "ok"),  # buiten ondertekenen blijft initialen
     ("Document timestamps", "Document-timestamps", "LET OP"),  # timestamp → tijdstempel
     ("Document timestamps", "Documenttijdstempels", "ok"),
+    ("Background workers", "Achtergrondwerkers", "LET OP"),  # worker → achtergrondproces
+    ("Background workers", "Achtergrondprocessen", "ok"),
+    ("Device-reported location", "Locatie van het apparaat", "LET OP"),  # device-reported location
+    ("Device-reported location", "Door het apparaat doorgegeven locatie", "ok"),
+    ("Identification factors", "Identificatiefactoren", "LET OP"),  # identification factor → identificatiestap
+    ("Identification factors", "Identificatiestappen", "ok"),
+    ("Signers can still draw while drawing", "Ondertekenaars kunnen tijdens het tekenen nog steeds tekenen", "LET OP"),
+    ("Applies to the drawing pad. Signers can still use it while drawing.", "Geldt voor het tekenvlak. Ondertekenaars kunnen het tijdens het tekenen nog steeds gebruiken.", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),

@@ -262,10 +262,11 @@ def check_pair(src, tr):
     if re.search(r"\binterfer", src, re.I) and re.search(r"interfer", plain, re.I):
         warns.append("interfere → botsen met (niet interfereren)")
     # LibreSign-termen (besluit vertaler 12 dec 2026)
-    if re.search(r"\bsign(s|ed|ing|er|ers)?\b", src, re.I) and re.search(r"\b(ge)?(tekend|tekenen|teken|tekent)\b|\bsigne(er|ren|ert|erd)\w*", plain, re.I) \
+    plain_sign = re.sub(r"\bhet tekenen\b", "", plain, flags=re.I) if re.search(r"\bdraw", src, re.I) else plain
+    if re.search(r"\bsign(s|ed|ing|er|ers)?\b", src, re.I) and re.search(r"\b(ge)?(tekend|tekenen|teken|tekent)\b|\bsigne(er|ren|ert|erd)\w*", plain_sign, re.I) \
             and not re.search(r"\bteken(en|t)? (?:je )?(?:een |de |je )?(?:handtekening|vorm|lijn)", plain, re.I):
         warns.append("sign → ondertekenen (niet tekenen/signeren); signer → ondertekenaar")
-    if re.search(r"\bsigners?\b", src, re.I) and re.search(r"signeerder|tekenaar\b|ondertekende\b(?! document)", plain, re.I):
+    if re.search(r"\bsigners?\b", src, re.I) and re.search(r"signeerder|(?<!onder)tekenaar\b|ondertekende\b(?! document)", plain, re.I):
         warns.append("signer → ondertekenaar")
     if re.search(r"\benvelopes?\b", src, re.I) and not re.search(r"envelop", plain, re.I):
         warns.append("envelope → envelop")
@@ -278,6 +279,13 @@ def check_pair(src, tr):
         warns.append("initials (bij ondertekenen) → paraaf")
     if re.search(r"\btimestamps?\b", src, re.I) and re.search(r"\btimestamp|tijdsaanduiding", plain, re.I):
         warns.append("timestamp → tijdstempel")
+    # LibreSign, besluit vertaler 12 dec 2026 (tweede ronde)
+    if re.search(r"\bworkers?\b", src, re.I) and (re.search(r"\bworker", plain, re.I) or not re.search(r"proces", plain, re.I)):
+        warns.append("(background) worker → achtergrondproces")
+    if re.search(r"\bdevice[- ]reported\b", src, re.I) and not re.search(r"doorgegeven", plain, re.I):
+        warns.append("device-reported location → door het apparaat doorgegeven locatie")
+    if re.search(r"\bidentification factors?\b", src, re.I) and not re.search(r"identificatiestap", plain, re.I):
+        warns.append("identification factor → identificatiestap")
     # deploy → uitrol / uitrollen (AppAPI; regel toegevoegd 11 dec 2026, ontbrak bij de beslissing)
     if re.search(r"\bdeploy(s|ed|ing|ment)?\b", src, re.I) and re.search(r"implement|\bdeploy|inzet", plain, re.I):
         warns.append("deploy → uitrol / uitrollen")
