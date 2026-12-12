@@ -167,6 +167,14 @@ CASES = [
     ("Metadata may be exposed to these providers.", "Metagegevens kunnen zichtbaar zijn voor deze providers.", "ok"),  # expose = zichtbaar, geen modellen
     ("Learn more about AI providers", "Meer informatie over AI-aanbieders", "LET OP"),   # provider → provider
     ("Learn more about AI providers", "Meer informatie over AI-providers", "ok"),
+    ("Leave house", "Huis verlaten", "LET OP"),                                     # Pantry: house → huishouden
+    ("Leave house", "Huishouden verlaten", "ok"),
+    ("All inventories", "Alle voorraden", "LET OP"),                                 # Pantry: inventory → voorraadlijst
+    ("All inventories", "Alle voorraadlijsten", "ok"),
+    ("Finish trip", "Tocht afronden", "LET OP"),                                     # Pantry: trip → (boodschappen)ronde
+    ("Finish trip", "Ronde afronden", "ok"),
+    ("Staple", "Vast item", "LET OP"),                                               # Pantry: staple → basisproduct
+    ("Staple", "Basisproduct", "ok"),
     ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
     ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),

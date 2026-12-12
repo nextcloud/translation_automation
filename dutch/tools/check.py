@@ -291,6 +291,15 @@ def check_pair(src, tr):
     # guild (Discord) → server; alleen als de bron of context Discord noemt (besluit vertaler 12 dec 2026)
     if re.search(r"\bguilds?\b", src, re.I) and re.search(r"\bgilde", plain, re.I):
         warns.append("guild (Discord) → server")
+    # Pantry-termen (besluit vertaler 12 dec 2026)
+    if re.search(r"\bhouses?\b", src, re.I) and re.search(r"\bhuis(?!houd)", plain, re.I) and not re.search(r"huishoud", plain, re.I):
+        warns.append("house (Pantry) → huishouden")
+    if re.search(r"\binventor(?:y|ies)\b", re.sub(r"\{[^{}]*\}", "", src), re.I) and not re.search(r"voorraadlijst", plain, re.I):
+        warns.append("inventory (Pantry) → voorraadlijst")
+    if re.search(r"\btrips?\b", src, re.I) and not re.search(r"rondes?\b", plain, re.I):
+        warns.append("shopping trip (Pantry) → boodschappenronde")
+    if re.search(r"\bstaples?\b", src, re.I) and not re.search(r"basisproduct", plain, re.I):
+        warns.append("staple (Pantry) → basisproduct")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):

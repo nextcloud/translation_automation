@@ -34,7 +34,7 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 Per domein; binnen een domein op beslisdatum (oudste eerst). Een term staat in het domein waar hij het meest
 voorkomt; de kolom *Context* zegt waar hij nog meer geldt.
 
-Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-profiel) · [Bestanden, delen en Office](#bestanden-delen-en-office) · [Agenda, taken en contactpersonen](#agenda-taken-en-contactpersonen) · [E-mail](#e-mail) · [Talk](#talk) · [AI en Assistent](#ai-en-assistent) · [Beheer, beveiliging en LDAP](#beheer-beveiliging-en-ldap) · [Foto's en media](#fotos-en-media) · [Andere apps: Deck, Notes, Collectives, Forms](#andere-apps-deck-notes-collectives-forms) · [Mobiele apps (Android en iOS)](#mobiele-apps-android-en-ios)
+Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-profiel) · [Bestanden, delen en Office](#bestanden-delen-en-office) · [Agenda, taken en contactpersonen](#agenda-taken-en-contactpersonen) · [E-mail](#e-mail) · [Talk](#talk) · [AI en Assistent](#ai-en-assistent) · [Beheer, beveiliging en LDAP](#beheer-beveiliging-en-ldap) · [Foto's en media](#fotos-en-media) · [Andere apps: Deck, Notes, Collectives, Forms](#andere-apps-deck-notes-collectives-forms) · [Pantry](#pantry) · [Mobiele apps (Android en iOS)](#mobiele-apps-android-en-ios)
 
 ### Algemeen: interface, tekst en profiel
 
@@ -205,6 +205,15 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | identification factor | identificatiestap (*You need to complete all required identification factors before signing.* → *Je moet alle verplichte identificatiestappen voltooien voordat je ondertekent.*); *identification method* blijft *identificatiemethode* | LibreSign | identificatiefactor | Een factor is een stap die de ondertekenaar doorloopt; *methode* is al bezet door *method* | Besluit vertaler | 12-12-2026 |
 | guild (Discord) | server (*Discord guilds* → *Discord-servers*; *Use guild nick* → *Bijnaam op de server gebruiken*). **Alleen voor Discord**: elders blijft *guild* naar betekenis vertaald | Social Login (Discord-provider) en andere Discord-koppelingen | gilde | *Guild* is de naam in de Discord-API; in de Discord-app zelf (ook in het Nederlands) heet het een *server* | Discord-app; besluit vertaler | 12-12-2026 |
 | poll … (samenstellingen) | met tussen-s: *peilingsgroep*, *peilingsinstellingen*, *peilingsuitnodiging*, *peilingswijzigingen*, *peilingsconcepten*, *peilingsafsluitstatus*; meervoud blijft *peilingen* | Polls, Agora, Talk | peilinggroep, peilinginstellingen, peilingconcepten | De Taalunie laat de tussen-s vrij (uitspraak); bij woorden op *-ing* is de s het gewoonst (*regeringsleider*, *opleidingsinstituut*), en de apps wisselden | Taalunie; besluit vertaler | 12-12-2026 |
+
+### Pantry
+
+| Engels | Nederlands | Context | Afgewezen | Reden | Bron | Datum |
+|---|---|---|---|---|---|---|
+| house (Pantry) | huishouden (*Leave house* → *Huishouden verlaten*; *e.g. Home, Beach house* → *bijv. Thuis, Vakantiehuis*) | Pantry: de groep huisgenoten die lijsten, foto's en notities deelt | huis | Zegt wat het is: de huisgenoten en hun gedeelde gegevens | Besluit vertaler | 12-12-2026 |
+| inventory / stock (Pantry) | *inventory* → voorraadlijst (*All inventories* → *Alle voorraadlijsten*); *stock* → voorraad (*In stock* → *Op voorraad*, *Stock level* → *Voorraadniveau*); niveaus *Full / Low / Out* → *Vol / Bijna op / Op* | Pantry: lijstsoort naast checklist en sjabloon; hoeveel er nog in huis is | voorraad (voor *inventory*), inventaris | *Voorraadlijst* sluit aan bij *checklist* als lijstsoort en houdt *voorraad* vrij voor *stock* | Besluit vertaler | 12-12-2026 |
+| shopping trip (Pantry) | boodschappenronde, kort *ronde* (*Finish trip* → *Ronde afronden*; *Shopping history* → *Boodschappengeschiedenis*) | Pantry: één keer boodschappen doen, eventueel samen met huisgenoten | boodschappentocht, winkelronde | Gewoon Nederlands voor één keer boodschappen doen | Besluit vertaler | 12-12-2026 |
+| staple (Pantry) | basisproduct (itemtypen *Staple / One-time / Recurring* → *Basisproduct / Eenmalig / Terugkerend*) | Pantry: item dat na afvinken op de lijst blijft | vast item | Zegt wat het is (melk, brood) | Besluit vertaler | 12-12-2026 |
 
 ### Mobiele apps (Android en iOS)
 
