@@ -279,6 +279,10 @@ def check_pair(src, tr):
         warns.append("initials (bij ondertekenen) → paraaf")
     if re.search(r"\btimestamps?\b", src, re.I) and re.search(r"\btimestamp|tijdsaanduiding", plain, re.I):
         warns.append("timestamp → tijdstempel")
+    # sign in / log in / authenticated (ingelogd) → inloggen, niet aanmelden (beslissing sign in; regel 12 dec 2026)
+    if re.search(r"\b(sign(ed|s)?[- ]in|log(ged|s)?[- ]?in|authenticated)\b", src, re.I) \
+            and re.search(r"\baan(ge)?meld", re.sub(r"eenmalige aanmelding", "", plain, flags=re.I), re.I):
+        warns.append("sign in / log in → inloggen (niet aanmelden)")
     # LibreSign, besluit vertaler 12 dec 2026 (tweede ronde)
     if re.search(r"\bworkers?\b", src, re.I) and (re.search(r"\bworker", plain, re.I) or not re.search(r"proces", plain, re.I)):
         warns.append("(background) worker → achtergrondproces")

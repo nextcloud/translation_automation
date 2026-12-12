@@ -158,6 +158,9 @@ CASES = [
     ("Show initials in avatar", "Initialen in avatar tonen", "ok"),  # buiten ondertekenen blijft initialen
     ("Document timestamps", "Document-timestamps", "LET OP"),  # timestamp → tijdstempel
     ("Document timestamps", "Documenttijdstempels", "ok"),
+    ("Authenticated only", "Alleen na aanmelden", "LET OP"),  # sign in → inloggen
+    ("Authenticated only", "Alleen ingelogd", "ok"),
+    ("Single sign-on", "Eenmalige aanmelding", "ok"),
     ("Background workers", "Achtergrondwerkers", "LET OP"),  # worker → achtergrondproces
     ("Background workers", "Achtergrondprocessen", "ok"),
     ("Device-reported location", "Locatie van het apparaat", "LET OP"),  # device-reported location
