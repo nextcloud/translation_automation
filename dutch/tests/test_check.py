@@ -139,7 +139,7 @@ CASES = [
     ("Shuffle playlist", "Afspeellijst shuffelen", "LET OP"),  # shuffle → shufflen
     ("Shuffle playlist", "Afspeellijst in willekeurige volgorde afspelen", "LET OP"),
     ("Shuffle playlist", "Afspeellijst shufflen", "ok"),
-    ("Sort in random order", "In willekeurige volgorde sorteren", "ok"),
+    ("Random order", "Willekeurige volgorde", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
