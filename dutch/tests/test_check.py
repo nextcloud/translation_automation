@@ -183,6 +183,9 @@ CASES = [
     ("Write your reply …", "Schrijf je antwoord\u00a0…", "ok"),
     ("Edit category header", "Categorieheader bewerken", "LET OP"),                 # header (Forum) → kop
     ("Edit category header", "Categoriekop bewerken", "ok"),
+    ("Slug", "Slug", "LET OP"),                                                      # slug → URL-naam
+    ("Slug", "URL-naam", "ok"),
+    ('URL-friendly identifier (e.g., "{slug}")', 'URL-vriendelijke naam (bijv. "{slug}")', "ok"),
     ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
     ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),

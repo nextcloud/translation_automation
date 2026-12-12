@@ -223,6 +223,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | post (Forum) | bericht, meervoud berichten (*React to posts* → *Reageren op berichten*) | Forum-app: één bericht in een onderwerp | post, posts | Gewoon Nederlands | Microsoft Terminology; besluit vertaler | 12-12-2026 |
 | reply (Forum) | antwoord (zn.), antwoorden / beantwoorden (ww.) (*Write your reply …* → *Schrijf je antwoord …*); *reaction* blijft *reactie* (emojireacties) | Forum-app: antwoorden in een onderwerp, ook geneste antwoorden | reactie | *Reactie* is al de emojireactie (*Add reaction* → *Reactie toevoegen*) | Microsoft Terminology (reply → antwoord); besluit vertaler | 12-12-2026 |
 | header (Forum) | kop (*Create header* → *Kop maken*, *category header* → *categoriekop*) | Forum-app: kopje boven een groep categorieën op de beginpagina | header, groep, kopje | Duits *Überschrift*, Zweeds *rubrik*; *groep* is al een gebruikersgroep | Besluit vertaler | 12-12-2026 |
+| slug | URL-naam (*Slug* → *URL-naam*; *URL-friendly identifier* → *URL-vriendelijke naam*) | Forum en andere apps: het leesbare deel van een webadres dat naar een categorie, onderwerp of pagina wijst | slug, URL-deel | Zegt wat het is; Deens *URL-navn*. Microsoft heeft geen bruikbare vertaling | Besluit vertaler | 12-12-2026 |
 
 ### Mobiele apps (Android en iOS)
 

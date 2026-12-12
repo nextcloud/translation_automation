@@ -309,6 +309,9 @@ def check_pair(src, tr):
         warns.append("reply → antwoord (reactie is reaction of comment)")
     if re.search(r"\bcategor(?:y|ies) header|\bheader\b.*\bcategor", src, re.I) and re.search(r"header", plain, re.I):
         warns.append("header (Forum, kopje boven categorieën) → kop")
+    # slug → URL-naam (besluit vertaler 12 dec 2026); placeholders zoals {slug} tellen niet
+    if re.search(r"\bslugs?\b", re.sub(r"\{[^{}]*\}", "", src), re.I) and not re.search(r"URL-naam|URL-vriendelijk", plain, re.I):
+        warns.append("slug → URL-naam")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):
