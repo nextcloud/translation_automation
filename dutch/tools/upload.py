@@ -2,8 +2,8 @@
 de toelichting als opmerking.
 
     python tools/upload.py mark-approved <proposals.json> "<letterlijke goedkeuring van de vertaler>"
-    python tools/upload.py mark-approved <proposals.json> "<akkoord>" --ongereviewd   # niche-werkwijze (12 dec 2026):
-                                     # zonder reviewed uploaden; rijen met "reviewen": true worden wel gereviewd
+    python tools/upload.py mark-approved <proposals.json> "<akkoord>" --ongereviewd   # uploaden zonder reviewed-status;
+                                     # alleen rijen met "reviewen": true worden gereviewd
     python tools/upload.py plan <proposals.json> [...]         # proefrun: alles lezen en controleren, niets schrijven
     python tools/upload.py run <proposals.json> [...]          # echt uploaden; meerdere bladen in één keer mag
 
@@ -75,8 +75,7 @@ def mark_approved(proposals, quote, ongereviewd=False):
         "approved_ids": [r["id"] for r in rows],
         "approval_quote": quote,
         "datetime": _now(),
-        # Niche-werkwijze (vertaler, 12 dec 2026): uploaden zonder reviewed; alleen rijen met "reviewen": true
-        # (volledig in de chat voorgelegd en goedgekeurd) worden wel gereviewd.
+        # Uploaden zonder reviewed-status; alleen rijen met "reviewen": true worden gereviewd.
         "ongereviewd": ongereviewd,
     })
     n_rev = sum(1 for r in rows if r.get("reviewen")) if ongereviewd else len(rows)
