@@ -131,6 +131,11 @@ CASES = [
     ("Add a routing service", "Voeg een route service toe", "LET OP"),
     ("Routing is currently disabled.", "Routeplanning is momenteel uitgeschakeld.", "ok"),
     ("Set up a routing engine", "Een routeplanner instellen", "ok"),
+    ("Error creating new poll group.", "Fout bij het maken van een nieuwe peilinggroep.", "LET OP"),  # tussen-s peilings-
+    ("Browse poll drafts", "Door peilingconcepten bladeren", "LET OP"),
+    ("Error creating new poll group.", "Fout bij het maken van een nieuwe peilingsgroep.", "ok"),
+    ("All polls", "Alle peilingen", "ok"),
+    ("Delete poll", "Peiling verwijderen", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
