@@ -324,6 +324,10 @@ def check_pair(src, tr):
     if re.search(r"\baccounts?\b", src, re.I) and re.search(r"\b(?:transactions?|books?|balances?|income|liabilit|equity|splits?)\b", src, re.I) \
             and re.search(r"\baccount", plain, re.I):
         warns.append("account (Money, boekhouding) → rekening")
+    # audience (OAuth/OIDC) → doelgroep (besluit vertaler 12 dec 2026, Microsoft-terminologie)
+    if re.search(r"\baudience\b", src, re.I) and re.search(r"\b(?:tokens?|identity provider|oidc|oauth|jwt|client)\b", src, re.I) \
+            and not re.search(r"doelgroep", plain, re.I):
+        warns.append("audience (OAuth/OIDC) → doelgroep")
     # finalize (Gestion) → definitief maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bfinali[sz]", src, re.I) and not re.search(r"definitie", plain, re.I):
         warns.append("finalize → definitief maken")

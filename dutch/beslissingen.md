@@ -251,7 +251,7 @@ Alleen een verwijzing: de reden en de bron staan in de rij of het uitgangspunt w
 | lobby | Talk | Rij *lobby* |
 | emoji | Overal | Rij *emoji* |
 | scopes | OpenID Connect | Rij *endpoint / scopes / identity provider* |
-| client, claim, token (vertaald wél: *access token* → toegangstoken, *refresh token* → vernieuwingstoken, *ID token* → ID-token, *client secret* → clientgeheim, *redirect URI* → omleidings-URI, *consent* → toestemming) | OpenID Connect, OAuth | Besluit vertaler 12-12-2026 (OIDC); Microsoft-terminologie *toegangstoken* |
+| client, claim, token (vertaald wél: *access token* → toegangstoken, *refresh token* → vernieuwingstoken, *ID token* → ID-token, *client secret* → clientgeheim, *redirect URI* → omleidings-URI, *consent* → toestemming, *audience* → doelgroep) | OpenID Connect, OAuth | Besluit vertaler 12-12-2026 (OIDC, OpenProject); Microsoft-terminologie *toegangstoken*, *doelgroep* |
 | Token Exchange, Back-Channel Logout, Front-Channel Logout, WebFinger (namen van standaarden) | OpenID Connect | Besluit vertaler 12-12-2026 (OIDC) |
 | BBCode, tag (in *BBCode-tag*) | Forum | Rij *tag / tags* (uitzondering opmaakcode) |
 | GST, QST (Canadese belastingen) | Gestion (modus Canada) | Besluit vertaler 12-12-2026 (Gestion) |

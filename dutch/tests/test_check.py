@@ -189,6 +189,8 @@ CASES = [
     ("Access Token Type", "Type toegangstoken", "ok"),
     ("All transactions of this account will be deleted!", "Alle transacties van dit account worden verwijderd!", "LET OP"),  # Money: rekening
     ("All transactions of this account will be deleted!", "Alle transacties van deze rekening worden verwijderd!", "ok"),
+    ("Obtain a token for the given audience", "Een token voor het opgegeven publiek verkrijgen", "LET OP"),  # audience → doelgroep
+    ("Obtain a token for the given audience", "Een token voor de opgegeven doelgroep verkrijgen", "ok"),
     ("Finalize this document?", "Dit document finaliseren?", "LET OP"),  # Gestion: definitief maken
     ("Finalize this document?", "Dit document definitief maken?", "ok"),
     ("GST and QST", "Goederen- en dienstenbelasting en QST", "LET OP"),  # GST/QST blijven
