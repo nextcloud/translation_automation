@@ -324,6 +324,12 @@ def check_pair(src, tr):
     if re.search(r"\baccounts?\b", src, re.I) and re.search(r"\b(?:transactions?|books?|balances?|income|liabilit|equity|splits?)\b", src, re.I) \
             and re.search(r"\baccount", plain, re.I):
         warns.append("account (Money, boekhouding) → rekening")
+    # finalize (Gestion) → definitief maken (besluit vertaler 12 dec 2026)
+    if re.search(r"\bfinali[sz]", src, re.I) and not re.search(r"definitie", plain, re.I):
+        warns.append("finalize → definitief maken")
+    for naam in ("GST", "QST"):
+        if re.search(rf"\b{naam}\b", src) and not re.search(rf"\b{naam}\b", tr):
+            warns.append(f"{naam} blijft Engels (Canadese belasting)")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):

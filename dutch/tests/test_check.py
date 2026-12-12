@@ -189,6 +189,10 @@ CASES = [
     ("Access Token Type", "Type toegangstoken", "ok"),
     ("All transactions of this account will be deleted!", "Alle transacties van dit account worden verwijderd!", "LET OP"),  # Money: rekening
     ("All transactions of this account will be deleted!", "Alle transacties van deze rekening worden verwijderd!", "ok"),
+    ("Finalize this document?", "Dit document finaliseren?", "LET OP"),  # Gestion: definitief maken
+    ("Finalize this document?", "Dit document definitief maken?", "ok"),
+    ("GST and QST", "Goederen- en dienstenbelasting en QST", "LET OP"),  # GST/QST blijven
+    ("GST and QST", "GST en QST", "ok"),
     ("Add Redirection URI", "Omleiding URI toevoegen", "ok"),
     ("Redirection URI", "Doorverwijzings-URI", "LET OP"),                            # OIDC: omleidings-URI
     ("Enable Token Exchange according to RFC 8693", "Tokenuitwisseling volgens RFC 8693 inschakelen", "LET OP"),

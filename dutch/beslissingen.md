@@ -205,6 +205,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | identification factor | identificatiestap (*You need to complete all required identification factors before signing.* → *Je moet alle verplichte identificatiestappen voltooien voordat je ondertekent.*); *identification method* blijft *identificatiemethode* | LibreSign | identificatiefactor | Een factor is een stap die de ondertekenaar doorloopt; *methode* is al bezet door *method* | Besluit vertaler | 12-12-2026 |
 | guild (Discord) | server (*Discord guilds* → *Discord-servers*; *Use guild nick* → *Bijnaam op de server gebruiken*). **Alleen voor Discord**: elders blijft *guild* naar betekenis vertaald | Social Login (Discord-provider) en andere Discord-koppelingen | gilde | *Guild* is de naam in de Discord-API; in de Discord-app zelf (ook in het Nederlands) heet het een *server* | Discord-app; besluit vertaler | 12-12-2026 |
 | poll … (samenstellingen) | met tussen-s: *peilingsgroep*, *peilingsinstellingen*, *peilingsuitnodiging*, *peilingswijzigingen*, *peilingsconcepten*, *peilingsafsluitstatus*; meervoud blijft *peilingen* | Polls, Agora, Talk | peilinggroep, peilinginstellingen, peilingconcepten | De Taalunie laat de tussen-s vrij (uitspraak); bij woorden op *-ing* is de s het gewoonst (*regeringsleider*, *opleidingsinstituut*), en de apps wisselden | Taalunie; besluit vertaler | 12-12-2026 |
+| finalize / finalized (Gestion) | definitief maken / definitief (*Finalize and lock* → *Definitief maken en vergrendelen*; *finalized invoice* → *definitieve factuur*) | Gestion: een factuur vastzetten zodat ze niet meer te wijzigen is | finaliseren, afronden | Gewoon Nederlands, zegt wat er gebeurt | Besluit vertaler | 12-12-2026 |
 
 ### Pantry
 
@@ -253,6 +254,7 @@ Alleen een verwijzing: de reden en de bron staan in de rij of het uitgangspunt w
 | client, claim, token (vertaald wél: *access token* → toegangstoken, *refresh token* → vernieuwingstoken, *ID token* → ID-token, *client secret* → clientgeheim, *redirect URI* → omleidings-URI, *consent* → toestemming) | OpenID Connect, OAuth | Besluit vertaler 12-12-2026 (OIDC); Microsoft-terminologie *toegangstoken* |
 | Token Exchange, Back-Channel Logout, Front-Channel Logout, WebFinger (namen van standaarden) | OpenID Connect | Besluit vertaler 12-12-2026 (OIDC) |
 | BBCode, tag (in *BBCode-tag*) | Forum | Rij *tag / tags* (uitzondering opmaakcode) |
+| GST, QST (Canadese belastingen) | Gestion (modus Canada) | Besluit vertaler 12-12-2026 (Gestion) |
 | header (als HTTP-header) | Beheer, MCP-servers | Rij *header* |
 | share (alleen een SMB-netwerkshare) | Externe opslag | Rij *share / shares* |
 | bind | LDAP | Rij *bind (LDAP)* |
