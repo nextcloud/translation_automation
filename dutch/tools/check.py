@@ -312,6 +312,14 @@ def check_pair(src, tr):
     # slug → URL-naam (besluit vertaler 12 dec 2026); placeholders zoals {slug} tellen niet
     if re.search(r"\bslugs?\b", re.sub(r"\{[^{}]*\}", "", src), re.I) and not re.search(r"URL-naam|URL-vriendelijk", plain, re.I):
         warns.append("slug → URL-naam")
+    # OIDC (besluit vertaler 12 dec 2026): access/refresh token en redirect URI vertalen; namen van standaarden blijven
+    if re.search(r"\b(?:access|refresh) tokens?\b", src, re.I) and re.search(r"\b(?:access|refresh) tokens?\b", plain, re.I):
+        warns.append("access/refresh token → toegangstoken/vernieuwingstoken")
+    if re.search(r"\bredirect(?:ion)? ur[il]s?\b", src, re.I) and re.search(r"redirect|doorverwijz|omeiding", plain, re.I):
+        warns.append("redirect URI → omleidings-URI")
+    for naam in ("Token Exchange", "Back-Channel Logout", "Front-Channel Logout", "WebFinger"):
+        if naam in src and naam not in tr:
+            warns.append(f"{naam} blijft Engels (naam van een standaard)")
     # expose (modellen/providers) → beschikbaar maken (besluit vertaler 12 dec 2026)
     if re.search(r"\bexpos(?:e|es|ed|ing)\b", src, re.I) and re.search(r"\bmodels?\b|\bas (?:an? )?providers?\b", src, re.I) \
             and not re.search(r"beschikbaar", plain, re.I):

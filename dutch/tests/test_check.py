@@ -185,6 +185,12 @@ CASES = [
     ("Edit category header", "Categoriekop bewerken", "ok"),
     ("Slug", "Slug", "LET OP"),                                                      # slug → URL-naam
     ("Slug", "URL-naam", "ok"),
+    ("Access Token Type", "Type access token", "LET OP"),                         # OIDC: toegangstoken
+    ("Access Token Type", "Type toegangstoken", "ok"),
+    ("Add Redirection URI", "Omleiding URI toevoegen", "ok"),
+    ("Redirection URI", "Doorverwijzings-URI", "LET OP"),                            # OIDC: omleidings-URI
+    ("Enable Token Exchange according to RFC 8693", "Tokenuitwisseling volgens RFC 8693 inschakelen", "LET OP"),
+    ("Enable Token Exchange according to RFC 8693", "Token Exchange volgens RFC 8693 inschakelen", "ok"),
     ('URL-friendly identifier (e.g., "{slug}")', 'URL-vriendelijke naam (bijv. "{slug}")', "ok"),
     ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
     ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
