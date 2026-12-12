@@ -283,6 +283,9 @@ def check_pair(src, tr):
     if re.search(r"\b(sign(ed|s)?[- ]in|log(ged|s)?[- ]?in|authenticated)\b", src, re.I) \
             and re.search(r"\baan(ge)?meld", re.sub(r"eenmalige aanmelding", "", plain, flags=re.I), re.I):
         warns.append("sign in / log in → inloggen (niet aanmelden)")
+    # App-naam Tables → Tabellen (uitgangspunt App-namen, aangevuld 12 dec 2026)
+    if re.search(r"\bTables\b", src) and re.search(r"\bTables\b", tr):
+        warns.append("app-naam Tables → Tabellen")
     # guild (Discord) → server; alleen als de bron of context Discord noemt (besluit vertaler 12 dec 2026)
     if re.search(r"\bguilds?\b", src, re.I) and re.search(r"\bgilde", plain, re.I):
         warns.append("guild (Discord) → server")

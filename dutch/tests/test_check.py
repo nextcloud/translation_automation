@@ -160,6 +160,10 @@ CASES = [
     ("Document timestamps", "Documenttijdstempels", "ok"),
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-gilden: %s", "LET OP"),  # guild → server
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-servers: %s", "ok"),
+    ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
+    ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),
+    ("Create an application", "Een toepassing maken", "LET OP"),  # application (Tables) → app
+    ("Create an application", "Een app maken", "ok"),
     ("Authenticated only", "Alleen na aanmelden", "LET OP"),  # sign in → inloggen
     ("Authenticated only", "Alleen ingelogd", "ok"),
     ("Single sign-on", "Eenmalige aanmelding", "ok"),
