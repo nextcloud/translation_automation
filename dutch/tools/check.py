@@ -18,8 +18,8 @@ EXCEPTIONS = {k: v for k, v in json.loads(_EXC.read_text(encoding="utf-8")).item
 
 # --- wat exact gelijk moet blijven -------------------------------------------
 PLACEHOLDER = re.compile(
-    r"%%|(?<!\d)%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"                  # printf / python
-    r"|(?<=\d)%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"  # na een cijfer: geen spatievlag (50% of = percentage)
+    r"%%|(?<![\d}])%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"                  # printf / python
+    r"|(?<=[\d}])%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[sdfuxXoeEgGc]"  # na een cijfer of {placeholder}: geen spatievlag (50% of, {percent}% used = percentage)
     r"|%n|%\([A-Za-z_]\w*\)[sd]"
     r"|\$\{[A-Za-z0-9_.-]+\}"                                                    # ${name} (JS-template; ≠ {name})
     r"|\{\{\s*[^{}]+?\s*\}\}"                                                     # {{ user }}
@@ -324,6 +324,12 @@ def check_pair(src, tr):
     if re.search(r"\baccounts?\b", src, re.I) and re.search(r"\b(?:transactions?|books?|balances?|income|liabilit|equity|splits?)\b", src, re.I) \
             and re.search(r"\baccount", plain, re.I):
         warns.append("account (Money, boekhouding) → rekening")
+    # issue, pull request, merge request, repository blijven Engels; meervoud repository's (besluit vertaler 13 dec 2026)
+    for term in ("pull request", "merge request"):
+        if re.search(rf"\b{term}", src, re.I) and not re.search(rf"\b{term}", tr, re.I):
+            warns.append(f"{term} blijft Engels")
+    if re.search(r"\brepositor", src, re.I) and re.search(r"repositories", tr, re.I):
+        warns.append("meervoud repository's (Woordenlijst)")
     # audience (OAuth/OIDC) → doelgroep (besluit vertaler 12 dec 2026, Microsoft-terminologie)
     if re.search(r"\baudience\b", src, re.I) and re.search(r"\b(?:tokens?|identity provider|oidc|oauth|jwt|client)\b", src, re.I) \
             and not re.search(r"doelgroep", plain, re.I):

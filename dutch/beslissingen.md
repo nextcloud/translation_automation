@@ -255,6 +255,8 @@ Alleen een verwijzing: de reden en de bron staan in de rij of het uitgangspunt w
 | Token Exchange, Back-Channel Logout, Front-Channel Logout, WebFinger (namen van standaarden) | OpenID Connect | Besluit vertaler 12-12-2026 (OIDC) |
 | BBCode, tag (in *BBCode-tag*) | Forum | Rij *tag / tags* (uitzondering opmaakcode) |
 | GST, QST (Canadese belastingen) | Gestion (modus Canada) | Besluit vertaler 12-12-2026 (Gestion) |
+| issue, pull request, merge request, repository (meervoud *repository's*, Woordenlijst) | GitHub, GitLab, ontwikkelaarsapps | Besluit vertaler 13-12-2026: bekend genoeg bij technische gebruikers; GitHub heeft geen Nederlandse interface |
+| Namen van velden en pagina's bij externe diensten, tussen aanhalingstekens (*"Client secret"*, *"Certificates & secrets"*, *"App key"*) | GitHub, GitLab, Azure (OneDrive), Dropbox | Besluit vertaler 13-12-2026: de beheerder vindt ze zo terug in de (Engelse) interface van de dienst |
 | header (als HTTP-header) | Beheer, MCP-servers | Rij *header* |
 | share (alleen een SMB-netwerkshare) | Externe opslag | Rij *share / shares* |
 | bind | LDAP | Rij *bind (LDAP)* |

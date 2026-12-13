@@ -13,6 +13,7 @@ CASES = [
     ("E.g. {pronounsExample}", "Bijvoorbeeld ${pronounsExample}", "ERROR"),      # extra $ maakt placeholder kapot
     ("%1$s shared %2$s", "%1$s heeft gedeeld", "ERROR"),                          # placeholder kwijt
     ("You used 10% of the quota", "Je hebt 10% van het quotum gebruikt", "ok"),    # 50% of = percentage, geen % o
+    ("({percent}% used)", "({percent}% gebruikt)", "ok"),           # {placeholder}% = percentage, geen % u
     ("Max %d files", "Maximaal % d bestanden", "ERROR"),                           # spatievlag zonder cijfer ervoor telt nog
     ("%1$s shared %2$s", "%2$s gedeeld door %1$s", "ok"),                         # volgorde mag wisselen
     ("{{ user }} joined", "{{ gebruiker }} is toegevoegd", "ERROR"),
@@ -189,6 +190,10 @@ CASES = [
     ("Access Token Type", "Type toegangstoken", "ok"),
     ("All transactions of this account will be deleted!", "Alle transacties van dit account worden verwijderd!", "LET OP"),  # Money: rekening
     ("All transactions of this account will be deleted!", "Alle transacties van deze rekening worden verwijderd!", "ok"),
+    ("Closed merge request", "Gesloten samenvoegverzoek", "LET OP"),  # merge request blijft Engels
+    ("Closed merge request", "Gesloten merge request", "ok"),
+    ("GitHub repositories", "GitHub-repositories", "LET OP"),  # meervoud repository's
+    ("GitHub repositories", "GitHub-repository's", "ok"),
     ("Obtain a token for the given audience", "Een token voor het opgegeven publiek verkrijgen", "LET OP"),  # audience → doelgroep
     ("Obtain a token for the given audience", "Een token voor de opgegeven doelgroep verkrijgen", "ok"),
     ("Finalize this document?", "Dit document finaliseren?", "LET OP"),  # Gestion: definitief maken
