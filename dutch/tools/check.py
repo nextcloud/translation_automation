@@ -47,7 +47,7 @@ ERRORS_NL = [
     (re.compile(r"(?<=\S) {2,}(?=\S)"), "dubbele spatie midden in de tekst"),
 ]
 WARN_NL = [
-    (re.compile(r"\b[Tt]ags?\b"), "tag → label (behalve HTML-/Git-tags)"),
+    (re.compile(r"(?<![Nn][Ff][Cc]-)(?<!incheck-)\b[Tt]ags?\b"), "tag → label (behalve HTML-, Git- en NFC-tags)"),
     (re.compile(r"\b[Ss]hares?\b"), "share (zn.) → deling (behalve SMB-share)"),
     (re.compile(r"\s&\s"), "& → en (behalve merknamen en code)"),
     (re.compile(r"\b(ge)?encrypt\w*|\bencryptie\w*", re.I), "encryption → versleuteling"),

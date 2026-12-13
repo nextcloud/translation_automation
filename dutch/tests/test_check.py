@@ -194,6 +194,9 @@ CASES = [
     ("Closed merge request", "Gesloten merge request", "ok"),
     ("GitHub repositories", "GitHub-repositories", "LET OP"),  # meervoud repository's
     ("GitHub repositories", "GitHub-repository's", "ok"),
+    ("Scan NFC tag", "NFC-tag scannen", "ok"),                                        # NFC-tag blijft tag
+    ("Hold your phone near the check-in tag", "Houd je telefoon bij de incheck-tag", "ok"),
+    ("Add tag", "Tag toevoegen", "LET OP"),                                          # gewone tag → label
     ("Obtain a token for the given audience", "Een token voor het opgegeven publiek verkrijgen", "LET OP"),  # audience → doelgroep
     ("Obtain a token for the given audience", "Een token voor de opgegeven doelgroep verkrijgen", "ok"),
     ("Finalize this document?", "Dit document finaliseren?", "LET OP"),  # Gestion: definitief maken
