@@ -237,6 +237,8 @@ CASES = [
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-register", "ok"),
     ("Daemon registration form", "Registratieformulier voor daemon", "ok"),
     ("Schedule automatic data loads in the background", "Automatisch gegevens laden op de achtergrond plannen", "ok"),
+    ("New inquiry", "Nieuwe aanvraag", "LET OP"),  # inquiry → onderwerp (Agora)
+    ("Inquiry types", "Onderwerptypen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
     ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels

@@ -252,6 +252,9 @@ def check_pair(src, tr):
         warns.append("upload inactivity → omschrijven (als er een tijd niets wordt geüpload)")
     if re.search(r"\bplaceholders?\b", src, re.I) and re.search(r"tijdelijke aanduiding|plaatshouder", tr, re.I):
         warns.append("placeholder → placeholder (blijft Engels)")
+    # inquiry → onderwerp (Agora; besluit vertaler 13 dec 2026)
+    if re.search(r"\binquir(y|ies)\b", src, re.I) and not re.search(r"onderwerp", plain, re.I):
+        warns.append("inquiry → onderwerp (Agora)")
     if re.search(r"\bhover(ing|s)?\b", src, re.I) and not re.search(r"aanwijz|wijs .*aan", tr, re.I):
         warns.append("hover → aanwijzen (met de muis)")
     # compromised → gecompromitteerd (besluit vertaler 11 dec 2026)
