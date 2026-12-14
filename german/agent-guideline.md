@@ -119,6 +119,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | pin / unpin | anheften / ablösen | nicht "abheften", "lösen" oder "Fixierung aufheben"; "Unpin message" ➡️ "Nachricht ablösen", "Message unpinned" ➡️ "Nachricht abgelöst", "Until unpin" ➡️ "Bis zum Ablösen" |
 | handle carefully | sorgfältig behandeln / sorgfältig verwalten; vertraulich behandeln | in `de` und `de_DE`, nicht "vorsichtig behandeln"; "vertraulich behandeln" für Geheimnisse wie Tokens, Schlüssel und Passwörter, "mit größter Sorgfalt verarbeiten" bei besonders kritischen Daten. "Be careful" allein bleibt "Vorsicht"/"vorsichtig sein" |
 | issue, pull request, merge request (GitHub, GitLab) | Issue, Pull-Request, Merge-Request | in `de` und `de_DE`; nicht "Thema", "Problem", "Pull-Anfrage", "Pull-Anforderung" oder "Zusammenführungsanfrage". Plural "Issues", "Pull-Requests"; "Open issue" ➡️ "Offenes Issue", "Merged pull request" ➡️ "Zusammengeführter Pull-Request". "Issue" im Sinne von Problem bleibt "Problem" |
+| blacklist, blocklist, deny list / whitelist, allowlist, allow list | Sperrliste / Zulassungsliste | in `de` und `de_DE`, nicht "Blacklist", "Blockierliste", "schwarze Liste", "Whitelist" oder "Erlaubnisliste"; Plural "Sperrlisten", "Zulassungslisten"; "Zulassungs- oder Sperrlisten". Bezeichner im Code (`_selectiveSyncBlackList`) bleiben |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
