@@ -34,7 +34,7 @@ BACKTICK = re.compile(r"`[^`\n]+`")
 MD_LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
 MD_BOLD = re.compile(r"\*\*|__")
 MD_ITALIC = re.compile(r"(?<![*\w])\*(?![*\s])|(?<![_\w])_(?![_\s])")
-URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]\\]+|www\.[^\s<>\"')\]\\]+")  # \ stopt de URL (Android \n, 6 dec 2026)
+URL = re.compile(r"(?:https?|ftp)://[^\s<>\"')\]\\]*[^\s<>\"')\]\\.,;:!?]|www\.[^\s<>\"')\]\\]*[^\s<>\"')\]\\.,;:!?]")  # \ stopt de URL (Android \n, 6 dec 2026); leesteken aan het eind hoort bij de zin (14 dec 2026)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 LITERAL_ESCAPE = re.compile(r"\\[ntr\\\"']")
 QUOTE_MARKS = re.compile(r"[“”„»«\"]")  # aanhalingstekens zoals de bron (beslissingen.md); ' en ’ (apostrof) tellen niet
@@ -172,11 +172,87 @@ def _diff(name, a, b):
 
 DOCS_LANG = re.compile(r"(docs\.nextcloud\.com/server/[^/\s]+/(?:user|admin)_manual/)(?:en|nl)/")
 
+# --- reStructuredText (gebruikershandleiding, 14 dec 2026) ---------------------
+# Wat vast blijft: rolnaam, linkdoel, ``literal``-tekens, |vervanging|, :kbd:-toetsen, :doc:/:ref:-labels.
+# Wat vertaald wordt: de tekst van een link of rol met <doel>, en :guilabel:/:menuselection: (interfacenaam).
+RST_LITERAL = re.compile(r"``([^`]+?)``")
+RST_ROLE = re.compile(r":([\w-]+):`([^`]*?)`")
+RST_LINK = re.compile(r"(?<![`:\w])`([^`]+?)`(__?)")
+RST_SUBST = re.compile(r"\|\w[\w -]*\|")
+RST_TARGET = re.compile(r"^(.*?)\s*<([^<>]+)>$", re.S)
+RST_ANY = re.compile(r"``|:[\w-]+:`|`__?(?!\w)|\|\w[\w -]*\|")
+RST_UI_ROLES = {"guilabel", "menuselection"}
+# Toetsnamen in :kbd: volgens de Microsoft-stijlgids (nl); andere toetsen (Ctrl, Shift, Enter, Tab …) blijven gelijk
+KBD_NL = {"left arrow": "Pijl-links", "right arrow": "Pijl-rechts", "up arrow": "Pijl-omhoog",
+          "down arrow": "Pijl-omlaag", "space": "Spatiebalk", "spacebar": "Spatiebalk", "escape": "Esc",
+          "del": "Delete"}
+
+
+def _kbd(body):
+    return "+".join(KBD_NL.get(k.strip().lower(), k.strip()) for k in body.split("+"))
+
+
+def _rst(s):
+    """Vaste delen (Counter), literal-inhoud (Counter) en tekst met de constructies vervangen door §."""
+    fixed, literals = collections.Counter(), collections.Counter()
+
+    def lit(m):
+        fixed["``…``"] += 1
+        literals[m.group(1)] += 1
+        return "§"
+
+    def role(m):
+        name, body = m.group(1), m.group(2)
+        t = RST_TARGET.match(body)
+        if t:
+            fixed[f":{name}:`… <{t.group(2)}>`"] += 1
+        elif name in RST_UI_ROLES:
+            fixed[f":{name}:`…`"] += 1
+        elif name == "kbd":
+            fixed[f":kbd:`{_kbd(body)}`"] += 1
+        else:
+            fixed[f":{name}:`{body}`"] += 1
+        return "§"
+
+    def link(m):
+        t = RST_TARGET.match(m.group(1))
+        # `tekst`_ zonder <doel>: Sphinx koppelt de vertaalde tekst aan de oorspronkelijke verwijzing
+        fixed[f"`… <{t.group(2)}>`{m.group(2)}" if t else f"`…`{m.group(2)}"] += 1
+        return "§"
+
+    def subst(m):
+        fixed[m.group(0)] += 1
+        return "§"
+
+    s = RST_LITERAL.sub(lit, s)
+    s = RST_ROLE.sub(role, s)
+    s = RST_LINK.sub(link, s)
+    s = RST_SUBST.sub(subst, s)
+    return fixed, literals, s
+
 
 def check_pair(src, tr):
     errs, warns = [], []
     # Beslissing vertaler 01-12-2026: links naar de Nextcloud-handleiding mogen naar de Nederlandse versie (/nl/)
     src, tr = DOCS_LANG.sub(r"\1nl/", src), DOCS_LANG.sub(r"\1nl/", tr)
+    if RST_ANY.search(src) or RST_ANY.search(tr):
+        # inline-opmaak in rst moet aan een spatie of leesteken grenzen: **Push**meldingen of ``x``en breekt
+        def glued(s):
+            n = 0
+            for m in re.finditer(r"``[^`]+?``|\*\*[^*]+?\*\*", s):
+                before, after = s[m.start() - 1: m.start()], s[m.end(): m.end() + 1]
+                n += bool(before and before.isalnum()) + bool(after and after.isalnum())
+            return n
+        if glued(tr) > glued(src):
+            errs.append("reStructuredText: ** of `` direct tegen een woord (opmaak wordt niet getoond)")
+        fs, ls_, src = _rst(src)
+        ft, lt_, tr = _rst(tr)
+        d = _diff("reStructuredText", fs, ft)
+        if d:
+            errs.append(d)
+        elif ls_ != lt_:
+            # ``literal`` vertaald: alleen goed als het interface- of voorbeeldtekst is, geen code
+            warns.append("``literal`` wijkt af van de bron: alleen bij interface- of voorbeeldtekst, nooit bij code")
     for name, rx in (("placeholder", PLACEHOLDER), ("code tussen backticks", BACKTICK),
                      ("HTML-entiteit", ENTITY), ("URL", URL), ("e-mailadres", EMAIL),
                      ("escape-teken", LITERAL_ESCAPE), ("vet (**/__)", MD_BOLD), ("cursief (*/_)", MD_ITALIC),

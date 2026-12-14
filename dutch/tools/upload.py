@@ -214,7 +214,8 @@ def run(proposals, dry_run):
         note = r["note"].strip()
         try:
             oud, _ = tx_api.get_all("/resource_string_comments", {
-                "filter[organization]": ORG, "filter[project]": PROJECT,
+                # project uit de string zelf (ook andere projecten, zoals de handleiding; 14 dec 2026)
+                "filter[organization]": ORG, "filter[project]": r["string_id"].split(":r:")[0] or PROJECT,
                 "filter[resource_string]": r["string_id"], "filter[author]": EIGEN})
             oud = [c for c in oud if (c["relationships"].get("language") or {}).get("data", {}).get("id") == f"l:{LANG}"
                    and "@" not in c["attributes"]["message"]]

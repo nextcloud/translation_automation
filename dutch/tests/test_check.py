@@ -31,6 +31,31 @@ CASES = [
     ("- item one\n- item two", "item een\n- item twee", "ERROR"),                 # lijstteken kwijt
     ("Run `occ files:scan`", "Voer `occ bestanden:scan` uit", "ERROR"),           # commando vertaald
     ("Run `occ files:scan`", "Voer `occ files:scan` uit", "ok"),
+    # reStructuredText (gebruikershandleiding, 14 dec 2026)
+    ("See :doc:`Calls <call>` for details.", "Zie :doc:`Gesprekken <call>` voor details.", "ok"),
+    ("See :doc:`Calls <call>` for details.", "Zie :doc:`Gesprekken <gesprek>` voor details.", "ERROR"),
+    ("See :doc:`conversations`.", "Zie :doc:`gesprekken`.", "ERROR"),
+    ("Press :kbd:`Enter` to send.", "Druk op :kbd:`Enter` om te verzenden.", "ok"),
+    ("Click :guilabel:`Edit locally`.", "Klik op :guilabel:`Lokaal bewerken`.", "ok"),
+    ("Install `Deck <https://apps.nextcloud.com/apps/deck>`_ first.", "Installeer eerst `Deck <https://apps.nextcloud.com/apps/deck>`_.", "ok"),
+    ("Read the `admin docs <https://docs.nextcloud.com/a.html>`_.", "Lees de `beheerdocumentatie <https://docs.nextcloud.com/b.html>`_.", "ERROR"),
+    ("Read the `admin docs <https://x.org/a>`_.", "Lees de beheerdocumentatie <https://x.org/a>.", "ERROR"),
+    ("Run ``occ files:scan``.", "Voer ``occ files:scan`` uit.", "ok"),
+    ("Run ``occ files:scan``.", "Voer occ files:scan uit.", "ERROR"),
+    ("Type ``My first page``.", "Typ ``Mijn eerste pagina``.", "LET OP"),
+    ("`Admin manual`_", "`Beheerdershandleiding`_", "ok"),
+    ("**Push** notifications via ``x``", "**Push**meldingen via ``x``", "ERROR"),
+    ("**Push** notifications via ``x``", "Meldingen via **Push** en ``x``", "ok"),
+    ("Use ``occ`` here", "Gebruik ``occ``-opdrachten", "ok"),
+    (":kbd:`Left arrow` to go back", ":kbd:`Pijl-links` om terug te gaan", "ok"),
+    ("With a link https://example.com/s/abc, ``abc`` is the token.", "Bij de link https://example.com/s/abc is ``abc`` het token.", "ok"),
+    ("Open https://example.com/s/abc.", "Open https://example.com/s/abd.", "ERROR"),
+    (":kbd:`Space` to talk", ":kbd:`Spatiebalk` om te praten", "ok"),
+    (":kbd:`Ctrl+F` to search", ":kbd:`Ctrl+F` om te zoeken", "ok"),
+    (":kbd:`Ctrl+F` to search", ":kbd:`Ctrl+Z` om te zoeken", "ERROR"),
+    ("See :ref:`Scheduled <mail-scheduled>`.", "Zie :ref: `Gepland <mail-scheduled>`.", "ERROR"),
+    ("Version |version| is out.", "Versie |version| is uit.", "ok"),
+    ("Version |version| is out.", "Versie |versie| is uit.", "ERROR"),
     ("Loading" + NB + "…", "Laden…", "ERROR"),                                    # harde spatie kwijt
     ("Loading" + NB + "…", "Laden" + NB + "…", "ok"),
     ("Loading …", "Laden …", "ERROR"),                                            # gewone spatie
