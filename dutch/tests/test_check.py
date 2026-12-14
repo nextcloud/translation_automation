@@ -152,6 +152,21 @@ CASES = [
     ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Stored in the system keychain.", "Opgeslagen in de sleutelhanger van het systeem.", "LET OP"),  # keychain blijft
+    ("Reading from keychain failed", "Lezen uit de sleutelketen mislukt", "LET OP"),
+    ("Stored in the system keychain.", "Opgeslagen in de keychain van het systeem.", "ok"),
+    ("Set up in the macOS keychain.", "Ingesteld in de keychain van macOS.", "LET OP"),  # Apple: sleutelhanger
+    ("Set up in the macOS keychain.", "Ingesteld in de sleutelhanger van macOS.", "ok"),
+    ("Could not load contacts", "Kon contactpersonen niet laden", "LET OP"),  # lijn Kan … niet
+    ("Failed to rename the project", "Hernoemen van project is mislukt", "LET OP"),
+    ("Failed to rename the project", "Kan het project niet hernoemen", "ok"),
+    ("Unable to detect the language", "De taal kan niet worden herkend", "ok"),
+    ("An error occurred.", "Er trad een fout op.", "LET OP"),  # lijn fout opgetreden
+    ("An internal error occurred.", "Er is een interne fout opgetreden.", "ok"),
+    ("Submit", "Indienen", "LET OP"),
+    ("Submit", "Verzenden", "ok"),
+    ("Unified search", "Geünificeerd zoeken", "LET OP"),
+    ("Enable unified search for tickets", "Centraal zoeken naar tickets inschakelen", "ok"),
     ("Add track", "GPS-spoor toevoegen", "LET OP"),  # track → track
     ("Download track", "Spoor downloaden", "LET OP"),
     ("Add track", "Track toevoegen", "ok"),
@@ -349,7 +364,7 @@ LENGTH = [  # (bron, voorstel, character_limit, verwacht)
     ("Save", "Opslaan", 10, "ok"),
     ("Save", "Wijzigingen opslaan", 10, "ERROR"),          # harde grens
     ("Open", "De geselecteerde map openen", None, "LET OP"),  # kort label veel langer
-    ("Could not create account", "Het account kon niet worden gemaakt", None, "ok"),
+    ("Could not create account", "Het account kan niet worden gemaakt", None, "ok"),
 ]
 
 RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 2026
@@ -380,6 +395,9 @@ DOCS = [  # handleiding: `tekst` is de standaardrol van rst, geen code (14 dec 2
     ("Using `Add or Remove Programs`.", "Via `Programma's toevoegen of verwijderen`.", "LET OP"),
     ("Using `Add or Remove Programs`.", "Via Programma's toevoegen of verwijderen.", "ERROR"),
     ("See `Admin manual`_ here", "Zie `Beheerdershandleiding`_ hier", "ok"),
+    ("For example::", "Bijvoorbeeld:", "ERROR"),
+    ("For example::", "Bijvoorbeeld::", "ok"),
+    ("Edit ``/etc/fstab``.", "Bewerk ``/etc/fstab```.", "ERROR"),
 ]
 for src, prop, want in DOCS:
     got = check_row({"source": src, "proposed": prop, "id": "o:nextcloud:p:nextcloud-user-documentation:r:x:s:x:l:nl"})

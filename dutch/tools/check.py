@@ -536,6 +536,17 @@ def check_row(row):
             warns.append("keychain (Apple: macOS/iOS) → sleutelhanger")
         if not apple and re.search(r"\bsleutel(hanger|ketting|keten|bos)", prop_all, re.I):
             warns.append("keychain blijft keychain (alleen Apple: sleutelhanger)")
+    # Lijnen voor meldingen (vertaler, 14 dec 2026)
+    if re.match(r"\s*(Could not|Couldn't|Unable to|Failed to|Cannot|Can't)\b", src_all) \
+            and not re.search(r"\bkan\b[^.!?]*\bniet\b", prop_all, re.I):
+        warns.append("lijn: Could not / Unable to / Failed to → Kan … niet")
+    if re.search(r"\bAn? (internal )?error (has )?occurred", src_all, re.I) \
+            and not re.search(r"fout opgetreden", prop_all, re.I):
+        warns.append("lijn: An error occurred → Er is een fout opgetreden")
+    if src_all.strip() == "Submit" and prop_all.strip() != "Verzenden":
+        warns.append("Submit → Verzenden")
+    if re.search(r"unified search", src_all, re.I) and not re.search(r"centraal zoeken", prop_all, re.I):
+        warns.append("Unified search → centraal zoeken")
     if ":r:integration_matrix:" in res:
         # Matrix-room → kamer, zoals in de Nederlandse Element-interface
         warns = [w for w in warns if "room → ruimte" not in w]

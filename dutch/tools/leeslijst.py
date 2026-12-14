@@ -7,6 +7,8 @@ blijven eruit. Gereviewde rijen krijgen in lijst.txt de markering [gereviewd <da
     python tools/leeslijst.py <resource> <rondemap> app:<naam>[@<release>]   # bv. app:deck@v1.19.3
     python tools/leeslijst.py <resource> <rondemap> geen                     # zonder in-gebruik-controle
     --alleen-oud-gereviewd   alleen de door anderen gereviewde strings (inhaalronde, 6 dec 2026)
+    --eigen=<gebruiker>      reviewronde (vertaler, 14 dec 2026): alles behalve wat deze Transifex-gebruiker
+                             (bv. u:naam) zelf heeft gereviewd; reviews van anderen worden opnieuw gelezen
 
 Schrijft <rondemap>/fetched.json en <rondemap>/lijst.txt (nr|bron => huidig | check-melding).
 Daarna: fill.py met V = {nr: (voorstel of [[oud, nieuw]], groep, toelichting)}, make_proposals --ids, build,
@@ -24,7 +26,7 @@ PROJECT = "o:nextcloud:p:nextcloud"
 EIGEN_REVIEWS_VANAF = "2026-11-30"  # reviews vanaf deze datum zijn van de vertaler zelf (via bladen)
 
 
-def main(resource, folder, spec, alleen_oud=False):
+def main(resource, folder, spec, alleen_oud=False, eigen=None):
     folder = pathlib.Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     rows = tx_api.translations(f"{PROJECT}:r:{resource}", "nl")
@@ -48,6 +50,8 @@ def main(resource, folder, spec, alleen_oud=False):
                 continue
             dt = (x.get("datetime_reviewed") or "")[:10]
             oud = x["reviewed"] and dt < EIGEN_REVIEWS_VANAF
+            if eigen:
+                oud = x["reviewed"] and x.get("reviewer") != eigen
             if (x["reviewed"] and not oud) or (alleen_oud and not oud):
                 continue
             if code is not None and not code.where(x["source"]["other"]):
@@ -58,7 +62,7 @@ def main(resource, folder, spec, alleen_oud=False):
             m = check.check_row({"source": s, "proposed": t})
             m = "" if m == "ok" else " | " + m[:90]
             if oud:
-                m += f" [gereviewd {dt}]"
+                m += f" [gereviewd {dt} {x.get('reviewer') or ''}]".replace(" ]", "]")
             out.write(f"{i}|{json.dumps(s, ensure_ascii=False)[:220]} => {json.dumps(t, ensure_ascii=False)[:240]}{m}\n")
     soort = "oud gereviewd" if alleen_oud else "te lezen (ongereviewd + oud gereviewd)"
     print(f"{resource}: {len(rows)} strings, {n} {soort} en in gebruik → {folder / 'lijst.txt'}")
@@ -68,4 +72,5 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 3:
         sys.exit(__doc__)
-    main(*args, alleen_oud="--alleen-oud-gereviewd" in sys.argv)
+    eigen = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--eigen=")), None)
+    main(*args, alleen_oud="--alleen-oud-gereviewd" in sys.argv, eigen=eigen)
