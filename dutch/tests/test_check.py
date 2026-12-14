@@ -52,6 +52,7 @@ CASES = [
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
+    ("*  **Note :** text", "*  **Let op:** tekst", "ok"),                       # dubbele spatie zoals in de bron (Markdown-lijst)
     ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
     ("Voice room", "Spraak room", "LET OP"),                                      # voice room → spraakruimte
     ("Voice room", "Spraakruimte", "ok"),
@@ -325,7 +326,20 @@ LENGTH = [  # (bron, voorstel, character_limit, verwacht)
     ("Could not create account", "Het account kon niet worden gemaakt", None, "ok"),
 ]
 
+RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 2026
+    ("integration_matrix", "Room", "Kamer", "ok"),
+    ("integration_matrix", "Room", "Ruimte", "LET OP"),
+    ("calendar", "Room", "Kamer", "LET OP"),
+    ("files_confidential", "Classification label", "Classificatieregel", "ok"),
+    ("files_confidential", "Classification label", "Classificatielabel", "LET OP"),
+]
+
 fail = 0
+for res, src, prop, want in RESOURCE:
+    got = check_row({"source": src, "proposed": prop, "id": f"o:nextcloud:p:nextcloud:r:{res}:s:x:l:nl"})
+    if not got.startswith(want):
+        fail += 1
+        print(f"FOUT (resource): {res} {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
 for src, prop, limit, want in LENGTH:
     got = check_row({"source": src, "proposed": prop, "character_limit": limit})
     if not got.startswith(want):

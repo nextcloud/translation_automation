@@ -241,6 +241,9 @@ def check_pair(src, tr):
     plain =BACKTICK.sub("§", PLACEHOLDER.sub("§", tr))
     for rx, msg in ERRORS_NL:
         if rx.search(plain):
+            # dubbele spaties die ook in de bron staan (Markdown-lijsten als "*  **Note**") horen erbij (14 dec 2026)
+            if msg.startswith("dubbele spatie") and len(rx.findall(plain)) <= len(rx.findall(src)):
+                continue
             errs.append(msg)
     for rx, msg in WARN_NL:
         if rx.search(plain):
@@ -430,6 +433,19 @@ def check_row(row):
         errs += [f"[{form}] {x}" if len(prop) > 1 else x for x in e]
         warns += [f"[{form}] {x}" if len(prop) > 1 else x for x in w]
     src_key = src.get("other") if isinstance(row["source"], dict) else row["source"]
+    # beslissingen die van de resource afhangen (besluit vertaler 14 dec 2026)
+    res = row.get("id") or ""
+    src_all = " ".join(src.values())
+    prop_all = " ".join(prop.values())
+    if ":r:integration_matrix:" in res:
+        # Matrix-room → kamer, zoals in de Nederlandse Element-interface
+        warns = [w for w in warns if "room → ruimte" not in w]
+        if re.search(r"\brooms?\b", src_all, re.I) and not re.search(r"kamer", prop_all, re.I):
+            warns.append("room (Matrix) → kamer")
+    if ":r:files_confidential:" in res:
+        # label (Confidential files) is een classificatieregel; tag → label blijft
+        if re.search(r"\blabels?\b", src_all, re.I) and not re.search(r"regel", prop_all, re.I):
+            warns.append("label (Confidential files) → classificatieregel")
     ignore = EXCEPTIONS.get(src_key, {}).get("negeer", [])
     if ignore:
         errs = [e for e in errs if not any(i in e for i in ignore)]
