@@ -60,6 +60,7 @@ WARN_NL = [
     (re.compile(r"\blog[- ]?niveau\w*|\blog ?level\w*", re.I), "log level → logboekniveau"),
     (re.compile(r"\bpoll(en|t|ing)\b", re.I), "polling → automatisch vernieuwen"),
     (re.compile(r"\bdata[- ]?load\w*|\bdatalading\w*", re.I), "data load (Analytics) → gegevensimport"),
+    (re.compile(r"\bsleutel(hanger|ketting|keten|bos)\w*", re.I), "keychain blijft keychain"),
     (re.compile(r"registr(y|ies)", re.I), "registry → register (Docker-register, registerdomein)"),
     (re.compile(r"\ber een(?=\s+(van|vanuit|uit|aan|voor|in|toe|bij)\b|[.,!?]|$)"), "telwoord: er één (Taalunie: accenten bij verwarring met het lidwoord)"),
     (re.compile(r"\bHub \d+ (Summer|Spring|Fall|Autumn)\b"), "releasenaam: seizoen vertalen (Zomer/Winter/Lente/Herfst)"),
@@ -181,6 +182,8 @@ RST_LINK = re.compile(r"(?<![`:\w])`([^`]+?)`(__?)")
 RST_SUBST = re.compile(r"\|\w[\w -]*\|")
 RST_TARGET = re.compile(r"^(.*?)\s*<([^<>]+)>$", re.S)
 RST_ANY = re.compile(r"``|:[\w-]+:`|`__?(?!\w)|\|\w[\w -]*\|")
+# `tekst` zonder _ erachter: in de handleiding de standaardrol van rst (cursief, vaak interfacetekst), geen code (14 dec 2026)
+RST_INTERP = re.compile(r"(?<![`:\w])`([^`]+?)`(?![_`\w])")
 RST_UI_ROLES = {"guilabel", "menuselection"}
 # Toetsnamen in :kbd: volgens de Microsoft-stijlgids (nl); andere toetsen (Ctrl, Shift, Enter, Tab …) blijven gelijk
 KBD_NL = {"left arrow": "Pijl-links", "right arrow": "Pijl-rechts", "up arrow": "Pijl-omhoog",
@@ -192,7 +195,7 @@ def _kbd(body):
     return "+".join(KBD_NL.get(k.strip().lower(), k.strip()) for k in body.split("+"))
 
 
-def _rst(s):
+def _rst(s, docs=False):
     """Vaste delen (Counter), literal-inhoud (Counter) en tekst met de constructies vervangen door §."""
     fixed, literals = collections.Counter(), collections.Counter()
 
@@ -224,18 +227,25 @@ def _rst(s):
         fixed[m.group(0)] += 1
         return "§"
 
+    def lit_interp(m):
+        fixed["`…`"] += 1
+        literals[m.group(1)] += 1
+        return "§"
+
     s = RST_LITERAL.sub(lit, s)
     s = RST_ROLE.sub(role, s)
     s = RST_LINK.sub(link, s)
     s = RST_SUBST.sub(subst, s)
+    if docs:
+        s = RST_INTERP.sub(lit_interp, s)
     return fixed, literals, s
 
 
-def check_pair(src, tr):
+def check_pair(src, tr, docs=False):
     errs, warns = [], []
     # Beslissing vertaler 01-12-2026: links naar de Nextcloud-handleiding mogen naar de Nederlandse versie (/nl/)
     src, tr = DOCS_LANG.sub(r"\1nl/", src), DOCS_LANG.sub(r"\1nl/", tr)
-    if RST_ANY.search(src) or RST_ANY.search(tr):
+    if RST_ANY.search(src) or RST_ANY.search(tr) or (docs and (RST_INTERP.search(src) or RST_INTERP.search(tr))):
         # inline-opmaak in rst moet aan een spatie of leesteken grenzen: **Push**meldingen of ``x``en breekt
         def glued(s):
             n = 0
@@ -245,8 +255,8 @@ def check_pair(src, tr):
             return n
         if glued(tr) > glued(src):
             errs.append("reStructuredText: ** of `` direct tegen een woord (opmaak wordt niet getoond)")
-        fs, ls_, src = _rst(src)
-        ft, lt_, tr = _rst(tr)
+        fs, ls_, src = _rst(src, docs)
+        ft, lt_, tr = _rst(tr, docs)
         d = _diff("reStructuredText", fs, ft)
         if d:
             errs.append(d)
@@ -506,7 +516,7 @@ def check_row(row):
         errs.append(f"meervoud: Nederlands heeft vormen one + other, voorstel heeft {sorted(prop)}")
     for form, t in prop.items():
         s = src.get(form) or src.get("other") or next(iter(src.values()))
-        e, w = check_pair(s, t)
+        e, w = check_pair(s, t, docs=":p:nextcloud-user-documentation:" in (row.get("id") or ""))
         errs += [f"[{form}] {x}" if len(prop) > 1 else x for x in e]
         warns += [f"[{form}] {x}" if len(prop) > 1 else x for x in w]
     src_key = src.get("other") if isinstance(row["source"], dict) else row["source"]

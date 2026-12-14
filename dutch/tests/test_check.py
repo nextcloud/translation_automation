@@ -376,5 +376,20 @@ for src, prop, want in CASES + PLURAL:
     if not got.startswith(want):
         fail += 1
         print(f"FOUT: {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
+DOCS = [  # handleiding: `tekst` is de standaardrol van rst, geen code (14 dec 2026)
+    ("Using `Add or Remove Programs`.", "Via `Programma's toevoegen of verwijderen`.", "LET OP"),
+    ("Using `Add or Remove Programs`.", "Via Programma's toevoegen of verwijderen.", "ERROR"),
+    ("See `Admin manual`_ here", "Zie `Beheerdershandleiding`_ hier", "ok"),
+]
+for src, prop, want in DOCS:
+    got = check_row({"source": src, "proposed": prop, "id": "o:nextcloud:p:nextcloud-user-documentation:r:x:s:x:l:nl"})
+    if not got.startswith(want):
+        fail += 1
+        print(f"FOUT (docs): {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
+# buiten de handleiding blijft `x` code
+got = check_row({"source": "Run `occ` now", "proposed": "Voer `opdracht` nu uit"})
+if not got.startswith("ERROR"):
+    fail += 1
+    print(f"FOUT: `code` buiten de handleiding moet ERROR geven, kreeg {got}")
 print("alle tests geslaagd" if not fail else f"{fail} tests mislukt")
 sys.exit(1 if fail else 0)
