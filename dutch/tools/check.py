@@ -24,6 +24,7 @@ PLACEHOLDER = re.compile(
     r"|\$\{[A-Za-z0-9_.-]+\}"                                                    # ${name} (JS-template; ≠ {name})
     r"|\{\{\s*[^{}]+?\s*\}\}"                                                     # {{ user }}
     r"|\{[A-Za-z0-9_.$-]+\}"                                                      # {name}, {0}
+    r"|\$[A-Za-z_]\w*\$"                                                         # $FIELDNAME$ (WebExtension-berichten, 14 dec 2026)
     r"|\$[A-Za-z_]\w*"                                                            # $user
 )
 HTML_TAG = re.compile(r"<(/?)([a-zA-Z][\w:-]*)([^<>]*?)(/?)>")

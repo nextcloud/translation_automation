@@ -476,5 +476,11 @@
    "aanspreekvorm"
   ],
   "reden": "'u' is hier de afkorting van uur (Taalunie), geen aanspreekvorm (Kaarten, 12 dec 2026)."
+ },
+ "The content of your file is invalid. Two columns are required, with the following header names and values:<br>- \"user\": the user's username or e-mail address<br>- \"role\": the user's role (\"u\" or \"user\" for a user and \"wm\" for a workspace manager)": {
+  "negeer": [
+   "aanspreekvorm"
+  ],
+  "reden": "\"u\" is een rolwaarde in het CSV-bestand (u/user/wm), die de app letterlijk leest (Workspace, FileCSVController.php)."
  }
 }

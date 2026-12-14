@@ -52,6 +52,7 @@ CASES = [
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
+    ("$START_HTML_TAG$Click$END_HTML_TAG$ here", "$START_HTML_TAG$Klik$END_HTML_TAG$ hier", "ok"),  # $NAAM$-placeholders (WebExtension)
     ("*  **Note :** text", "*  **Let op:** tekst", "ok"),                       # dubbele spatie zoals in de bron (Markdown-lijst)
     ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
     ("Voice room", "Spraak room", "LET OP"),                                      # voice room → spraakruimte
