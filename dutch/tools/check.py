@@ -60,7 +60,6 @@ WARN_NL = [
     (re.compile(r"\blog[- ]?niveau\w*|\blog ?level\w*", re.I), "log level → logboekniveau"),
     (re.compile(r"\bpoll(en|t|ing)\b", re.I), "polling → automatisch vernieuwen"),
     (re.compile(r"\bdata[- ]?load\w*|\bdatalading\w*", re.I), "data load (Analytics) → gegevensimport"),
-    (re.compile(r"\bsleutel(hanger|ketting|keten|bos)\w*", re.I), "keychain blijft keychain"),
     (re.compile(r"registr(y|ies)", re.I), "registry → register (Docker-register, registerdomein)"),
     (re.compile(r"\ber een(?=\s+(van|vanuit|uit|aan|voor|in|toe|bij)\b|[.,!?]|$)"), "telwoord: er één (Taalunie: accenten bij verwarring met het lidwoord)"),
     (re.compile(r"\bHub \d+ (Summer|Spring|Fall|Autumn)\b"), "releasenaam: seizoen vertalen (Zomer/Winter/Lente/Herfst)"),
@@ -245,6 +244,12 @@ def check_pair(src, tr, docs=False):
     errs, warns = [], []
     # Beslissing vertaler 01-12-2026: links naar de Nextcloud-handleiding mogen naar de Nederlandse versie (/nl/)
     src, tr = DOCS_LANG.sub(r"\1nl/", src), DOCS_LANG.sub(r"\1nl/", tr)
+    if docs:
+        # rst: "::" aan het eind kondigt een codeblok aan; "```" breekt de opmaak (14 dec 2026)
+        if src.rstrip().endswith("::") != tr.rstrip().endswith("::"):
+            errs.append("reStructuredText: '::' aan het eind (codeblok) moet zoals de bron")
+        if tr.count("```") > src.count("```"):
+            errs.append("reStructuredText: drie backticks (```) breken de opmaak")
     if RST_ANY.search(src) or RST_ANY.search(tr) or (docs and (RST_INTERP.search(src) or RST_INTERP.search(tr))):
         # inline-opmaak in rst moet aan een spatie of leesteken grenzen: **Push**meldingen of ``x``en breekt
         def glued(s):
@@ -524,6 +529,13 @@ def check_row(row):
     res = row.get("id") or ""
     src_all = " ".join(src.values())
     prop_all = " ".join(prop.values())
+    # keychain: Apple-teksten (macOS, iOS) → sleutelhanger, de rest blijft keychain (besluit vertaler 14 dec 2026)
+    apple = re.search(r"\b(macOS|iOS|iPhone|iPad|Apple|Mac)\b", src_all)
+    if re.search(r"\bkeychain", src_all, re.I):
+        if apple and not re.search(r"sleutelhanger", prop_all, re.I):
+            warns.append("keychain (Apple: macOS/iOS) → sleutelhanger")
+        if not apple and re.search(r"\bsleutel(hanger|ketting|keten|bos)", prop_all, re.I):
+            warns.append("keychain blijft keychain (alleen Apple: sleutelhanger)")
     if ":r:integration_matrix:" in res:
         # Matrix-room → kamer, zoals in de Nederlandse Element-interface
         warns = [w for w in warns if "room → ruimte" not in w]

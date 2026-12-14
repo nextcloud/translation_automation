@@ -77,7 +77,7 @@ Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-p
 | hover / on hover | aanwijzen met de muis (*On Hover* → *Bij aanwijzen met de muis*) | Wanneer iets verschijnt als de muisaanwijzer erop staat (weergaveopties, tooltips) | bij aanwijzen (alleen), bij zweven, hoveren | Microsoft-terminologie *aanwijzen*; *met de muis* maakt het duidelijk, zoals Duits, Zweeds en Deens de muis of aanwijzer noemen | Microsoft Terminology; besluit vertaler | 10-12-2026 |
 | interfere (with) | botsen met (*keyboard shortcuts can interfere with accessibility tools* → *sneltoetsen kunnen botsen met toegankelijkheidshulpmiddelen*); omschrijven mag ook (*so that background jobs do not interfere* → *zodat achtergrondtaken niet in de weg zitten*) | Uitleg in instellingen (Uiterlijk, Recognize) | interfereren | Stroef, klinkt vertaald | Besluit vertaler | 11-12-2026 |
 | key names (Left arrow, Space, Escape, Del) | Pijl-links, Pijl-rechts, Pijl-omhoog, Pijl-omlaag, Spatiebalk, Esc, Delete; Ctrl, Shift, Alt, Enter en Tab blijven | Toetsnamen in de handleiding (`:kbd:`-rol) en in sneltoetsoverzichten | Linkerpijl, Spatie, Escape, Del | Zo heten de toetsen in Windows en op Nederlandse toetsenborden | Microsoft-stijlgids (toetsnamen); besluit vertaler | 14-12-2026 |
-| keychain (system keychain, wachtwoordopslag van het besturingssysteem) | keychain (*Proxy passwords belong in the system keychain* → *Proxywachtwoorden horen in de keychain van het systeem*) | Desktopclient en handleiding: waar wachtwoorden en inloggegevens worden bewaard | sleutelhanger, sleutelketen, sleutelbos | Apples *Sleutelhanger* is een macOS-naam en past niet op Windows en Linux; de client gebruikte *sleutelketen*. Het Engelse woord is bij beheerders bekend | Besluit vertaler | 14-12-2026 |
+| keychain (system keychain, wachtwoordopslag van het besturingssysteem) | keychain (*Proxy passwords belong in the system keychain* → *Proxywachtwoorden horen in de keychain van het systeem*); in Apple-teksten (macOS, iOS) *sleutelhanger* (*the macOS keychain* → *de sleutelhanger van macOS*) | Desktopclient en handleiding: waar wachtwoorden en inloggegevens worden bewaard | sleutelketen, sleutelbos; sleutelhanger buiten Apple-teksten | Apples *Sleutelhanger* is de naam op macOS en iOS en past niet op Windows en Linux; de client gebruikte *sleutelketen*. Het Engelse woord is bij beheerders bekend | Apple-glossaries; besluit vertaler | 14-12-2026 |
 
 ### Bestanden, delen en Office
 
@@ -250,7 +250,7 @@ Alleen een verwijzing: de reden en de bron staan in de rij of het uitgangspunt w
 | agent | AI | Rij *agent (AI)* |
 | tool / tools | AI | Rij *tool / tools* |
 | placeholder (het woord) | Beheerteksten | Rij *placeholder* |
-| keychain | Desktopclient, handleiding | Rij *keychain* |
+| keychain (behalve in Apple-teksten: sleutelhanger) | Desktopclient, handleiding | Rij *keychain* |
 | thread | Talk, chat, e-mail | Rij *thread* |
 | lobby | Talk | Rij *lobby* |
 | emoji | Overal | Rij *emoji* |
