@@ -64,6 +64,24 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("placeholder", codes("A &amp; B", "A &amp; B"))
         self.assertNotIn("placeholder", codes("&#169; Nextcloud", "&#169; Nextcloud"))
 
+    def test_placeholder_python(self):
+        self.assertIn("placeholder", codes("Signed off as %(name)s", "Abgezeichnet als"))
+        self.assertIn("placeholder", codes("Signed off as %(name)s", "Abgezeichnet als %(Name)s"))
+        self.assertIn("placeholder", codes("Signed off as %(name)s", "Abgezeichnet als %(name)"))
+        self.assertIn("placeholder", codes("%(count)d apps", "%(count)s Apps"))
+        self.assertNotIn("placeholder", codes("%(app)s by %(name)s", "%(name)s: %(app)s"))
+        self.assertIn("placeholder-spacing", codes("%(count)s apps", "%(count)sApps"))
+        self.assertNotIn("placeholder-spacing", codes("%(name)s's apps", "%(name)ss Apps"))
+        self.assertNotIn("nbsp-unit", codes("Nextcloud 34 %(name)s", "Nextcloud 34 %(name)s"))
+
+    def test_placeholder_n_missing(self):
+        # Nur die Singularform darf %n weglassen
+        self.assertIn("placeholder", codes("%n files", "Dateien"))
+        singular = ct.Entry("%n file", "Eine Datei", 1, singular=True)
+        self.assertEqual(list(ct.check_entry(singular, None)), [])
+        other_missing = ct.Entry("%n file in {folder}", "Eine Datei", 1, singular=True)
+        self.assertIn("placeholder", {code for _sev, code, _msg in ct.check_entry(other_missing, None)})
+
     def test_placeholder_paragraph_break(self):
         self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens. Zweitens."))
         self.assertIn("placeholder", codes("First.\n\nSecond.", "Erstens.\nZweitens."))
@@ -292,7 +310,6 @@ class RuleTests(unittest.TestCase):
 
     def test_placeholder_not_in_source(self):
         self.assertIn("placeholder", codes("on the configured connection (%s)", "auf der %n Verbindung (%s)"))
-        self.assertNotIn("placeholder", codes("%n files", "Eine Datei"))
 
     def test_placeholder_spacing(self):
         self.assertIn("placeholder-spacing", codes("all of the %n configured", "allen %nkonfigurierten"))
@@ -443,8 +460,25 @@ class ParserTests(unittest.TestCase):
             [(e.source, e.target) for e in entries],
             [("Loading …", "Lade …"), ("%n file", "Eine Datei"), ("%n files", "%n Dateien")],
         )
-        self.assertEqual([c for e in entries for c in codes(e.source, e.target)], ["nbsp-ellipsis"])
+        self.assertEqual([code for e in entries for _sev, code, _msg in ct.check_entry(e, None)], ["nbsp-ellipsis"])
         self.assertEqual(entries[0].line, 3)
+
+    def test_plural_form_keeps_n(self):
+        def found(entries):
+            return [(e.target, code) for e in entries for _sev, code, _msg in ct.check_entry(e, None)]
+
+        po = (
+            'msgid "%n file"\nmsgid_plural "%n files"\n'
+            'msgstr[0] "Eine Datei"\nmsgstr[1] "Dateien"\n\n'
+            'msgid "%n folder"\nmsgid_plural "%n folders"\n'
+            'msgstr[0] "Ein Ordner"\nmsgstr[1] "%n Ordner"\n'
+        )
+        self.assertEqual(found(ct.parse_po(po)), [("Dateien", "placeholder")])
+        l10n = json.dumps({"translations": {
+            "_%n file_::_%n files_": ["Eine Datei", "Dateien"],
+            "_%n folder_::_%n folders_": ["Ein Ordner", "%n Ordner"],
+        }})
+        self.assertEqual(found(ct.parse_l10n_json(l10n)), [("Dateien", "placeholder")])
 
     def test_detect_variant(self):
         self.assertEqual(ct.detect_variant("l10n/de.json"), "informal")
