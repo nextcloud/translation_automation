@@ -94,10 +94,13 @@ class Code:
         # Ook ge-escapete vormen zoeken: in gegenereerde JS staat "RIFF\/WAVe" en 'Couldn\'t' (lesson 14 dec 2026:
         # twee mimetypenamen in core/js/mimetypelist.js werden ten onrechte als ongebruikt gezien).
         def varianten(t):
-            return {t, t.replace("/", "\\/"), t.replace("'", "\\'"), t.replace('"', '\\"')}
+            # ook harde spatie als escape in de code: 'Saving …' (lesson 15 dec 2026, settings)
+            return {t, t.replace("/", "\\/"), t.replace("'", "\\'"), t.replace('"', '\\"'),
+                    t.replace(" ", "\\u00A0"), t.replace(" ", "\\u00a0"), t.replace(" ", "&nbsp;")}
         if len(source) < 30 and "\n" not in source:
             # korte strings: alleen als volledige string tussen aanhalingstekens (anders matcht 'installed' overal)
-            pats = [q + v + q for v in varianten(source) for q in ("'", '"')]
+            # ook als XML-tekst (appinfo/info.xml: <summary>File Management</summary>)
+            pats = [a + v + b for v in varianten(source) for a, b in (("'", "'"), ('"', '"'), (">", "<"))]
             return [name for name, text in self.versions.items() if any(p in text for p in pats)]
         ks = varianten(_key(source))
         return [name for name, text in self.versions.items() if any(k in text for k in ks)]

@@ -538,13 +538,17 @@ def check_row(row):
             warns.append("keychain blijft keychain (alleen Apple: sleutelhanger)")
     # Lijnen voor meldingen (vertaler, 14 dec 2026)
     if re.match(r"\s*(Could not|Couldn't|Unable to|Failed to|Cannot|Can't)\b", src_all) \
-            and not re.search(r"\bkan\b[^.!?]*\bniet\b", prop_all, re.I):
+            and not re.search(r"\b(kan|kunnen)\b[^.!?]*\b(niet|geen)\b", prop_all, re.I):
         warns.append("lijn: Could not / Unable to / Failed to → Kan … niet")
     if re.search(r"\bAn? (internal )?error (has )?occurred", src_all, re.I) \
             and not re.search(r"fout opgetreden", prop_all, re.I):
         warns.append("lijn: An error occurred → Er is een fout opgetreden")
-    if src_all.strip() == "Submit" and prop_all.strip() != "Verzenden":
+    # Uitzondering (15-12-2026): knop die iets anders doet (Bestanden: sjabloonvelden → "Bestand maken")
+    if src_all.strip() == "Submit" and prop_all.strip() not in ("Verzenden", "Bestand maken"):
         warns.append("Submit → Verzenden")
+    if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
+            and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
+        warns.append("permanently delete → definitief verwijderen")
     if re.search(r"unified search", src_all, re.I) and not re.search(r"centraal zoeken", prop_all, re.I):
         warns.append("Unified search → centraal zoeken")
     if ":r:integration_matrix:" in res:

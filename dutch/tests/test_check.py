@@ -165,6 +165,13 @@ CASES = [
     ("An internal error occurred.", "Er is een interne fout opgetreden.", "ok"),
     ("Submit", "Indienen", "LET OP"),
     ("Submit", "Verzenden", "ok"),
+    ("Submit", "Bestand maken", "ok"),
+    ("Failed to generate a unique token", "Kan geen uniek token genereren", "ok"),
+    ("Failed to generate a unique token", "Het genereren van een uniek token is mislukt", "LET OP"),
+    ("Delete permanently", "Permanent verwijderen", "LET OP"),
+    ("Delete permanently", "Definitief verwijderen", "ok"),
+    ("You permanently deleted %1$s", "Je verwijderde %1$s definitief", "ok"),
+    ("Your SIM has been permanently disabled", "Je simkaart is permanent uitgeschakeld", "ok"),
     ("Unified search", "Geünificeerd zoeken", "LET OP"),
     ("Enable unified search for tickets", "Centraal zoeken naar tickets inschakelen", "ok"),
     ("Add track", "GPS-spoor toevoegen", "LET OP"),  # track → track
