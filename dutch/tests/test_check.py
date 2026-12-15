@@ -12,6 +12,9 @@ CASES = [
     ("Hello {name}", "Hallo {name}", "ok"),
     ("E.g. {pronounsExample}", "Bijvoorbeeld ${pronounsExample}", "ERROR"),      # extra $ maakt placeholder kapot
     ("%1$s shared %2$s", "%1$s heeft gedeeld", "ERROR"),                          # placeholder kwijt
+    ("You used 10% of the quota", "Je hebt 10% van het quotum gebruikt", "ok"),    # 50% of = percentage, geen % o
+    ("({percent}% used)", "({percent}% gebruikt)", "ok"),           # {placeholder}% = percentage, geen % u
+    ("Max %d files", "Maximaal % d bestanden", "ERROR"),                           # spatievlag zonder cijfer ervoor telt nog
     ("%1$s shared %2$s", "%2$s gedeeld door %1$s", "ok"),                         # volgorde mag wisselen
     ("{{ user }} joined", "{{ gebruiker }} is toegevoegd", "ERROR"),
     ("Line one<br>Line two", "Regel een Regel twee", "ERROR"),                    # <br> kwijt
@@ -28,6 +31,31 @@ CASES = [
     ("- item one\n- item two", "item een\n- item twee", "ERROR"),                 # lijstteken kwijt
     ("Run `occ files:scan`", "Voer `occ bestanden:scan` uit", "ERROR"),           # commando vertaald
     ("Run `occ files:scan`", "Voer `occ files:scan` uit", "ok"),
+    # reStructuredText (gebruikershandleiding, 14 dec 2026)
+    ("See :doc:`Calls <call>` for details.", "Zie :doc:`Gesprekken <call>` voor details.", "ok"),
+    ("See :doc:`Calls <call>` for details.", "Zie :doc:`Gesprekken <gesprek>` voor details.", "ERROR"),
+    ("See :doc:`conversations`.", "Zie :doc:`gesprekken`.", "ERROR"),
+    ("Press :kbd:`Enter` to send.", "Druk op :kbd:`Enter` om te verzenden.", "ok"),
+    ("Click :guilabel:`Edit locally`.", "Klik op :guilabel:`Lokaal bewerken`.", "ok"),
+    ("Install `Deck <https://apps.nextcloud.com/apps/deck>`_ first.", "Installeer eerst `Deck <https://apps.nextcloud.com/apps/deck>`_.", "ok"),
+    ("Read the `admin docs <https://docs.nextcloud.com/a.html>`_.", "Lees de `beheerdocumentatie <https://docs.nextcloud.com/b.html>`_.", "ERROR"),
+    ("Read the `admin docs <https://x.org/a>`_.", "Lees de beheerdocumentatie <https://x.org/a>.", "ERROR"),
+    ("Run ``occ files:scan``.", "Voer ``occ files:scan`` uit.", "ok"),
+    ("Run ``occ files:scan``.", "Voer occ files:scan uit.", "ERROR"),
+    ("Type ``My first page``.", "Typ ``Mijn eerste pagina``.", "LET OP"),
+    ("`Admin manual`_", "`Beheerdershandleiding`_", "ok"),
+    ("**Push** notifications via ``x``", "**Push**meldingen via ``x``", "ERROR"),
+    ("**Push** notifications via ``x``", "Meldingen via **Push** en ``x``", "ok"),
+    ("Use ``occ`` here", "Gebruik ``occ``-opdrachten", "ok"),
+    (":kbd:`Left arrow` to go back", ":kbd:`Pijl-links` om terug te gaan", "ok"),
+    ("With a link https://example.com/s/abc, ``abc`` is the token.", "Bij de link https://example.com/s/abc is ``abc`` het token.", "ok"),
+    ("Open https://example.com/s/abc.", "Open https://example.com/s/abd.", "ERROR"),
+    (":kbd:`Space` to talk", ":kbd:`Spatiebalk` om te praten", "ok"),
+    (":kbd:`Ctrl+F` to search", ":kbd:`Ctrl+F` om te zoeken", "ok"),
+    (":kbd:`Ctrl+F` to search", ":kbd:`Ctrl+Z` om te zoeken", "ERROR"),
+    ("See :ref:`Scheduled <mail-scheduled>`.", "Zie :ref: `Gepland <mail-scheduled>`.", "ERROR"),
+    ("Version |version| is out.", "Versie |version| is uit.", "ok"),
+    ("Version |version| is out.", "Versie |versie| is uit.", "ERROR"),
     ("Loading" + NB + "…", "Laden…", "ERROR"),                                    # harde spatie kwijt
     ("Loading" + NB + "…", "Laden" + NB + "…", "ok"),
     ("Loading …", "Laden …", "ERROR"),                                            # gewone spatie
@@ -49,6 +77,8 @@ CASES = [
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
     ("Token expired. Reload.", "Token verlopen.  Herlaad.", "ERROR"),             # dubbele spatie tussen woorden
+    ("$START_HTML_TAG$Click$END_HTML_TAG$ here", "$START_HTML_TAG$Klik$END_HTML_TAG$ hier", "ok"),  # $NAAM$-placeholders (WebExtension)
+    ("*  **Note :** text", "*  **Let op:** tekst", "ok"),                       # dubbele spatie zoals in de bron (Markdown-lijst)
     ("Create breakout rooms", "Aparte vergaderruimtes maken", "LET OP"),          # breakout room → aparte ruimte
     ("Voice room", "Spraak room", "LET OP"),                                      # voice room → spraakruimte
     ("Voice room", "Spraakruimte", "ok"),
@@ -122,7 +152,126 @@ CASES = [
     ("Delete data load", "Data load verwijderen", "LET OP"),  # data load → gegevensimport
     ("Scheduled data load", "Geplande datalading", "LET OP"),
     ("Delete data load", "Gegevensimport verwijderen", "ok"),
+    ("Stored in the system keychain.", "Opgeslagen in de sleutelhanger van het systeem.", "LET OP"),  # keychain blijft
+    ("Reading from keychain failed", "Lezen uit de sleutelketen mislukt", "LET OP"),
+    ("Stored in the system keychain.", "Opgeslagen in de keychain van het systeem.", "ok"),
+    ("Set up in the macOS keychain.", "Ingesteld in de keychain van macOS.", "LET OP"),  # Apple: sleutelhanger
+    ("Set up in the macOS keychain.", "Ingesteld in de sleutelhanger van macOS.", "ok"),
+    ("Could not load contacts", "Kon contactpersonen niet laden", "LET OP"),  # lijn Kan … niet
+    ("Failed to rename the project", "Hernoemen van project is mislukt", "LET OP"),
+    ("Failed to rename the project", "Kan het project niet hernoemen", "ok"),
+    ("Unable to detect the language", "De taal kan niet worden herkend", "ok"),
+    ("An error occurred.", "Er trad een fout op.", "LET OP"),  # lijn fout opgetreden
+    ("An internal error occurred.", "Er is een interne fout opgetreden.", "ok"),
+    ("Submit", "Indienen", "LET OP"),
+    ("Submit", "Verzenden", "ok"),
+    ("Unified search", "Geünificeerd zoeken", "LET OP"),
+    ("Enable unified search for tickets", "Centraal zoeken naar tickets inschakelen", "ok"),
+    ("Add track", "GPS-spoor toevoegen", "LET OP"),  # track → track
+    ("Download track", "Spoor downloaden", "LET OP"),
+    ("Add track", "Track toevoegen", "ok"),
+    ("Help us find and fix problems", "Help ons problemen op te sporen", "ok"),
+    ("Routing is currently disabled.", "Routing is momenteel uitgeschakeld.", "LET OP"),  # routing → routeplanning
+    ("Set the API key to use Mapbox routing service.", "Stel een API-sleutel in om de Mapbox routeringsservice te gebruiken.", "LET OP"),
+    ("Add a routing service", "Voeg een route service toe", "LET OP"),
+    ("Routing is currently disabled.", "Routeplanning is momenteel uitgeschakeld.", "ok"),
+    ("Set up a routing engine", "Een routeplanner instellen", "ok"),
+    ("Error creating new poll group.", "Fout bij het maken van een nieuwe peilinggroep.", "LET OP"),  # tussen-s peilings-
+    ("Browse poll drafts", "Door peilingconcepten bladeren", "LET OP"),
+    ("Error creating new poll group.", "Fout bij het maken van een nieuwe peilingsgroep.", "ok"),
+    ("All polls", "Alle peilingen", "ok"),
+    ("Delete poll", "Peiling verwijderen", "ok"),
+    ("Shuffle playlist", "Afspeellijst shuffelen", "LET OP"),  # shuffle → shufflen
+    ("Shuffle playlist", "Afspeellijst in willekeurige volgorde afspelen", "LET OP"),
+    ("Shuffle playlist", "Afspeellijst shufflen", "ok"),
+    ("Random order", "Willekeurige volgorde", "ok"),
+    ("You need to sign this document", "Je moet dit document signeren", "LET OP"),  # sign → ondertekenen
+    ("Sign the document.", "Teken het document", "LET OP"),
+    ("Sign the document.", "Onderteken het document.", "ok"),
+    ("Draw your signature", "Teken je handtekening", "ok"),
+    ("No signers.", "Geen signeerders.", "LET OP"),  # signer → ondertekenaar
+    ("No signers.", "Geen ondertekenaars.", "ok"),
+    ("Signer", "Ondertekenaar", "ok"),
+    ("Envelope not found", "Map niet gevonden", "LET OP"),  # envelope → envelop
+    ("Envelope not found", "Envelop niet gevonden", "ok"),
+    ("Not allowed to manage this group policy", "Je mag deze groepsregel niet beheren", "LET OP"),  # policy → beleid
+    ("Not allowed to manage this group policy", "Je mag dit groepsbeleid niet beheren", "ok"),
+    ("Footer template", "Sjabloon voor de onderkant", "LET OP"),  # footer → voettekst
+    ("Footer template", "Voettekstsjabloon", "ok"),
+    ("No initials, click here to create a new one", "Geen initialen, klik hier om er een te maken", "LET OP"),  # initials (ondertekenen) → paraaf
+    ("No initials, click here to create a new one", "Geen paraaf, klik hier om er een te maken", "ok"),
+    ("Show initials in avatar", "Initialen in avatar tonen", "ok"),  # buiten ondertekenen blijft initialen
+    ("Document timestamps", "Document-timestamps", "LET OP"),  # timestamp → tijdstempel
+    ("Document timestamps", "Documenttijdstempels", "ok"),
+    ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-gilden: %s", "LET OP"),  # guild → server
+    ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-servers: %s", "ok"),
+    ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers aan te bieden.", "LET OP"),  # expose → beschikbaar maken
+    ("Connect a service to expose its models as providers.", "Koppel een dienst om de modellen ervan als providers beschikbaar te maken.", "ok"),
+    ("Metadata may be exposed to these providers.", "Metagegevens kunnen zichtbaar zijn voor deze providers.", "ok"),  # expose = zichtbaar, geen modellen
+    ("Learn more about AI providers", "Meer informatie over AI-aanbieders", "LET OP"),   # provider → provider
+    ("Learn more about AI providers", "Meer informatie over AI-providers", "ok"),
+    ("Leave house", "Huis verlaten", "LET OP"),                                     # Pantry: house → huishouden
+    ("Leave house", "Huishouden verlaten", "ok"),
+    ("All inventories", "Alle voorraden", "LET OP"),                                 # Pantry: inventory → voorraadlijst
+    ("All inventories", "Alle voorraadlijsten", "ok"),
+    ("Finish trip", "Tocht afronden", "LET OP"),                                     # Pantry: trip → (boodschappen)ronde
+    ("Finish trip", "Ronde afronden", "ok"),
+    ("Staple", "Vast item", "LET OP"),                                               # Pantry: staple → basisproduct
+    ("Staple", "Basisproduct", "ok"),
+    ("Move thread", "Verplaats draadje", "LET OP"),                                # thread → onderwerp (Forum)
+    ("Move thread", "Onderwerp verplaatsen", "ok"),
+    ("React to posts", "Reageren op posts", "LET OP"),                              # post (Forum) → bericht
+    ("React to posts", "Reageren op berichten", "ok"),
+    ("Write your reply …", "Schrijf je reactie\u00a0…", "LET OP"),                  # reply → antwoord
+    ("Write your reply …", "Schrijf je antwoord\u00a0…", "ok"),
+    ("Edit category header", "Categorieheader bewerken", "LET OP"),                 # header (Forum) → kop
+    ("Edit category header", "Categoriekop bewerken", "ok"),
+    ("Slug", "Slug", "LET OP"),                                                      # slug → URL-naam
+    ("Slug", "URL-naam", "ok"),
+    ("Access Token Type", "Type access token", "LET OP"),                         # OIDC: toegangstoken
+    ("Access Token Type", "Type toegangstoken", "ok"),
+    ("All transactions of this account will be deleted!", "Alle transacties van dit account worden verwijderd!", "LET OP"),  # Money: rekening
+    ("All transactions of this account will be deleted!", "Alle transacties van deze rekening worden verwijderd!", "ok"),
+    ("Closed merge request", "Gesloten samenvoegverzoek", "LET OP"),  # merge request blijft Engels
+    ("Closed merge request", "Gesloten merge request", "ok"),
+    ("GitHub repositories", "GitHub-repositories", "LET OP"),  # meervoud repository's
+    ("GitHub repositories", "GitHub-repository's", "ok"),
+    ("Scan NFC tag", "NFC-tag scannen", "ok"),                                        # NFC-tag blijft tag
+    ("Hold your phone near the check-in tag", "Houd je telefoon bij de incheck-tag", "ok"),
+    ("Add tag", "Tag toevoegen", "LET OP"),                                          # gewone tag → label
+    ("Obtain a token for the given audience", "Een token voor het opgegeven publiek verkrijgen", "LET OP"),  # audience → doelgroep
+    ("Obtain a token for the given audience", "Een token voor de opgegeven doelgroep verkrijgen", "ok"),
+    ("Finalize this document?", "Dit document finaliseren?", "LET OP"),  # Gestion: definitief maken
+    ("Finalize this document?", "Dit document definitief maken?", "ok"),
+    ("GST and QST", "Goederen- en dienstenbelasting en QST", "LET OP"),  # GST/QST blijven
+    ("GST and QST", "GST en QST", "ok"),
+    ("Add Redirection URI", "Omleiding URI toevoegen", "ok"),
+    ("Redirection URI", "Doorverwijzings-URI", "LET OP"),                            # OIDC: omleidings-URI
+    ("Enable Token Exchange according to RFC 8693", "Tokenuitwisseling volgens RFC 8693 inschakelen", "LET OP"),
+    ("Enable Token Exchange according to RFC 8693", "Token Exchange volgens RFC 8693 inschakelen", "ok"),
+    ('URL-friendly identifier (e.g., "{slug}")', 'URL-vriendelijke naam (bijv. "{slug}")', "ok"),
+    ("Sign up with any of the screenshot API providers.", "Meld je aan bij een van de aanbieders van API's voor schermafbeeldingen.", "ok"),  # bedrijven: aanbieder
+    ("Import file into Tables", "Bestand importeren in Tables", "LET OP"),  # Tables → Tabellen
+    ("Import file into Tables", "Bestand importeren in Tabellen", "ok"),
+    ("Create an application", "Een toepassing maken", "LET OP"),  # application (Tables) → app
+    ("Create an application", "Een app maken", "ok"),
+    ("Authenticated only", "Alleen na aanmelden", "LET OP"),  # sign in → inloggen
+    ("Authenticated only", "Alleen ingelogd", "ok"),
+    ("Single sign-on", "Eenmalige aanmelding", "ok"),
+    ("Background workers", "Achtergrondwerkers", "LET OP"),  # worker → achtergrondproces
+    ("Background workers", "Achtergrondprocessen", "ok"),
+    ("Device-reported location", "Locatie van het apparaat", "LET OP"),  # device-reported location
+    ("Device-reported location", "Door het apparaat doorgegeven locatie", "ok"),
+    ("Identification factors", "Identificatiefactoren", "LET OP"),  # identification factor → identificatiestap
+    ("Identification factors", "Identificatiestappen", "ok"),
+    ("Signers can still draw while drawing", "Ondertekenaars kunnen tijdens het tekenen nog steeds tekenen", "LET OP"),
+    ("Applies to the drawing pad. Signers can still use it while drawing.", "Geldt voor het tekenvlak. Ondertekenaars kunnen het tijdens het tekenen nog steeds gebruiken.", "ok"),
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
+    ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
+    ("Federated users", "Gefedereerde gebruikers", "ok"),
+    ("Federated Cloud ID", "Federated Cloud ID", "ok"),
+    ("Shortcuts can interfere with tools", "Sneltoetsen kunnen interfereren met tools", "LET OP"),  # interfere → botsen met
+    ("Shortcuts can interfere with tools", "Sneltoetsen kunnen botsen met hulpmiddelen", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
     ("Check password against the list of breached passwords", "Wachtwoord controleren met de lijst van gelekte wachtwoorden", "ok"),
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-registry", "LET OP"),  # registry → register
@@ -130,6 +279,8 @@ CASES = [
     ("Error adding Docker registry", "Fout bij het toevoegen van Docker-register", "ok"),
     ("Daemon registration form", "Registratieformulier voor daemon", "ok"),
     ("Schedule automatic data loads in the background", "Automatisch gegevens laden op de achtergrond plannen", "ok"),
+    ("New inquiry", "Nieuwe aanvraag", "LET OP"),  # inquiry → onderwerp (Agora)
+    ("Inquiry types", "Onderwerptypen", "ok"),
     ("Show the element creators on hover", "De makers van elementen weergeven bij zweven", "LET OP"),  # hover → aanwijzen met de muis
     ("Show the element creators on hover", "De makers van elementen weergeven bij aanwijzen met de muis", "ok"),
     ("A placeholder must not be part of a web address.", "Een tijdelijke aanduiding mag geen deel van een webadres zijn.", "LET OP"),  # placeholder blijft Engels
@@ -213,10 +364,23 @@ LENGTH = [  # (bron, voorstel, character_limit, verwacht)
     ("Save", "Opslaan", 10, "ok"),
     ("Save", "Wijzigingen opslaan", 10, "ERROR"),          # harde grens
     ("Open", "De geselecteerde map openen", None, "LET OP"),  # kort label veel langer
-    ("Could not create account", "Het account kon niet worden gemaakt", None, "ok"),
+    ("Could not create account", "Het account kan niet worden gemaakt", None, "ok"),
+]
+
+RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 2026
+    ("integration_matrix", "Room", "Kamer", "ok"),
+    ("integration_matrix", "Room", "Ruimte", "LET OP"),
+    ("calendar", "Room", "Kamer", "LET OP"),
+    ("files_confidential", "Classification label", "Classificatieregel", "ok"),
+    ("files_confidential", "Classification label", "Classificatielabel", "LET OP"),
 ]
 
 fail = 0
+for res, src, prop, want in RESOURCE:
+    got = check_row({"source": src, "proposed": prop, "id": f"o:nextcloud:p:nextcloud:r:{res}:s:x:l:nl"})
+    if not got.startswith(want):
+        fail += 1
+        print(f"FOUT (resource): {res} {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
 for src, prop, limit, want in LENGTH:
     got = check_row({"source": src, "proposed": prop, "character_limit": limit})
     if not got.startswith(want):
@@ -227,5 +391,23 @@ for src, prop, want in CASES + PLURAL:
     if not got.startswith(want):
         fail += 1
         print(f"FOUT: {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
+DOCS = [  # handleiding: `tekst` is de standaardrol van rst, geen code (14 dec 2026)
+    ("Using `Add or Remove Programs`.", "Via `Programma's toevoegen of verwijderen`.", "LET OP"),
+    ("Using `Add or Remove Programs`.", "Via Programma's toevoegen of verwijderen.", "ERROR"),
+    ("See `Admin manual`_ here", "Zie `Beheerdershandleiding`_ hier", "ok"),
+    ("For example::", "Bijvoorbeeld:", "ERROR"),
+    ("For example::", "Bijvoorbeeld::", "ok"),
+    ("Edit ``/etc/fstab``.", "Bewerk ``/etc/fstab```.", "ERROR"),
+]
+for src, prop, want in DOCS:
+    got = check_row({"source": src, "proposed": prop, "id": "o:nextcloud:p:nextcloud-user-documentation:r:x:s:x:l:nl"})
+    if not got.startswith(want):
+        fail += 1
+        print(f"FOUT (docs): {src!r} → {prop!r}\n   verwacht {want}, kreeg {got}")
+# buiten de handleiding blijft `x` code
+got = check_row({"source": "Run `occ` now", "proposed": "Voer `opdracht` nu uit"})
+if not got.startswith("ERROR"):
+    fail += 1
+    print(f"FOUT: `code` buiten de handleiding moet ERROR geven, kreeg {got}")
 print("alle tests geslaagd" if not fail else f"{fail} tests mislukt")
 sys.exit(1 if fail else 0)

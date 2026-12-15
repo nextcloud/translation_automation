@@ -139,6 +139,7 @@ def translations(resource_id, lang):
             "datetime_translated": a.get("datetime_translated"),
             "datetime_reviewed": a.get("datetime_reviewed"),
             "translator": ((t["relationships"].get("translator") or {}).get("data") or {}).get("id"),
+            "reviewer": ((t["relationships"].get("reviewer") or {}).get("data") or {}).get("id"),
             "origin": a.get("origin"),
         })
     return rows

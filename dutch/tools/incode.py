@@ -91,9 +91,13 @@ class Code:
         return cls(v)
 
     def where(self, source):
-        k = _key(source)
+        # Ook ge-escapete vormen zoeken: in gegenereerde JS staat "RIFF\/WAVe" en 'Couldn\'t' (lesson 14 dec 2026:
+        # twee mimetypenamen in core/js/mimetypelist.js werden ten onrechte als ongebruikt gezien).
+        def varianten(t):
+            return {t, t.replace("/", "\\/"), t.replace("'", "\\'"), t.replace('"', '\\"')}
         if len(source) < 30 and "\n" not in source:
             # korte strings: alleen als volledige string tussen aanhalingstekens (anders matcht 'installed' overal)
-            pats = ["'" + source + "'", '"' + source + '"']
+            pats = [q + v + q for v in varianten(source) for q in ("'", '"')]
             return [name for name, text in self.versions.items() if any(p in text for p in pats)]
-        return [name for name, text in self.versions.items() if k in text]
+        ks = varianten(_key(source))
+        return [name for name, text in self.versions.items() if any(k in text for k in ks)]
