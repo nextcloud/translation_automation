@@ -35,6 +35,7 @@ class Entry:
     target: str
     line: int
     context: str = ""
+    singular: bool = False  # Singularform eines Plural-Strings
 
 
 @dataclass(frozen=True)
@@ -82,7 +83,8 @@ def parse_po(text: str) -> list[Entry]:
                 if not key.startswith("msgstr") or not value:
                     continue
                 src = plural_source if key not in ("msgstr", "msgstr[0]") and plural_source else source
-                entries.append(Entry(src, value, start_line, ctx))
+                singular = bool(plural_source) and key == "msgstr[0]"
+                entries.append(Entry(src, value, start_line, ctx, singular))
         fields = {}
         current = None
 
@@ -131,7 +133,8 @@ def parse_l10n_json(text: str) -> list[Entry]:
         targets = target if isinstance(target, list) else [target]
         for index, value in enumerate(targets):
             if isinstance(value, str) and value:
-                entries.append(Entry(singular if index == 0 else plural_src, value, line))
+                is_singular = plural is not None and index == 0
+                entries.append(Entry(singular if index == 0 else plural_src, value, line, singular=is_singular))
     return entries
 
 
@@ -166,11 +169,12 @@ def detect_variant(path: str) -> str | None:
 # Platzhalter laut agent-guideline.md 1.4.1. Die Reihenfolge der Alternativen
 # zählt: %1$s ist ein printf-Platzhalter, nicht Qt-%1 plus "$s".
 _PH_PRINTF = r"%(?:\d+\$)?(?:(?:ll|l|LL|L)[dDuU]|[sdfun@])"  # %s %1$s %n %@ %1$@ %ld %LLD %4$LD
+_PH_PYTHON = r"%\(\w+\)(?:\.\d+)?[sdif]"  # %(name)s %(count)d %(size).1f
 _PH_QT = r"%L?[1-9](?![\d$])|%N"  # Qt: %1 … %9, %L1, %N
 _PH_BRACES = r"\{\{[A-Za-z0-9_.-]+\}\}|\{[A-Za-z0-9_.-]+\}"  # {{strength}} {user}
 _PLACEHOLDER = re.compile(
     r"%[A-Z][A-Z0-9_]*%"  # %USERID% %EMAIL%
-    rf"|{_PH_PRINTF}|{_PH_QT}|{_PH_BRACES}"
+    rf"|{_PH_PRINTF}|{_PH_PYTHON}|{_PH_QT}|{_PH_BRACES}"
     r"|\|[A-Za-z0-9_.-]+\|"  # |...|
     r"|&(?:[A-Za-z][A-Za-z0-9]*|#\d+|#[xX][0-9A-Fa-f]+);"  # &...; (HTML-Entitäten)
     r"|\n\n|\\n\\n"  # Absatz: echt (aus PO-Escapes) oder als Text "\n\n"
@@ -258,7 +262,7 @@ def _proper_noun_findings(src: str, tgt: str) -> Iterator[tuple[str, str, str]]:
 
 # Nur Platzhalter, die für Wörter oder Zahlen stehen. Entitäten wie &nbsp; und
 # %USERID% stehen oft direkt am Wort.
-_GLUED_PLACEHOLDER = re.compile(rf"({_PH_PRINTF}|{_PH_QT}|{_PH_BRACES})(?=[^\W\d_])")
+_GLUED_PLACEHOLDER = re.compile(rf"({_PH_PRINTF}|{_PH_PYTHON}|{_PH_QT}|{_PH_BRACES})(?=[^\W\d_])")
 
 _DOUBLED_WORD = re.compile(r"\b([^\W\d_]+)\s+\1\b")
 _DOUBLED_WORD_ALLOWED = {"der", "die", "das", "den", "dem", "des", "sie", "Sie"}
@@ -332,11 +336,15 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
 
     # Regel 1 (readme): Platzhalter 1:1 übernehmen.
     src_ph, tgt_ph = _placeholders(src), _placeholders(tgt)
-    # %n darf in der Singularform fehlen ("eine Datei" für "%n file").
-    if src_ph != tgt_ph and [p for p in src_ph if p != "%n"] != [p for p in tgt_ph if p != "%n"]:
+    # %n darf nur in der Singularform fehlen ("eine Datei" für "%n file").
+    if entry.singular and "%n" not in tgt_ph:
+        src_ph = [p for p in src_ph if p != "%n"]
+    if [p for p in src_ph if p != "%n"] != [p for p in tgt_ph if p != "%n"]:
         yield ERROR, "placeholder", f"Platzhalter weichen ab: Quelle {src_ph}, Übersetzung {tgt_ph}"
     elif "%n" in tgt_ph and "%n" not in src_ph:
         yield ERROR, "placeholder", "Platzhalter %n steht nicht in der Quelle"
+    elif "%n" in src_ph and "%n" not in tgt_ph:
+        yield ERROR, "placeholder", "Platzhalter %n fehlt, er darf nur in der Singularform fehlen"
 
     glued_src = set(_GLUED_PLACEHOLDER.findall(src))
     glued = [
