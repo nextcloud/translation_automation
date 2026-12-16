@@ -551,6 +551,19 @@ def check_row(row):
     if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
             and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
         warns.append("permanently delete → definitief verwijderen")
+    # 16-12-2026: activiteitszinnen volgen de tijd van de bron (have/has → voltooid; verleden tijd → verleden tijd)
+    if not isinstance(row["source"], dict):
+        subj = r"(?:You|\{[\w-]+\}|%\d?\$?s)"
+        nl_subj = r"^(?:Je|\{[\w-]+\}|%\d?\$?s)\s+(\w+)"
+        m_nl = re.match(nl_subj, prop_all)
+        if m_nl and re.match(subj + r" (?:have|has) (?:\w+ed|shared|made|sent|set|left|written|done)\b", src_all) \
+                and not re.match(subj + r" (?:have|has) (?:need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
+            if m_nl.group(1) not in ("hebt", "heeft", "bent", "is"):
+                warns.append("activiteitszin: bron in voltooide tijd (have/has) → Je hebt … / … heeft …")
+        elif m_nl and re.match(subj + r" (?:\w+ed|shared|made|sent|set|left|wrote|did|took|gave)\b", src_all) \
+                and not re.match(subj + r" (?:used|needed|wanted|need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
+            if m_nl.group(1) in ("hebt", "heeft"):
+                warns.append("activiteitszin: bron in verleden tijd → verleden tijd (Je maakte …, … deelde …)")
     # 16-12-2026: team agent → teamagent (aaneen)
     if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
         warns.append("team agent → teamagent")

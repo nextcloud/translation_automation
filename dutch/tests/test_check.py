@@ -139,7 +139,8 @@ CASES = [
     ("Governance", "Governance", "LET OP"),                                    # governance → gegevensbeheer
     ("Governance", "Gegevensbeheer", "ok"),
     ("You demoted {user} from moderator", "Je hebt {user} gedegradeerd als moderator", "LET OP"),  # demote → moderatorrol afnemen
-    ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "ok"),
+    ("You demoted {user} from moderator", "Je ontnam {user} de moderatorrol", "ok"),
+    ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "LET OP"),  # tijd: bron is verleden tijd (16-12-2026)
     ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
     ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
@@ -168,6 +169,15 @@ CASES = [
     ("Submit", "Bestand maken", "ok"),
     ("Submit", "Hernoemen", "ok"),
     ("Edit team agent", "Teamagent bewerken", "ok"),
+    ("You have deleted the board {board}", "Je hebt het bord {board} verwijderd", "ok"),
+    ("You have deleted the board {board}", "Je verwijderde het bord {board}", "LET OP"),
+    ("{user} has shared {file} with you", "{user} heeft {file} met je gedeeld", "ok"),
+    ("You created {file}", "Je maakte {file}", "ok"),
+    ("You created {file}", "Je hebt {file} gemaakt", "LET OP"),
+    ("You need perl only if it fails", "Je hebt perl alleen nodig als het mislukt", "ok"),
+    ("{actor} invited you to {call}", "{actor} heeft je uitgenodigd voor {call}", "LET OP"),
+    ("{user} shared {file} with you", "{user} deelde {file} met je", "ok"),
+    ("You have used your space quota", "Je hebt je opslagquotum opgebruikt", "ok"),
     ("Edit team agent", "Team-agent bewerken", "LET OP"),
     ("they/them", "zij/hun", "LET OP"),
     ("they/them", "hen/hun", "ok"),
