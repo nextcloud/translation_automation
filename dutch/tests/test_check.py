@@ -167,6 +167,8 @@ CASES = [
     ("Submit", "Verzenden", "ok"),
     ("Submit", "Bestand maken", "ok"),
     ("Submit", "Hernoemen", "ok"),
+    ("Edit team agent", "Teamagent bewerken", "ok"),
+    ("Edit team agent", "Team-agent bewerken", "LET OP"),
     ("they/them", "zij/hun", "LET OP"),
     ("they/them", "hen/hun", "ok"),
     ("Failed to generate a unique token", "Kan geen uniek token genereren", "ok"),
@@ -381,6 +383,8 @@ RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 20
     ("integration_matrix", "Room", "Kamer", "ok"),
     ("integration_matrix", "Room", "Ruimte", "LET OP"),
     ("calendar", "Room", "Kamer", "LET OP"),
+    ("forms", "Submit", "Insturen", "ok"),
+    ("files", "Submit", "Insturen", "LET OP"),
     ("files_confidential", "Classification label", "Classificatieregel", "ok"),
     ("files_confidential", "Classification label", "Classificatielabel", "LET OP"),
 ]

@@ -544,11 +544,16 @@ def check_row(row):
             and not re.search(r"fout opgetreden", prop_all, re.I):
         warns.append("lijn: An error occurred → Er is een fout opgetreden")
     # Uitzondering (15-12-2026): knop die iets anders doet (Bestanden: sjabloonvelden → "Bestand maken")
-    if src_all.strip() == "Submit" and prop_all.strip() not in ("Verzenden", "Bestand maken", "Hernoemen"):
+    # Uitzondering (16-12-2026): Forms houdt "Insturen" (inzending)
+    submit_ok = ("Verzenden", "Bestand maken", "Hernoemen") + (("Insturen",) if ":r:forms:" in res else ())
+    if src_all.strip() == "Submit" and prop_all.strip() not in submit_ok:
         warns.append("Submit → Verzenden")
     if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
             and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
         warns.append("permanently delete → definitief verwijderen")
+    # 16-12-2026: team agent → teamagent (aaneen)
+    if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
+        warns.append("team agent → teamagent")
     if src_all.strip() == "they/them" and prop_all.strip() != "hen/hun":
         warns.append("they/them → hen/hun")
     if re.search(r"unified search", src_all, re.I) and not re.search(r"centraal zoeken", prop_all, re.I):
