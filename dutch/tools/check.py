@@ -574,7 +574,7 @@ def check_row(row):
         return re.search(rx, prop_all, re.I)
     if _bron(r"\bsen(d|ds|t|ding)\b") and _nl(r"\bverstu(ur|ren)\w*|\bverstuurd"):
         warns.append("send → verzenden (niet versturen)")
-    if _bron(r"\breset") and _nl(r"\bresett?\w*|\bwachtwoordreset|\bherstel\w*|\bhersteld") and not _bron(r"\brestor"):
+    if _bron(r"\breset") and _nl(r"(?<!\{)\bresett?\w*|\bwachtwoordreset|\bherstel\w*|\bhersteld") and not _bron(r"\brestor"):
         warns.append("reset → opnieuw instellen (niet resetten/herstellen)")
     if _nl(r"\bherla(den|ad|adt)\b|\bherlaa?d|\bgeherlaad"):
         warns.append("reload → opnieuw laden, refresh → vernieuwen (niet herladen)")
@@ -586,9 +586,9 @@ def check_row(row):
         warns.append("select → selecteren (choose/pick → kiezen)")
     if _bron(r"\b(choos|chose|pick)") and not _bron(r"\bselect") and _nl(r"\bselecte"):
         warns.append("choose/pick → kiezen (select → selecteren)")
-    if _bron(r"\bconfigur") and not _bron(r"\bset(ting)?[ -]?up\b") and _nl(r"\b(in(ge)?stel\w*|stel\w* (\w+ )?in)\b"):
+    if _bron(r"\b(pre-?)?configur(e|es|ed|ing)\b") and not _bron(r"\bset(ting)?[ -]?up\b") and _nl(r"\b(instel(len|t|de|den)?|ingesteld\w*|stel(t|de|den)? (\w+ )?in)\b(?! staat)"):
         warns.append("configure → configureren (set up → instellen)")
-    if _bron(r"\bset(ting)?[ -]?up\b") and not _bron(r"\bconfigur") and _nl(r"\bconfigur"):
+    if _bron(r"\bset(ting)?[ -]?up\b") and not _bron(r"\bconfigur(e|es|ed|ing)\b") and _nl(r"\bconfigur(eer|eren|eert|eerde|eerden|ering)\b|\bgeconfigureerd"):
         warns.append("set up → instellen, setup (zn.) → configuratie")
     if _bron(r"(^|[.:!?]\s+)View\b|\bto view\b") and _nl(r"\bweer(ge)?geven\b|\bweergegeven\b"):
         warns.append("view (ww.) → bekijken (show → weergeven)")
