@@ -179,6 +179,11 @@ CASES = [
     ("{user} shared {file} with you", "{user} deelde {file} met je", "ok"),
     ("You have used your space quota", "Je hebt je opslagquotum opgebruikt", "ok"),
     ("Edit team agent", "Team-agent bewerken", "LET OP"),
+    ("Show hidden files", "Verborgen bestanden weergeven", "ok"),
+    ("Show hidden files", "Verborgen bestanden tonen", "LET OP"),
+    ("Images are shown in this folder view", "Afbeeldingen worden in deze mapweergave getoond", "LET OP"),
+    ("Images are shown in this folder view", "Afbeeldingen worden in deze mapweergave weergegeven", "ok"),
+    ("Change the tone of the text", "De toon van de tekst wijzigen", "ok"),
     ("they/them", "zij/hun", "LET OP"),
     ("they/them", "hen/hun", "ok"),
     ("Failed to generate a unique token", "Kan geen uniek token genereren", "ok"),
@@ -222,7 +227,7 @@ CASES = [
     ("Footer template", "Voettekstsjabloon", "ok"),
     ("No initials, click here to create a new one", "Geen initialen, klik hier om er een te maken", "LET OP"),  # initials (ondertekenen) → paraaf
     ("No initials, click here to create a new one", "Geen paraaf, klik hier om er een te maken", "ok"),
-    ("Show initials in avatar", "Initialen in avatar tonen", "ok"),  # buiten ondertekenen blijft initialen
+    ("Show initials in avatar", "Initialen in avatar weergeven", "ok"),  # buiten ondertekenen blijft initialen
     ("Document timestamps", "Document-timestamps", "LET OP"),  # timestamp → tijdstempel
     ("Document timestamps", "Documenttijdstempels", "ok"),
     ("Login is available only to members of the following Discord guilds: %s", "Inloggen is alleen beschikbaar voor leden van de volgende Discord-gilden: %s", "LET OP"),  # guild → server

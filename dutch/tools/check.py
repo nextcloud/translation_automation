@@ -564,6 +564,9 @@ def check_row(row):
                 and not re.match(subj + r" (?:used|needed|wanted|need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
             if m_nl.group(1) in ("hebt", "heeft"):
                 warns.append("activiteitszin: bron in verleden tijd → verleden tijd (Je maakte …, … deelde …)")
+    # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
+    if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
+        warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
     # 16-12-2026: team agent → teamagent (aaneen)
     if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
         warns.append("team agent → teamagent")
