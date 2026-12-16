@@ -567,6 +567,33 @@ def check_row(row):
     # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
     if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
         warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
+    # 16-12-2026: werkwoordlijnen (besluit vertaler): send, reset, refresh/reload, select/choose, configure/set up, view, discard
+    def _bron(rx):
+        return re.search(rx, src_all, re.I)
+    def _nl(rx):
+        return re.search(rx, prop_all, re.I)
+    if _bron(r"\bsen(d|ds|t|ding)\b") and _nl(r"\bverstu(ur|ren)\w*|\bverstuurd"):
+        warns.append("send → verzenden (niet versturen)")
+    if _bron(r"\breset") and _nl(r"\bresett?\w*|\bwachtwoordreset|\bherstel\w*|\bhersteld") and not _bron(r"\brestor"):
+        warns.append("reset → opnieuw instellen (niet resetten/herstellen)")
+    if _nl(r"\bherla(den|ad|adt)\b|\bherlaa?d|\bgeherlaad"):
+        warns.append("reload → opnieuw laden, refresh → vernieuwen (niet herladen)")
+    elif _bron(r"\brefresh") and not _bron(r"\breload") and _nl(r"\bopnieuw (ge)?la(den|dt|ad)\b"):
+        warns.append("refresh → vernieuwen")
+    elif _bron(r"\breload") and not _bron(r"\brefresh") and _nl(r"\bvernieuw"):
+        warns.append("reload → opnieuw laden")
+    if _bron(r"\bselect(s|ed|ing)?\b") and not _bron(r"\b(choos|chose|pick)") and _nl(r"\b(kies|kiezen|gekozen|koos|kozen)\b"):
+        warns.append("select → selecteren (choose/pick → kiezen)")
+    if _bron(r"\b(choos|chose|pick)") and not _bron(r"\bselect") and _nl(r"\bselecte"):
+        warns.append("choose/pick → kiezen (select → selecteren)")
+    if _bron(r"\bconfigur") and not _bron(r"\bset(ting)?[ -]?up\b") and _nl(r"\b(in(ge)?stel\w*|stel\w* (\w+ )?in)\b"):
+        warns.append("configure → configureren (set up → instellen)")
+    if _bron(r"\bset(ting)?[ -]?up\b") and not _bron(r"\bconfigur") and _nl(r"\bconfigur"):
+        warns.append("set up → instellen, setup (zn.) → configuratie")
+    if _bron(r"(^|[.:!?]\s+)View\b|\bto view\b") and _nl(r"\bweer(ge)?geven\b|\bweergegeven\b"):
+        warns.append("view (ww.) → bekijken (show → weergeven)")
+    if _bron(r"\bdiscard") and _nl(r"\bweg(ge)?go?oi|\bverwerp|\bverworpen"):
+        warns.append("discard → negeren")
     # 16-12-2026: team agent → teamagent (aaneen)
     if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
         warns.append("team agent → teamagent")
