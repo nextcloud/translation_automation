@@ -574,8 +574,14 @@ def check_row(row):
         return re.search(rx, prop_all, re.I)
     if _bron(r"\bsen(d|ds|t|ding)\b") and _nl(r"\bverstu(ur|ren)\w*|\bverstuurd"):
         warns.append("send → verzenden (niet versturen)")
-    if _bron(r"\breset") and _nl(r"(?<!\{)\bresett?\w*|\bwachtwoordreset|\bherstel\w*|\bhersteld") and not _bron(r"\brestor"):
-        warns.append("reset → opnieuw instellen (niet resetten/herstellen)")
+    if _bron(r"\breset") and _nl(r"(?<!\{)\bresett?\w*|\bgereset|\w*reset\b|herstel\w*|\bhersteld") and not _bron(r"\brestor"):
+        warns.append("reset → opnieuw instellen, terugzetten of wissen (niet resetten/herstellen)")
+    # 17-12-2026: reset in drie betekenissen; opnieuw instellen alleen als je het daarna echt opnieuw instelt
+    if _nl(r"opnieuw (in te stellen|instel\w*|ingesteld)|stel\w* .*opnieuw in"):
+        if _bron(r"\breset\w* (\w+ ){0,3}to (the )?(default|original|server|initial)|\breset\w* (\w+ )?(zoom|order|colou?r|size|dimensions|log level)\b|\breset to\b"):
+            warns.append("reset naar standaard/oorspronkelijke stand → terugzetten")
+        elif _bron(r"\breset\w* (\w+ ){0,2}(filters?|search|votes?|faces|tags|check-in|signatories|cache)\b"):
+            warns.append("reset die iets weghaalt → wissen")
     if _nl(r"\bherla(den|ad|adt)\b|\bherlaa?d|\bgeherlaad"):
         warns.append("reload → opnieuw laden, refresh → vernieuwen (niet herladen)")
     elif _bron(r"\brefresh") and not _bron(r"\breload") and _nl(r"\bopnieuw (ge)?la(den|dt|ad)\b"):
