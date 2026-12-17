@@ -166,6 +166,21 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("TrayAccountPopup", "TrayAccountPopup"))
         self.assertNotIn("term", codes("error_popup", "error_popup"))
 
+    def test_canvas_term(self):
+        self.assertIn("term", codes("Upload canvas", "Leinwand hochladen"))
+        self.assertIn("term", codes("Canvases", "Leinwände"))
+        self.assertIn("term", codes("Organization canvas deleted.", "Organisations-Leinwand gelöscht."))
+        self.assertIn("term", codes("Find text on canvas", "Text auf Fläche finden"))
+        self.assertIn("term", codes("Canvases", "Zeichenflächen"))
+        self.assertIn("term", codes("Select an item on canvas", "Ein Element auf Canvas auswählen"))
+        self.assertNotIn("term", codes("Upload canvas", "Zeichenbereich hochladen"))
+        self.assertNotIn("term", codes("Canvases", "Zeichenbereiche"))
+        self.assertNotIn("term", codes("Organization canvas deleted.", "Organisations-Zeichenbereich gelöscht."))
+        self.assertNotIn("term", codes("Canvas button", "Schaltfläche für den Zeichenbereich"))
+        # Ohne "canvas" in der Quelle bleiben die Wörter erlaubt.
+        self.assertNotIn("term", codes("Area", "Fläche"))
+        self.assertNotIn("term", codes("Projection screen", "Leinwand"))
+
     def test_guest_user_term(self):
         self.assertIn("term", codes("external guest users", "externe Gastnutzer"))
         self.assertIn("term", codes("for guest users", "für Gastnutzern"))
