@@ -593,7 +593,11 @@ def check_row(row):
     if _bron(r"(^|[.:!?]\s+)View\b|\bto view\b") and _nl(r"\bweer(ge)?geven\b|\bweergegeven\b"):
         warns.append("view (ww.) → bekijken (show → weergeven)")
     if _bron(r"\bdiscard") and _nl(r"\bweg(ge)?go?oi|\bverwerp|\bverworpen"):
-        warns.append("discard → negeren")
+        warns.append("discard → negeren (wijzigingen), verwijderen (een object)")
+    # 17-12-2026: discard bij een object (concept, bericht, antwoord, onderwerp, bestand) → verwijderen, niet negeren
+    if _bron(r"\bdiscard(ed|s|ing)?\b(?! (all |the |your |any |unsaved |local |current |my )*(changes|edits))") \
+            and not _bron(r"\bchanges?\b|\bedits\b") and not re.fullmatch(r"\W*discard\W*", src_all, re.I) and _nl(r"\bnege(er|ren|ert|erde|erden)\b|\bgenegeerd"):
+        warns.append("discard bij een object → verwijderen (negeren alleen voor wijzigingen)")
     # 16-12-2026: team agent → teamagent (aaneen)
     if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
         warns.append("team agent → teamagent")
