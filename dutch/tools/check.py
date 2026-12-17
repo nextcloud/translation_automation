@@ -600,6 +600,12 @@ def check_row(row):
         warns.append("view (ww.) → bekijken (show → weergeven)")
     if _bron(r"\bdiscard") and _nl(r"\bweg(ge)?go?oi|\bverwerp|\bverworpen"):
         warns.append("discard → negeren (wijzigingen), verwijderen (een object)")
+    # 17-12-2026: landscape/portrait als oriëntatie (bijsnijformaat, afdrukstand) → liggend/staand (Microsoft, Apple, Google);
+    # als onderwerp van een foto (Recognize-labels) blijft het landschap/portret
+    if ":r:recognize:" not in res and (re.fullmatch(r"\W*(landscape|portrait)\W*", src_all, re.I)
+                                       or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
+            and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
+        warns.append("landscape/portrait (oriëntatie) → liggend/staand")
     # 17-12-2026: discard bij een object (concept, bericht, antwoord, onderwerp, bestand) → verwijderen, niet negeren
     if _bron(r"\bdiscard(ed|s|ing)?\b(?! (all |the |your |any |unsaved |local |current |my )*(changes|edits))") \
             and not _bron(r"\bchanges?\b|\bedits\b") and not re.fullmatch(r"\W*discard\W*", src_all, re.I) and _nl(r"\bnege(er|ren|ert|erde|erden)\b|\bgenegeerd"):
