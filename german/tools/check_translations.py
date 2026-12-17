@@ -401,6 +401,13 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     ):
         yield ERROR, "term", "\"Group folder\" ist \"Gruppenordner\", nicht \"Team-Ordner\""
 
+    # Nur mit "canvas" in der Quelle: "Fläche" ist sonst ein normales Wort. Die Wortgrenze
+    # schließt "Oberfläche" und "Schaltfläche" aus.
+    if re.search(r"(?i)\bcanvas(?:es)?\b", src) and re.search(
+        r"(?i)leinw[aä]nd|\b(?:zeichen)?fläche|\bcanvas(?:es)?\b", tgt
+    ):
+        yield ERROR, "term", "\"Canvas\" ist \"Zeichenbereich\", nicht \"Leinwand\", \"Fläche\" oder \"Zeichenfläche\""
+
     if re.search(r"(?i)\baccess[\s-]?tokens?\b", src) and re.search(r"(?i)zugriffsschlüssel", tgt):
         yield ERROR, "term", "\"Access token\" ist \"Zugriffstoken\", nicht \"Zugriffsschlüssel\""
 
