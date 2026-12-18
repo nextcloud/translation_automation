@@ -606,6 +606,9 @@ def check_row(row):
                                        or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
             and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
         warns.append("landscape/portrait (oriëntatie) → liggend/staand")
+    # 18-12-2026: What's new → Wat is er nieuw (Microsoft); niet het letterlijke "Wat is nieuw"
+    if _bron(r"\bwhat['’]s new\b") and _nl(r"\bwat is nieuw\b"):
+        warns.append("What's new → Wat is er nieuw")
     # 17-12-2026: discard bij een object (concept, bericht, antwoord, onderwerp, bestand) → verwijderen, niet negeren
     if _bron(r"\bdiscard(ed|s|ing)?\b(?! (all |the |your |any |unsaved |local |current |my )*(changes|edits))") \
             and not _bron(r"\bchanges?\b|\bedits\b") and not re.fullmatch(r"\W*discard\W*", src_all, re.I) and _nl(r"\bnege(er|ren|ert|erde|erden)\b|\bgenegeerd"):
