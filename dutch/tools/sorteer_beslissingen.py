@@ -1,9 +1,9 @@
-"""Sorteert de rijen van elk domein in beslissingen.md op beslisdatum (oudste eerst).
+"""Sorteert de rijen van elk domein in beslissingen.md alfabetisch op de Engelse term (vertaler, 18 dec 2026).
 
     python tools/sorteer_beslissingen.py            sorteert en schrijft beslissingen.md
     python tools/sorteer_beslissingen.py --controle  meldt alleen rijen die uit volgorde staan (exitcode 1)
 
-Sorteersleutel: de eerste datum (dd-mm-jjjj) in de laatste kolom; "aangevuld …" telt niet mee. Gelijke datums
+Sorteersleutel: de eerste kolom (Engels), zonder hoofdletters, *, aanhalingstekens en haakjes. Gelijke termen
 houden hun volgorde (stabiel). Alleen tabellen onder een ###-kop (de domeinen) worden gesorteerd.
 """
 import pathlib
@@ -11,14 +11,11 @@ import re
 import sys
 
 PAD = pathlib.Path(__file__).resolve().parents[1] / "beslissingen.md"
-DATUM = re.compile(r"(\d\d)-(\d\d)-(\d{4})")
 
 
 def sleutel(regel):
-    m = DATUM.search(regel.rstrip().rstrip("|").rsplit("|", 1)[-1])
-    if not m:
-        raise SystemExit(f"Geen datum in de laatste kolom: {regel[:80]}")
-    return (m[3], m[2], m[1])
+    term = regel.split("|")[1]
+    return re.sub(r"[*\"'“”‘’()…]", "", term).strip().casefold()
 
 
 def rijblokken(regels):
@@ -53,13 +50,13 @@ def main(args):
             fout += n
             regels[a:b] = gesorteerd
     if "--controle" in args:
-        print("ok: alle domeinen op datum" if not fout else f"{fout} rijen uit volgorde")
+        print("ok: alle domeinen alfabetisch" if not fout else f"{fout} rijen uit volgorde")
         return 1 if fout else 0
     if fout:
         PAD.write_text("\n".join(regels), encoding="utf-8", newline="\n")
         print("beslissingen.md gesorteerd")
     else:
-        print("ok: alle domeinen op datum")
+        print("ok: alle domeinen alfabetisch")
     return 0
 
 

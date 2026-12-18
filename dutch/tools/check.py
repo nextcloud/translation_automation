@@ -551,19 +551,17 @@ def check_row(row):
     if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
             and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
         warns.append("permanently delete → definitief verwijderen")
-    # 16-12-2026: activiteitszinnen volgen de tijd van de bron (have/has → voltooid; verleden tijd → verleden tijd)
+    # 18-12-2026 (herzien, besluit vertaler): activiteitszinnen altijd in de voltooide tijd, ongeacht de tijd in de bron
+    # (You created {file} → Je hebt {file} gemaakt). Waarschuwt als de Nederlandse zin met een verleden-tijdsvorm begint.
     if not isinstance(row["source"], dict):
         subj = r"(?:You|\{[\w-]+\}|%\d?\$?s)"
-        nl_subj = r"^(?:Je|\{[\w-]+\}|%\d?\$?s)\s+(\w+)"
-        m_nl = re.match(nl_subj, prop_all)
-        if m_nl and re.match(subj + r" (?:have|has) (?:\w+ed|shared|made|sent|set|left|written|done)\b", src_all) \
-                and not re.match(subj + r" (?:have|has) (?:need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
-            if m_nl.group(1) not in ("hebt", "heeft", "bent", "is"):
-                warns.append("activiteitszin: bron in voltooide tijd (have/has) → Je hebt … / … heeft …")
-        elif m_nl and re.match(subj + r" (?:\w+ed|shared|made|sent|set|left|wrote|did|took|gave)\b", src_all) \
-                and not re.match(subj + r" (?:used|needed|wanted|need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
-            if m_nl.group(1) in ("hebt", "heeft"):
-                warns.append("activiteitszin: bron in verleden tijd → verleden tijd (Je maakte …, … deelde …)")
+        m_nl = re.match(r"^(?:Je|Jij|\{[\w-]+\}|%\d?\$?s)\s+(\w+)", prop_all)
+        sterk = {"nam", "ontnam", "wees", "verliet", "verzond", "trok", "ontving", "stond", "vroeg", "gaf", "deed", "kreeg",
+                 "sloot", "begon", "werd", "liet", "stak", "hief", "droeg", "sloeg", "bracht", "onderbrak", "overschreed",
+                 "verliep", "ging", "kwam", "schreef", "zond", "koos", "vond"}
+        if m_nl and re.match(subj + r" (?:(?:have|has) )?(?:\w+ed|shared|made|sent|set|left|wrote|written|did|done|took|gave)\b", src_all) \
+                and (m_nl.group(1) in sterk or re.fullmatch(r"\w{2,}(?:de|te)n?", m_nl.group(1))):
+            warns.append("activiteitszin: voltooide tijd (Je hebt … gemaakt, … heeft … gedeeld), niet de verleden tijd")
     # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
     if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
         warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
