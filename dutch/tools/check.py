@@ -606,6 +606,9 @@ def check_row(row):
                                        or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
             and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
         warns.append("landscape/portrait (oriëntatie) → liggend/staand")
+    # 18-12-2026: landnamen volgens de Taalunie (namen.taalunie.org/landen); bekende afwijkende vormen
+    if _nl(r"\b(Filippijnen|Tunisië|Mauretanië|Guinea-Bissau|Micronesia|Saint Barthélemy)\b") or (_bron(r"^Guinea$") and _nl(r"^Guinea$")):
+        warns.append("landnaam: volg de Taalunie (namen.taalunie.org/landen)")
     # 18-12-2026: office suite → officepakket; niet kantoorpakket of office-suite
     if _bron(r"\boffice[ -]suites?\b") and _nl(r"kantoorpakket|office-?suite"):
         warns.append("office suite → officepakket")
