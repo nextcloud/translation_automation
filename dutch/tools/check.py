@@ -538,13 +538,83 @@ def check_row(row):
             warns.append("keychain blijft keychain (alleen Apple: sleutelhanger)")
     # Lijnen voor meldingen (vertaler, 14 dec 2026)
     if re.match(r"\s*(Could not|Couldn't|Unable to|Failed to|Cannot|Can't)\b", src_all) \
-            and not re.search(r"\bkan\b[^.!?]*\bniet\b", prop_all, re.I):
+            and not re.search(r"\b(kan|kunnen)\b[^.!?]*\b(niet|geen)\b", prop_all, re.I):
         warns.append("lijn: Could not / Unable to / Failed to → Kan … niet")
     if re.search(r"\bAn? (internal )?error (has )?occurred", src_all, re.I) \
             and not re.search(r"fout opgetreden", prop_all, re.I):
         warns.append("lijn: An error occurred → Er is een fout opgetreden")
-    if src_all.strip() == "Submit" and prop_all.strip() != "Verzenden":
+    # Uitzondering (15-12-2026): knop die iets anders doet (Bestanden: sjabloonvelden → "Bestand maken")
+    # Uitzondering (16-12-2026): Forms houdt "Insturen" (inzending)
+    submit_ok = ("Verzenden", "Bestand maken", "Hernoemen") + (("Insturen",) if ":r:forms:" in res else ())
+    if src_all.strip() == "Submit" and prop_all.strip() not in submit_ok:
         warns.append("Submit → Verzenden")
+    if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
+            and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
+        warns.append("permanently delete → definitief verwijderen")
+    # 16-12-2026: activiteitszinnen volgen de tijd van de bron (have/has → voltooid; verleden tijd → verleden tijd)
+    if not isinstance(row["source"], dict):
+        subj = r"(?:You|\{[\w-]+\}|%\d?\$?s)"
+        nl_subj = r"^(?:Je|\{[\w-]+\}|%\d?\$?s)\s+(\w+)"
+        m_nl = re.match(nl_subj, prop_all)
+        if m_nl and re.match(subj + r" (?:have|has) (?:\w+ed|shared|made|sent|set|left|written|done)\b", src_all) \
+                and not re.match(subj + r" (?:have|has) (?:need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
+            if m_nl.group(1) not in ("hebt", "heeft", "bent", "is"):
+                warns.append("activiteitszin: bron in voltooide tijd (have/has) → Je hebt … / … heeft …")
+        elif m_nl and re.match(subj + r" (?:\w+ed|shared|made|sent|set|left|wrote|did|took|gave)\b", src_all) \
+                and not re.match(subj + r" (?:used|needed|wanted|need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
+            if m_nl.group(1) in ("hebt", "heeft"):
+                warns.append("activiteitszin: bron in verleden tijd → verleden tijd (Je maakte …, … deelde …)")
+    # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
+    if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
+        warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
+    # 16-12-2026: werkwoordlijnen (besluit vertaler): send, reset, refresh/reload, select/choose, configure/set up, view, discard
+    def _bron(rx):
+        return re.search(rx, src_all, re.I)
+    def _nl(rx):
+        return re.search(rx, prop_all, re.I)
+    if _bron(r"\bsen(d|ds|t|ding)\b") and _nl(r"\bverstu(ur|ren)\w*|\bverstuurd"):
+        warns.append("send → verzenden (niet versturen)")
+    if _bron(r"\breset") and _nl(r"(?<!\{)\bresett?\w*|\bgereset|\w*reset\b|herstel\w*|\bhersteld") and not _bron(r"\brestor"):
+        warns.append("reset → opnieuw instellen, terugzetten of wissen (niet resetten/herstellen)")
+    # 17-12-2026: reset in drie betekenissen; opnieuw instellen alleen als je het daarna echt opnieuw instelt
+    if _nl(r"opnieuw (in te stellen|instel\w*|ingesteld)|stel\w* .*opnieuw in"):
+        if _bron(r"\breset\w* (\w+ ){0,3}to (the )?(default|original|server|initial)|\breset\w* (\w+ )?(zoom|order|colou?r|size|dimensions|log level)\b|\breset to\b"):
+            warns.append("reset naar standaard/oorspronkelijke stand → terugzetten")
+        elif _bron(r"\breset\w* (\w+ ){0,2}(filters?|search|votes?|faces|tags|check-in|signatories|cache)\b"):
+            warns.append("reset die iets weghaalt → wissen")
+    if _nl(r"\bherla(den|ad|adt)\b|\bherlaa?d|\bgeherlaad"):
+        warns.append("reload → opnieuw laden, refresh → vernieuwen (niet herladen)")
+    elif _bron(r"\brefresh") and not _bron(r"\breload") and _nl(r"\bopnieuw (ge)?la(den|dt|ad)\b"):
+        warns.append("refresh → vernieuwen")
+    elif _bron(r"\breload") and not _bron(r"\brefresh") and _nl(r"\bvernieuw"):
+        warns.append("reload → opnieuw laden")
+    if _bron(r"\bselect(s|ed|ing)?\b") and not _bron(r"\b(choos|chose|pick)") and _nl(r"\b(kies|kiezen|gekozen|koos|kozen)\b"):
+        warns.append("select → selecteren (choose/pick → kiezen)")
+    if _bron(r"\b(choos|chose|pick)") and not _bron(r"\bselect") and _nl(r"\bselecte"):
+        warns.append("choose/pick → kiezen (select → selecteren)")
+    if _bron(r"\b(pre-?)?configur(e|es|ed|ing)\b") and not _bron(r"\bset(ting)?[ -]?up\b") and _nl(r"\b(instel(len|t|de|den)?|ingesteld\w*|stel(t|de|den)? (\w+ )?in)\b(?! staat)"):
+        warns.append("configure → configureren (set up → instellen)")
+    if _bron(r"\bset(ting)?[ -]?up\b") and not _bron(r"\bconfigur(e|es|ed|ing)\b") and _nl(r"\bconfigur(eer|eren|eert|eerde|eerden|ering)\b|\bgeconfigureerd"):
+        warns.append("set up → instellen, setup (zn.) → configuratie")
+    if _bron(r"(^|[.:!?]\s+)View\b|\bto view\b") and _nl(r"\bweer(ge)?geven\b|\bweergegeven\b"):
+        warns.append("view (ww.) → bekijken (show → weergeven)")
+    if _bron(r"\bdiscard") and _nl(r"\bweg(ge)?go?oi|\bverwerp|\bverworpen"):
+        warns.append("discard → negeren (wijzigingen), verwijderen (een object)")
+    # 17-12-2026: landscape/portrait als oriëntatie (bijsnijformaat, afdrukstand) → liggend/staand (Microsoft, Apple, Google);
+    # als onderwerp van een foto (Recognize-labels) blijft het landschap/portret
+    if ":r:recognize:" not in res and (re.fullmatch(r"\W*(landscape|portrait)\W*", src_all, re.I)
+                                       or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
+            and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
+        warns.append("landscape/portrait (oriëntatie) → liggend/staand")
+    # 17-12-2026: discard bij een object (concept, bericht, antwoord, onderwerp, bestand) → verwijderen, niet negeren
+    if _bron(r"\bdiscard(ed|s|ing)?\b(?! (all |the |your |any |unsaved |local |current |my )*(changes|edits))") \
+            and not _bron(r"\bchanges?\b|\bedits\b") and not re.fullmatch(r"\W*discard\W*", src_all, re.I) and _nl(r"\bnege(er|ren|ert|erde|erden)\b|\bgenegeerd"):
+        warns.append("discard bij een object → verwijderen (negeren alleen voor wijzigingen)")
+    # 16-12-2026: team agent → teamagent (aaneen)
+    if re.search(r"team agent", src_all, re.I) and not re.search(r"teamagent", prop_all, re.I):
+        warns.append("team agent → teamagent")
+    if src_all.strip() == "they/them" and prop_all.strip() != "hen/hun":
+        warns.append("they/them → hen/hun")
     if re.search(r"unified search", src_all, re.I) and not re.search(r"centraal zoeken", prop_all, re.I):
         warns.append("Unified search → centraal zoeken")
     if ":r:integration_matrix:" in res:

@@ -19,9 +19,10 @@ every wording and every publication is the translator's decision. Talk to the tr
 
 1. **Approval before anything leaves the machine.** Show the complete sheet (every row, full text) and wait for an
    explicit approval ("goedgekeurd", "approved"). A correction to one row is not approval of the others; approving a
-   plan is not approving the texts it produces. When a sheet is shown again after changes, show the changed rows
-   first (in the spreadsheet: on top, green, with the old text); unchanged rows already shown in full need not be
-   repeated in the chat, they stay complete in the spreadsheet.
+   plan is not approving the texts it produces. The translator reads the spreadsheet itself, which is always
+   complete; the chat message gives only a summary (counts, groups, what changed), the questions, and the rows the
+   agent is unsure about (with the English source). When a sheet is rebuilt after changes, the changed rows come
+   first (on top, green, with the old text).
 2. **Translations, and review status for approved rows only.** Upload approved rows and mark exactly those as
    reviewed. Never un-review, never mark proofread, never lock or unlock. After upload and read-back, post the row's
    note as a comment on the string (Dutch scope). Never comment on other strings; never reply to or resolve other
@@ -65,7 +66,7 @@ way within the rules.
 ### Order of precedence
 1. Decisions in `beslissingen.md` and Nextcloud's rules.
 2. The Woordenlijst, for spelling and inflection.
-3. The platform for OS text (Windows → Microsoft, Android → Google).
+3. The platform for OS text (Windows → Microsoft, Android → Google, macOS/iOS → Apple).
 4. General interface vocabulary: Microsoft by default, compared with Google; the translator decides when they differ.
    Plain words over jargon (e.g. no *extraheren*).
 5. Other languages support a choice; they never decide it alone.
@@ -106,7 +107,7 @@ Talk, Deck, Collectives); function names are translated (Bestanden, Agenda, Cont
 ## 5. Notes (become comments on Transifex)
 
 A note may only contain: (a) a fixed term or principle from `beslissingen.md`, (b) grammar or spelling (compounds,
-hyphens, accents), (c) a Microsoft or Google source when the choice comes from there, (d) what a placeholder holds,
+hyphens, accents), (c) a Microsoft, Google or Apple source when the choice comes from there, (d) what a placeholder holds,
 or why something stays in English when a reader would expect a translation.
 
 Never refer to existing translations ("same as …"), never explain ordinary word choices, never mention what is simply
@@ -115,6 +116,13 @@ copied from the source. Otherwise leave the note empty: no comment is posted.
 **Corrections of existing translations:** same rules; do not list every change (the Transifex history shows them).
 Only name changes the history does not show: whitespace (double, leading or trailing spaces, normal ↔ non-breaking
 space). Never let a note suggest a change that did not happen. Keep it short.
+
+**Recent work by other translators** that goes against the decisions is corrected on a sheet like any other row.
+Its comment names the specific agreement (e.g. *Term: tag → label.*) followed by the line "Aangepast aan de
+Nederlandse taalafspraken: <link to beslissingen.md>", so the other translator can see why.
+
+**One comment per string:** a new note replaces the agent's own earlier comments on that string (`upload.py` does
+this). Carry still-valid parts of the old comment (e.g. what a placeholder holds) into the new note.
 
 ---
 
@@ -129,7 +137,7 @@ space). Never let a note suggest a change that did not happen. Keep it short.
 > were read in one day, 7 errors that already went against existing decisions stayed in one small app.
 >
 > **Lessons from the full re-check of 10–11 Dec 2026** (451 corrections in ~90 resources; 423 in work by others,
-> almost all never reviewed; 20 in the translator's own manual work of 28–29 Nov that never went through a sheet;
+> almost all never reviewed; 20 in manual work that never went through a sheet;
 > 8 in rows the translator had approved, made inconsistent by later decisions). About two thirds were spelling,
 > meaning, grammar and consistency, which no script finds: earlier "correction rounds" had been `check.py` plus
 > targeted searches, not reading.
@@ -171,19 +179,29 @@ Tools are in [tools/](tools); they use only the Python standard library plus `op
    German, Current, Code. The translator writes remarks in any column; `sheet.py read` reports every changed cell.
 7. **Approval:** read the saved sheet, apply corrections, and only after an explicit approval:
    `python tools/upload.py mark-approved <round>/proposals.json "<literal approval>"`.
-8. **Upload:** `python tools/upload.py run <round>/proposals.json --dry-run`, then (with permission) without
-   `--dry-run`. It refuses without approval or after changes, checks the resource accepts translations, skips strings
-   changed since fetching, uploads + marks reviewed, reads back and posts the notes as comments. Afterwards, fetch the
+8. **Upload:** `python tools/upload.py plan <round>/proposals.json [...]` (trial run, writes nothing), then (with
+   permission) `python tools/upload.py run <round>/proposals.json [...]`; several approved sheets may go in one run.
+   It refuses without approval or after changes, checks the resource accepts translations, skips strings changed
+   since fetching, uploads + marks reviewed, reads back and posts the notes as comments. Afterwards, fetch the
    resource again and run the checks once more.
 
 **Full reading round** (correction round in which every translation still in use is read, unreviewed and
 reviewed alike, since old reviews by others do not count; only strings the translator approved on a sheet since
 30 Nov 2026 are skipped; not only what `check.py` flags): `python tools/leeslijst.py <resource> <round> app:<name>@<release>` (or `server:<dirs>`)
 writes `<round>/lijst.txt`; read every row and record only real corrections (decision conflicts or objective errors,
-never taste) in `<round>/keuzes.py` as `V = {nr: (proposal or [[old, new]], group, note[, question])}`; then
+taste only in review rounds, see below) in `<round>/keuzes.py` as `V = {nr: (proposal or [[old, new]], group, note[, question])}`; then
 `python tools/leesblad.py <round> [<round> …] --naam <name>` builds proposals, checks and sheets of at most 100 rows.
 `tools/herverdeel.py` merges sheets that are not yet uploaded and splits them into sheets of about 100 rows (it reads
 each sheet back first, so the translator's edits are kept).
+
+**Review rounds** (bringing a resource to 100 % reviewed by the translator): `leeslijst.py … --eigen=<Transifex user
+id of the translator>` puts everything on the list except the translator's own reviews. Here **consistency comes
+first: Nextcloud should feel like one product in Dutch.** Differences of taste are corrected too, following
+`beslissingen.md` and the wording the translator already approves most, also within one string and between related
+strings. A new line is pulled through every resource, including resources already finished; correcting again is
+not a problem. Rows that are fine are put on the sheet unchanged (purple, "review only"). Strings that are certainly
+no longer used (not in `main` nor in any supported release, also searched in escaped form) may be checked and marked
+reviewed without a sheet, with a comment saying so.
 
 `tools/comments.py` replaces own comments (after approval). `tools/tx_api.py glossary nl --out …` exports the
 glossary (reference only).
@@ -200,6 +218,8 @@ glossary (reference only).
 - A term rule in `check.py` must cover every inflection (*aanmaken* and *aangemaakt*).
 - An open sheet older than the proposals could undo newer proposals: `sheet.py` keeps a `<sheet>.basis.json` and
   only takes over cells the translator changed.
+- Strings can appear escaped in the code (`\/`, `\'`, XML entities); search for those forms too before calling a
+  string unused. A sparse server clone must include the app source folders, or the in-use check is wrong.
 - Don't trust "0 rows changed" alone: the translator often writes remarks in the Check column; read them.
 
 ---
