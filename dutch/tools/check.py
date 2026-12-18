@@ -606,6 +606,9 @@ def check_row(row):
                                        or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
             and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
         warns.append("landscape/portrait (oriëntatie) → liggend/staand")
+    # 18-12-2026: office suite → officepakket; niet kantoorpakket of office-suite
+    if _bron(r"\boffice[ -]suites?\b") and _nl(r"kantoorpakket|office-?suite"):
+        warns.append("office suite → officepakket")
     # 18-12-2026: What's new → Wat is er nieuw (Microsoft); niet het letterlijke "Wat is nieuw"
     if _bron(r"\bwhat['’]s new\b") and _nl(r"\bwat is nieuw\b"):
         warns.append("What's new → Wat is er nieuw")
