@@ -36,7 +36,8 @@ en bronnen zijn verzameld met AI-hulp (Claude).
 ## Beslissingenlijst
 
 Per domein; binnen een domein alfabetisch op de Engelse term. Een term staat in het domein waar hij het meest
-voorkomt; de kolom *Context* zegt waar hij nog meer geldt.
+voorkomt; de kolom *Context* zegt waar hij nog meer geldt. Lange cellen houden alles in dezelfde rij: elke betekenis
+of uitzondering staat op een eigen regel en een uitzondering begint met **Uitzondering:**; vet alleen in zulke cellen.
 
 Domeinen: [Algemeen: interface, tekst en profiel](#algemeen-interface-tekst-en-profiel) · [Bestanden, delen en Office](#bestanden-delen-en-office) · [Agenda, taken en contactpersonen](#agenda-taken-en-contactpersonen) · [E-mail](#e-mail) · [Talk](#talk) · [AI en Assistent](#ai-en-assistent) · [Beheer, beveiliging en LDAP](#beheer-beveiliging-en-ldap) · [Foto's en media](#fotos-en-media) · [Andere apps: Deck, Notes, Collectives, Forms](#andere-apps-deck-notes-collectives-forms) · [Pantry](#pantry) · [Forum](#forum) · [Mobiele apps (Android en iOS)](#mobiele-apps-android-en-ios)
 
