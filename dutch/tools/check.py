@@ -613,6 +613,9 @@ def check_row(row):
     # 18-12-2026: office suite → officepakket; niet kantoorpakket of office-suite
     if _bron(r"\boffice[ -]suites?\b") and _nl(r"kantoorpakket|office-?suite"):
         warns.append("office suite → officepakket")
+    # 19-12-2026: changelog → wijzigingsoverzicht (niet wijzigingslog/wijzigingslogboek); CHANGELOG.md als bestandsnaam mag
+    if _bron(r"\bchange ?logs?\b") and _nl(r"wijzigings?(en)?log|(?<![/.\w])changelog(?!\.md)"):
+        warns.append("changelog → wijzigingsoverzicht")
     # 18-12-2026: What's new → Wat is er nieuw (Microsoft); niet het letterlijke "Wat is nieuw"
     if _bron(r"\bwhat['’]s new\b") and _nl(r"\bwat is nieuw\b"):
         warns.append("What's new → Wat is er nieuw")

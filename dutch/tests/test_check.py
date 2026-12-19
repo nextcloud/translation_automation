@@ -236,6 +236,10 @@ CASES = [
     ("Disable office suites", "Office-suites uitschakelen", "LET OP"),
     ("Select your preferred office suite.", "Selecteer het kantoorpakket dat jouw voorkeur heeft.", "LET OP"),
     ("Disable office suites", "Officepakketten uitschakelen", "ok"),
+    ("Changelog", "Wijzigingslog", "LET OP"),                                  # changelog → wijzigingsoverzicht
+    ("View changelog", "Wijzigingslogboek bekijken", "LET OP"),
+    ("Changelog", "Wijzigingsoverzicht", "ok"),
+    ("[Changelog](https://example.org/CHANGELOG.md)", "[Wijzigingsoverzicht](https://example.org/CHANGELOG.md)", "ok"),
     ("What's new?", "Wat is nieuw?", "LET OP"),
     ("What's new?", "Wat is er nieuw?", "ok"),
     ("What's new in {app} {version}", "Wat is er nieuw in {app} {version}", "ok"),
