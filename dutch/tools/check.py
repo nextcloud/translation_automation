@@ -613,6 +613,9 @@ def check_row(row):
     # 18-12-2026: office suite → officepakket; niet kantoorpakket of office-suite
     if _bron(r"\boffice[ -]suites?\b") and _nl(r"kantoorpakket|office-?suite"):
         warns.append("office suite → officepakket")
+    # 20-12-2026: delegate → gedelegeerde / delegeren; niet gemachtigde of overgedragen
+    if _bron(r"\bdelegat") and _nl(r"\bgemachtigd|\bovergedragen\b"):
+        warns.append("delegate → gedelegeerde, delegated → gedelegeerd")
     # 19-12-2026: changelog → wijzigingsoverzicht (niet wijzigingslog/wijzigingslogboek); CHANGELOG.md als bestandsnaam mag
     if _bron(r"\bchange ?logs?\b") and _nl(r"wijzigings?(en)?log|(?<![/.\w])changelog(?!\.md)"):
         warns.append("changelog → wijzigingsoverzicht")

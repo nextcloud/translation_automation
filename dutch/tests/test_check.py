@@ -236,6 +236,10 @@ CASES = [
     ("Disable office suites", "Office-suites uitschakelen", "LET OP"),
     ("Select your preferred office suite.", "Selecteer het kantoorpakket dat jouw voorkeur heeft.", "LET OP"),
     ("Disable office suites", "Officepakketten uitschakelen", "ok"),
+    ("Add delegate", "Gemachtigde toevoegen", "LET OP"),                       # delegate → gedelegeerde
+    ("Delegated by {name}", "Overgedragen door {name}", "LET OP"),
+    ("Add delegate", "Gedelegeerde toevoegen", "ok"),
+    ("Delegated by {name}", "Gedelegeerd door {name}", "ok"),
     ("Changelog", "Wijzigingslog", "LET OP"),                                  # changelog → wijzigingsoverzicht
     ("View changelog", "Wijzigingslogboek bekijken", "LET OP"),
     ("Changelog", "Wijzigingsoverzicht", "ok"),
