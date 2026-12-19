@@ -551,19 +551,17 @@ def check_row(row):
     if re.search(r"permanently|\bdelete[ds]? permanent|\bpermanent delet", src_all, re.I) \
             and re.search(r"delet|remov|eras|clear", src_all, re.I) and re.search(r"\bpermanent\b", prop_all, re.I):
         warns.append("permanently delete → definitief verwijderen")
-    # 16-12-2026: activiteitszinnen volgen de tijd van de bron (have/has → voltooid; verleden tijd → verleden tijd)
+    # 18-12-2026 (herzien, besluit vertaler): activiteitszinnen altijd in de voltooide tijd, ongeacht de tijd in de bron
+    # (You created {file} → Je hebt {file} gemaakt). Waarschuwt als de Nederlandse zin met een verleden-tijdsvorm begint.
     if not isinstance(row["source"], dict):
         subj = r"(?:You|\{[\w-]+\}|%\d?\$?s)"
-        nl_subj = r"^(?:Je|\{[\w-]+\}|%\d?\$?s)\s+(\w+)"
-        m_nl = re.match(nl_subj, prop_all)
-        if m_nl and re.match(subj + r" (?:have|has) (?:\w+ed|shared|made|sent|set|left|written|done)\b", src_all) \
-                and not re.match(subj + r" (?:have|has) (?:need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
-            if m_nl.group(1) not in ("hebt", "heeft", "bent", "is"):
-                warns.append("activiteitszin: bron in voltooide tijd (have/has) → Je hebt … / … heeft …")
-        elif m_nl and re.match(subj + r" (?:\w+ed|shared|made|sent|set|left|wrote|did|took|gave)\b", src_all) \
-                and not re.match(subj + r" (?:used|needed|wanted|need|exceed|proceed|succeed|feed|embed|seed)\b", src_all):
-            if m_nl.group(1) in ("hebt", "heeft"):
-                warns.append("activiteitszin: bron in verleden tijd → verleden tijd (Je maakte …, … deelde …)")
+        m_nl = re.match(r"^(?:Je|Jij|\{[\w-]+\}|%\d?\$?s)\s+(\w+)", prop_all)
+        sterk = {"nam", "ontnam", "wees", "verliet", "verzond", "trok", "ontving", "stond", "vroeg", "gaf", "deed", "kreeg",
+                 "sloot", "begon", "werd", "liet", "stak", "hief", "droeg", "sloeg", "bracht", "onderbrak", "overschreed",
+                 "verliep", "ging", "kwam", "schreef", "zond", "koos", "vond"}
+        if m_nl and re.match(subj + r" (?:(?:have|has) )?(?:\w+ed|shared|made|sent|set|left|wrote|written|did|done|took|gave)\b", src_all) \
+                and (m_nl.group(1) in sterk or re.fullmatch(r"\w{2,}(?:de|te)n?", m_nl.group(1))):
+            warns.append("activiteitszin: voltooide tijd (Je hebt … gemaakt, … heeft … gedeeld), niet de verleden tijd")
     # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
     if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
         warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
@@ -606,6 +604,21 @@ def check_row(row):
                                        or _bron(r"\b(landscape|portrait) (mode|orientation)\b")) \
             and _nl(r"\blandschap\b|\bportret(modus|stand)?\b"):
         warns.append("landscape/portrait (oriëntatie) → liggend/staand")
+    # 18-12-2026: brute-force protection → bescherming tegen bruteforce-aanvallen; bruteforce aaneen
+    if _bron(r"brute[- ]?force") and _nl(r"brute-force|brute force|bruteforce-?beveiliging|bruteforce-vertraging"):
+        warns.append("brute-force protection → bescherming tegen bruteforce-aanvallen")
+    # 18-12-2026: landnamen volgens de Taalunie (namen.taalunie.org/landen); bekende afwijkende vormen
+    if _nl(r"\b(Filippijnen|Tunisië|Mauretanië|Guinea-Bissau|Micronesia|Saint Barthélemy)\b") or (_bron(r"^Guinea$") and _nl(r"^Guinea$")):
+        warns.append("landnaam: volg de Taalunie (namen.taalunie.org/landen)")
+    # 18-12-2026: office suite → officepakket; niet kantoorpakket of office-suite
+    if _bron(r"\boffice[ -]suites?\b") and _nl(r"kantoorpakket|office-?suite"):
+        warns.append("office suite → officepakket")
+    # 19-12-2026: changelog → wijzigingsoverzicht (niet wijzigingslog/wijzigingslogboek); CHANGELOG.md als bestandsnaam mag
+    if _bron(r"\bchange ?logs?\b") and _nl(r"wijzigings?(en)?log|(?<![/.\w])changelog(?!\.md)"):
+        warns.append("changelog → wijzigingsoverzicht")
+    # 18-12-2026: What's new → Wat is er nieuw (Microsoft); niet het letterlijke "Wat is nieuw"
+    if _bron(r"\bwhat['’]s new\b") and _nl(r"\bwat is nieuw\b"):
+        warns.append("What's new → Wat is er nieuw")
     # 17-12-2026: discard bij een object (concept, bericht, antwoord, onderwerp, bestand) → verwijderen, niet negeren
     if _bron(r"\bdiscard(ed|s|ing)?\b(?! (all |the |your |any |unsaved |local |current |my )*(changes|edits))") \
             and not _bron(r"\bchanges?\b|\bedits\b") and not re.fullmatch(r"\W*discard\W*", src_all, re.I) and _nl(r"\bnege(er|ren|ert|erde|erden)\b|\bgenegeerd"):
