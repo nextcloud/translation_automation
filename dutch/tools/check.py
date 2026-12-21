@@ -465,6 +465,9 @@ def check_pair(src, tr, docs=False):
     if (re.search(r"\bnotif", src, re.I) and re.search(r"waarschuw|notificatie", tr, re.I)
             and not re.search(r"\bwarn|\balert", src, re.I)):
         warns.append("notify / notification → melden / melding, niet waarschuwen of notificatie")
+    # message expiration (Talk) → berichtverval (besluit vertaler 21 dec 2026)
+    if re.search(r"\bmessage expiration\b", src, re.I) and not re.search(r"berichtverval", tr, re.I):
+        warns.append("message expiration → berichtverval")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
             and not re.search(r"\bcode\b", src, re.I)):
         # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)

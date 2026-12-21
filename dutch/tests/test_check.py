@@ -392,6 +392,8 @@ CASES = [
     ("Set reminder", "Herinnering instellen", "ok"),
     ("Always notify", "Altijd waarschuwen", "LET OP"),                        # notify → melden
     ("Always notify", "Altijd melden", "ok"),
+    ("Set message expiration", "Vervaltijd van berichten instellen", "LET OP"),  # message expiration → berichtverval
+    ("Set message expiration", "Berichtverval instellen", "ok"),
     ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
