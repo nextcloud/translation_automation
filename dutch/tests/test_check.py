@@ -399,6 +399,16 @@ CASES = [
     ("Cloud ID copied", "Cloud-ID gekopieerd", "ok"),
     ("{user0} and {user1} joined the call", "{user0} en {user1} namen deel aan de oproep", "LET OP"),  # joined → nemen deel
     ("{user0} and {user1} joined the call", "{user0} en {user1} nemen deel aan de oproep", "ok"),
+    ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
+    ("Collapse members", "Leden samenvouwen", "ok"),
+    ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Pin to top", "Bovenaan vastprikken", "LET OP"),                          # pin → vastmaken
+    ("Pin table of contents", "Inhoudsopgave vastzetten", "LET OP"),
+    ("Pin message", "Bericht vastmaken", "ok"),
+    ("Pin to home screen", "Vastzetten op startscherm", "ok"),                 # telefoon: vastzetten blijft
+    ("Enable screensharing", "Scherm delen inschakelen", "LET OP"),            # zn. → schermdelen
+    ("Enable screensharing", "Schermdelen inschakelen", "ok"),
+    ("Share screen", "Scherm delen", "ok"),                                    # ww. blijft los
     ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
