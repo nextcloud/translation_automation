@@ -139,8 +139,7 @@ CASES = [
     ("Governance", "Governance", "LET OP"),                                    # governance → gegevensbeheer
     ("Governance", "Gegevensbeheer", "ok"),
     ("You demoted {user} from moderator", "Je hebt {user} gedegradeerd als moderator", "LET OP"),  # demote → moderatorrol afnemen
-    ("You demoted {user} from moderator", "Je ontnam {user} de moderatorrol", "ok"),
-    ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "LET OP"),  # tijd: bron is verleden tijd (16-12-2026)
+    ("You demoted {user} from moderator", "Je hebt {user} de moderatorrol afgenomen", "ok"),
     ("Impersonate user", "Gebruiker nabootsen", "LET OP"),  # impersonate → zich voordoen als
     ("This user cannot be impersonated", "Deze gebruiker kan niet worden nagebootst", "LET OP"),
     ("Impersonate user", "Je voordoen als gebruiker", "ok"),
@@ -171,12 +170,16 @@ CASES = [
     ("Edit team agent", "Teamagent bewerken", "ok"),
     ("You have deleted the board {board}", "Je hebt het bord {board} verwijderd", "ok"),
     ("You have deleted the board {board}", "Je verwijderde het bord {board}", "LET OP"),
+    ("{count} selected", "{count} geselecteerd", "ok"),                       # geen activiteitszin
+    ("{actor} joined the call", "{actor} neemt deel aan de oproep", "ok"),    # toestand: tegenwoordige tijd mag
+    ("{actor} invited you to {call}", "{actor} nodigde je uit voor {call}", "LET OP"),
+    ("You demoted {user} from moderator", "Je ontnam {user} de moderatorrol", "LET OP"),
     ("{user} has shared {file} with you", "{user} heeft {file} met je gedeeld", "ok"),
-    ("You created {file}", "Je maakte {file}", "ok"),
-    ("You created {file}", "Je hebt {file} gemaakt", "LET OP"),
+    ("You created {file}", "Je maakte {file}", "LET OP"),                     # 18-12-2026: voltooide tijd
+    ("You created {file}", "Je hebt {file} gemaakt", "ok"),
     ("You need perl only if it fails", "Je hebt perl alleen nodig als het mislukt", "ok"),
-    ("{actor} invited you to {call}", "{actor} heeft je uitgenodigd voor {call}", "LET OP"),
-    ("{user} shared {file} with you", "{user} deelde {file} met je", "ok"),
+    ("{actor} invited you to {call}", "{actor} heeft je uitgenodigd voor {call}", "ok"),
+    ("{user} shared {file} with you", "{user} deelde {file} met je", "LET OP"),
     ("You have used your space quota", "Je hebt je opslagquotum opgebruikt", "ok"),
     ("Edit team agent", "Team-agent bewerken", "LET OP"),
     ("Show hidden files", "Verborgen bestanden weergeven", "ok"),
@@ -222,6 +225,28 @@ CASES = [
     ("Landscape", "Liggend", "ok"),
     ("Portrait", "Staand", "ok"),
     ("Rotate to landscape mode", "Draaien naar liggende stand", "ok"),
+    ("Brute-force settings", "Brute-force-instellingen", "LET OP"),
+    ("This address bypasses brute-force protection.", "Dit adres omzeilt de bruteforce-beveiliging.", "LET OP"),
+    ("This address bypasses brute-force protection.", "Dit adres omzeilt de bescherming tegen bruteforce-aanvallen.", "ok"),
+    ("Philippines", "Filippijnen", "LET OP"),
+    ("Philippines", "Filipijnen", "ok"),
+    ("Guinea", "Guinea", "LET OP"),
+    ("Equatorial Guinea", "Equatoriaal-Guinea", "ok"),
+    ("Tunisia", "Tunesië", "ok"),
+    ("Disable office suites", "Office-suites uitschakelen", "LET OP"),
+    ("Select your preferred office suite.", "Selecteer het kantoorpakket dat jouw voorkeur heeft.", "LET OP"),
+    ("Disable office suites", "Officepakketten uitschakelen", "ok"),
+    ("Add delegate", "Gemachtigde toevoegen", "LET OP"),                       # delegate → gedelegeerde
+    ("Delegated by {name}", "Overgedragen door {name}", "LET OP"),
+    ("Add delegate", "Gedelegeerde toevoegen", "ok"),
+    ("Delegated by {name}", "Gedelegeerd door {name}", "ok"),
+    ("Changelog", "Wijzigingslog", "LET OP"),                                  # changelog → wijzigingsoverzicht
+    ("View changelog", "Wijzigingslogboek bekijken", "LET OP"),
+    ("Changelog", "Wijzigingsoverzicht", "ok"),
+    ("[Changelog](https://example.org/CHANGELOG.md)", "[Wijzigingsoverzicht](https://example.org/CHANGELOG.md)", "ok"),
+    ("What's new?", "Wat is nieuw?", "LET OP"),
+    ("What's new?", "Wat is er nieuw?", "ok"),
+    ("What's new in {app} {version}", "Wat is er nieuw in {app} {version}", "ok"),
     ("Discard changes", "Wijzigingen negeren", "ok"),
     ("Discard changes", "Wijzigingen weggooien", "LET OP"),
     ("Discard", "Negeren", "ok"),
