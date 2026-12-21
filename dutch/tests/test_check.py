@@ -390,6 +390,9 @@ CASES = [
     ("Respondents go to the next question.", "Invullers gaan naar de volgende vraag.", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
+    ("Always notify", "Altijd waarschuwen", "LET OP"),                        # notify → melden
+    ("Always notify", "Altijd melden", "ok"),
+    ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
     ("Add a comment…", "Opmerking toevoegen…", "ok"),                          # aantekening in een document (Tekst)

@@ -461,6 +461,10 @@ def check_pair(src, tr, docs=False):
         warns.append("passkey → toegangssleutel")
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
         warns.append("reminder → herinnering")
+    # notify / notification → melden / melding (besluit vertaler 21 dec 2026); warning/alert blijft waarschuwing
+    if (re.search(r"\bnotif", src, re.I) and re.search(r"waarschuw|notificatie", tr, re.I)
+            and not re.search(r"\bwarn|\balert", src, re.I)):
+        warns.append("notify / notification → melden / melding, niet waarschuwen of notificatie")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
             and not re.search(r"\bcode\b", src, re.I)):
         # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)
