@@ -471,6 +471,9 @@ def check_pair(src, tr, docs=False):
     # collapse / expand → samenvouwen / uitvouwen (besluit vertaler 21 dec 2026)
     if re.search(r"\bcollaps|\bexpand", src, re.I) and re.search(r"(in|uit)(ge)?klap|\bklap\b", tr, re.I):
         warns.append("collapse / expand → samenvouwen / uitvouwen")
+    # live + zelfstandig naamwoord aaneen (Woordenlijst: livemuziek, maar live-uitzending; besluit vertaler 21 dec 2026)
+    if re.search(r"\blive", src, re.I) and re.search(r"\blive[- ](vertaling|transcriptie|weergave|voorbeeld|ondertitel|muziek|verslag)", tr, re.I):
+        warns.append("live + zelfstandig naamwoord aaneen (livevertaling)")
     # pin / unpin → vastmaken / losmaken (besluit vertaler 21 dec 2026); startscherm van een telefoon: vastzetten
     if (re.search(r"\b(un)?pin(s|ned|ning)?\b", src) or re.search(r"^(Un)?pin(ned)?\b", src, re.I)) and not re.search(r"home ?screen", src, re.I) \
             and re.search(r"vast(ge)?zet|vast(ge)?prik|\b(ge)?pin(nen|d)\b", tr, re.I):

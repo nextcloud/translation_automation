@@ -409,6 +409,8 @@ CASES = [
     ("Enable screensharing", "Scherm delen inschakelen", "LET OP"),            # zn. → schermdelen
     ("Enable screensharing", "Schermdelen inschakelen", "ok"),
     ("Share screen", "Scherm delen", "ok"),                                    # ww. blijft los
+    ("Disable live translation", "Live-vertaling uitschakelen", "LET OP"),     # samenstelling aaneen
+    ("Disable live translation", "Livevertaling uitschakelen", "ok"),
     ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
