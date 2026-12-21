@@ -468,6 +468,13 @@ def check_pair(src, tr, docs=False):
     # message expiration (Talk) → berichtverval (besluit vertaler 21 dec 2026)
     if re.search(r"\bmessage expiration\b", src, re.I) and not re.search(r"berichtverval", tr, re.I):
         warns.append("message expiration → berichtverval")
+    # joined the call/conversation → neemt/nemen deel (uitzondering op de voltooide tijd, besluit vertaler 21 dec 2026)
+    if re.search(r"\bjoined the (call|conversation)\b", src, re.I) and re.search(r"\bnam(en)? deel\b|deelgenomen", tr, re.I):
+        warns.append("joined the call/conversation → neemt/nemen deel (tegenwoordige tijd)")
+    # Federated Cloud ID → gefedereerde cloud-ID (besluit vertaler 21 dec 2026)
+    if re.search(r"\bcloud ids?\b", src, re.I) and (re.search(r"Federated Cloud|\bcloud ID|(?<!^)(?<![.!?] )Cloud-ID", tr)
+                                                     or (re.search(r"\bfederated cloud", src, re.I) and not re.search(r"gefedereerde cloud-ID", tr, re.I))):
+        warns.append("Federated Cloud ID → gefedereerde cloud-ID")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
             and not re.search(r"\bcode\b", src, re.I)):
         # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)

@@ -367,7 +367,7 @@ CASES = [
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
-    ("Federated Cloud ID", "Federated Cloud ID", "ok"),
+    ("Federated Cloud ID", "Gefedereerde cloud-ID", "ok"),                    # cloud-ID (21 dec 2026)
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen interfereren met tools", "LET OP"),  # interfere → botsen met
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen botsen met hulpmiddelen", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
@@ -394,6 +394,11 @@ CASES = [
     ("Always notify", "Altijd melden", "ok"),
     ("Set message expiration", "Vervaltijd van berichten instellen", "LET OP"),  # message expiration → berichtverval
     ("Set message expiration", "Berichtverval instellen", "ok"),
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of Federated Cloud ID", "LET OP"),  # gefedereerde cloud-ID
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of gefedereerde cloud-ID", "ok"),
+    ("Cloud ID copied", "Cloud-ID gekopieerd", "ok"),
+    ("{user0} and {user1} joined the call", "{user0} en {user1} namen deel aan de oproep", "LET OP"),  # joined → nemen deel
+    ("{user0} and {user1} joined the call", "{user0} en {user1} nemen deel aan de oproep", "ok"),
     ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
