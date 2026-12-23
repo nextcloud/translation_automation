@@ -181,6 +181,20 @@ class RuleTests(unittest.TestCase):
         self.assertNotIn("term", codes("Area", "Fläche"))
         self.assertNotIn("term", codes("Projection screen", "Leinwand"))
 
+    def test_collapse_expand_term(self):
+        self.assertIn("term", codes("Collapse", "Zuklappen"))
+        self.assertIn("term", codes("Collapse details", "Details zusammenklappen"))
+        self.assertIn("term", codes("Expand row", "Zeile aufklappen"))
+        self.assertIn("term", codes("Could not save the expanded or collapsed state", "Der auf- oder zugeklappte Zustand konnte nicht gespeichert werden"))
+        self.assertNotIn("term", codes("Collapse", "Einklappen"))
+        self.assertNotIn("term", codes("Expand row", "Zeile ausklappen"))
+        self.assertNotIn("term", codes("Show unread conversations under collapsed tags", "Ungelesene Unterhaltungen unter eingeklappten Schlagworten anzeigen"))
+        self.assertNotIn("term", codes("Could not save the expanded or collapsed state", "Der aus- oder eingeklappte Zustand konnte nicht gespeichert werden"))
+        # "erweitern" bleibt erlaubt, wenn "expand" ausbauen bedeutet.
+        self.assertNotIn("term", codes("Scripting tool which allows administrators to expand the file options menu.", "Skripting-Tool, mit dem die Administration das Menü der Dateioptionen erweitern kann."))
+        # Ohne "collapse"/"expand" in der Quelle bleiben die Wörter erlaubt.
+        self.assertNotIn("term", codes("Fold the laptop", "Den Laptop zuklappen"))
+
     def test_guest_user_term(self):
         self.assertIn("term", codes("external guest users", "externe Gastnutzer"))
         self.assertIn("term", codes("for guest users", "für Gastnutzern"))

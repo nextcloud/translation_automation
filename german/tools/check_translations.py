@@ -408,6 +408,12 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     ):
         yield ERROR, "term", "\"Canvas\" ist \"Zeichenbereich\", nicht \"Leinwand\", \"Fläche\" oder \"Zeichenfläche\""
 
+    # "erweitern" wird nicht gemeldet: Bei "expand the menu" (ausbauen) ist es richtig.
+    if re.search(r"(?i)\bcollaps(?:e|es|ed|ing)\b", src) and re.search(r"(?i)zu(?:ge)?klapp|zusammen(?:ge)?klapp", tgt):
+        yield ERROR, "term", "\"Collapse\" ist \"einklappen\", nicht \"zuklappen\" oder \"zusammenklappen\""
+    if re.search(r"(?i)\bexpand(?:s|ed|ing)?\b", src) and re.search(r"(?i)auf(?:ge)?klapp|\bauf- oder", tgt):
+        yield ERROR, "term", "\"Expand\" ist \"ausklappen\", nicht \"aufklappen\""
+
     if re.search(r"(?i)\baccess[\s-]?tokens?\b", src) and re.search(r"(?i)zugriffsschlüssel", tgt):
         yield ERROR, "term", "\"Access token\" ist \"Zugriffstoken\", nicht \"Zugriffsschlüssel\""
 

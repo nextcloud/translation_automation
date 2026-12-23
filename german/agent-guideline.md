@@ -68,6 +68,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 * `Gruppenordner` für "group folder" und `Team-Ordner` für "Team folder": zwei verschiedene Dinge.
 * `Thema` für "thread" in Talk, nicht `Thread`: `Themen`, `Thementitel`, `Themen-Benachrichtigungen`.
 * `Zeichenbereich` für "canvas" in Whiteboard, nicht `Leinwand`, `Fläche` oder `Zeichenfläche`: `Zeichenbereiche`, `Organisations-Zeichenbereich`, `im Zeichenbereich`.
+* `einklappen` / `ausklappen` für "collapse" / "expand", wenn ein Bereich, eine Liste oder Details ein- und ausgeblendet werden, nicht `zuklappen`, `zusammenklappen`, `aufklappen` oder `erweitern`: `Einklappen`, `eingeklappt`, `Klicken, um den Kommentar auszuklappen`.
 * `Pop-Up` für "popup" und "pop-up", nicht `Popup` oder `Pop-up`: `Pop-Ups`, `Pop-Up-Fenster`.
 * Beispieldomain `example.org`, auch wenn die Quelle `example.com` verwendet. Keine `beispiel.de` oder andere erfundene Domains: Sie sind nicht reserviert und können registriert werden.
 * `ablösen` für "unpin" als Gegenstück zu `anheften` ("pin"), nicht `abheften`, `lösen` oder `Fixierung aufheben`: `Nachricht ablösen`, `abgelöst`.
@@ -122,6 +123,7 @@ Ohne diese Angaben übersetzt der Agent nicht, sondern fragt nach:
 | handle carefully | sorgfältig behandeln / sorgfältig verwalten; vertraulich behandeln | in `de` und `de_DE`, nicht "vorsichtig behandeln"; "vertraulich behandeln" für Geheimnisse wie Tokens, Schlüssel und Passwörter, "mit größter Sorgfalt verarbeiten" bei besonders kritischen Daten. "Be careful" allein bleibt "Vorsicht"/"vorsichtig sein" |
 | issue, pull request, merge request (GitHub, GitLab) | Issue, Pull-Request, Merge-Request | in `de` und `de_DE`; nicht "Thema", "Problem", "Pull-Anfrage", "Pull-Anforderung" oder "Zusammenführungsanfrage". Plural "Issues", "Pull-Requests"; "Open issue" ➡️ "Offenes Issue", "Merged pull request" ➡️ "Zusammengeführter Pull-Request". "Issue" im Sinne von Problem bleibt "Problem" |
 | blacklist, blocklist, deny list / whitelist, allowlist, allow list | Sperrliste / Zulassungsliste | in `de` und `de_DE`, nicht "Blacklist", "Blockierliste", "schwarze Liste", "Whitelist" oder "Erlaubnisliste"; Plural "Sperrlisten", "Zulassungslisten"; "Zulassungs- oder Sperrlisten". Bezeichner im Code (`_selectiveSyncBlackList`) bleiben |
+| collapse / expand | einklappen / ausklappen | in `de` und `de_DE`, für alle Bereiche, Listen und Details, die ein- und ausgeblendet werden; nicht "zuklappen", "zusammenklappen", "aufklappen" oder "erweitern". Partizip "eingeklappt" / "ausgeklappt"; "Collapse" / "Expand" ➡️ "Einklappen" / "Ausklappen", "Click to expand comment" ➡️ "Klicken, um den Kommentar auszuklappen", "expanded or collapsed state" ➡️ "aus- oder eingeklappter Zustand". Bedeutet "expand" vergrößern oder ausbauen, bleibt es "erweitern": "expand the file options menu" ➡️ "das Menü der Dateioptionen erweitern" |
 
 Produkt- und App-Namen werden wie im Original geschrieben (`Nextcloud`, `Zammad`, `Discourse`, `Recognize`).
 
@@ -220,7 +222,7 @@ python3 -m unittest discover -s tests
 | `quotes` | Fehler | keine deutschen Anführungszeichen |
 | `double-space` | Fehler | keine doppelten Leerzeichen |
 | `master-slave` | Fehler | keine Master/Slave-Formulierungen |
-| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"), Pull-Request/Merge-Request (nicht "Pull-Anfrage"/"Zusammenführungsanfrage"); "group folder" nicht als "Team-Ordner"; "canvas" als "Zeichenbereich" (nicht "Leinwand", "Fläche", "Zeichenfläche" oder "Canvas") |
+| `term` | Fehler | Team-Ordner, Link-Vorschau, Gastbenutzer (nicht "Gastnutzer"), Pop-Up (nicht "Popup"/"Pop-up"), example.org (nicht "beispiel.de"), sorgfältig/vertraulich behandeln (nicht "vorsichtig behandeln"), Pull-Request/Merge-Request (nicht "Pull-Anfrage"/"Zusammenführungsanfrage"); "group folder" nicht als "Team-Ordner"; "canvas" als "Zeichenbereich" (nicht "Leinwand", "Fläche", "Zeichenfläche" oder "Canvas"); "collapse" als "einklappen" (nicht "zuklappen"/"zusammenklappen"), "expand" nicht als "aufklappen" |
 | `token-article` | Hinweis | "der Token", "einen Token", "Ungültiger Token" statt "das Token"; "der"/"den" kann auch Plural sein ("Anzahl der Token") |
 | `times` | Fehler | `%n-mal` statt `%n Mal` oder `%n mal` |
 | `wording` | Hinweis | "Benutzer" statt "Nutzer", wenn die Quelle "user" enthält; "Administration" bzw. "Administrationskonto" statt "Administrator(in)" |
