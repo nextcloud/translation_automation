@@ -402,6 +402,11 @@ CASES = [
     ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
     ("Collapse members", "Leden samenvouwen", "ok"),
     ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
+    ("Uncategorized", "Niet gecategoriseerd", "ok"),
+    ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
+    ("Poll drafts", "Concepten van peilingen", "LET OP"),                      # poll draft → peilingsconcept
+    ("Poll drafts", "Peilingsconcepten", "ok"),
     ("Pin to top", "Bovenaan vastprikken", "LET OP"),                          # pin → vastmaken
     ("Pin table of contents", "Inhoudsopgave vastzetten", "LET OP"),
     ("Pin message", "Bericht vastmaken", "ok"),

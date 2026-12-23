@@ -471,6 +471,12 @@ def check_pair(src, tr, docs=False):
     # collapse / expand → samenvouwen / uitvouwen (besluit vertaler 21 dec 2026)
     if re.search(r"\bcollaps|\bexpand", src, re.I) and re.search(r"(in|uit)(ge)?klap|\bklap\b", tr, re.I):
         warns.append("collapse / expand → samenvouwen / uitvouwen")
+    # poll draft → peilingsconcept (besluit vertaler 23 dec 2026)
+    if re.search(r"\bpoll drafts?\b", src, re.I) and re.search(r"concept(en)? van (een |de )?peiling|peilingconcept", tr, re.I):
+        warns.append("poll draft → peilingsconcept")
+    # uncategorized → niet gecategoriseerd (besluit vertaler 23 dec 2026)
+    if re.search(r"\buncategori[sz]ed\b", src, re.I) and not re.search(r"\bniet[- ]gecategoriseerd", tr, re.I):
+        warns.append("uncategorized → niet gecategoriseerd")
     # live + zelfstandig naamwoord aaneen (Woordenlijst: livemuziek, maar live-uitzending; besluit vertaler 21 dec 2026)
     if re.search(r"\blive", src, re.I) and re.search(r"\blive[- ](vertaling|transcriptie|weergave|voorbeeld|ondertitel|muziek|verslag)", tr, re.I):
         warns.append("live + zelfstandig naamwoord aaneen (livevertaling)")
