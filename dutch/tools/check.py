@@ -339,6 +339,9 @@ def check_pair(src, tr, docs=False):
             errs.append(msg)
     for rx, msg in WARN_NL:
         if rx.search(plain):
+            # beschrijving van een afbeelding: een afgebeelde kalender blijft kalender (besluit vertaler 26 dec 2026)
+            if msg.startswith("calendar →") and re.search(r"\bon an? [\w -]*(gradient|background)\b|\b(image|picture|illustration|drawing) of\b", src, re.I):
+                continue
             warns.append(msg)
     # beslissingen die van de bron afhangen (9 dec 2026)
     if re.search(r"\brespondents?\b", src, re.I) and re.search(r"\brespondent", tr, re.I):

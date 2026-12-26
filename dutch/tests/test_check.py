@@ -404,6 +404,8 @@ CASES = [
     ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
     ("Storage pool", "Opslaggroep", "LET OP"),                                 # storage pool → opslagpool
     ("Storage pool", "Opslagpool", "ok"),
+    ("Calendar and clock on a pink to blue gradient", "Kalender en klok op een kleurverloop van roze naar blauw", "ok"),  # afgebeelde kalender
+    ("Open calendar", "Kalender openen", "LET OP"),                            # calendar → agenda
     ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
     ("Uncategorized", "Niet gecategoriseerd", "ok"),
     ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
