@@ -4,3 +4,5 @@
 - [beslutninger.md](beslutninger.md): de danske grundprincipper og faste termer med fravalgte ord, kilde og dato. Facit for terminologi og stil.
 
 Hver oversættelse læses og godkendes af et menneske, før den sendes til Transifex.
+
+Euro-Office oversættes på Hosted Weblate efter de samme regler. Det, der er anderledes dér og i projekter uden en oversættelsestjeneste, står i afsnit 9 i [agent-guideline.md](agent-guideline.md).
