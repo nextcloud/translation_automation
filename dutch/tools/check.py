@@ -477,6 +477,9 @@ def check_pair(src, tr, docs=False):
     # uncategorized → niet gecategoriseerd (besluit vertaler 23 dec 2026)
     if re.search(r"\buncategori[sz]ed\b", src, re.I) and not re.search(r"\bniet[- ]gecategoriseerd", tr, re.I):
         warns.append("uncategorized → niet gecategoriseerd")
+    # storage pool → opslagpool (besluit vertaler 26 dec 2026)
+    if re.search(r"\bstorage pools?\b", src, re.I) and re.search(r"opslaggroep|opslag-?\s?poule|storage pool|opslag[ -]pool", tr, re.I):
+        warns.append("storage pool → opslagpool")
     # live + zelfstandig naamwoord aaneen (Woordenlijst: livemuziek, maar live-uitzending; besluit vertaler 21 dec 2026)
     if re.search(r"\blive", src, re.I) and re.search(r"\blive[- ](vertaling|transcriptie|weergave|voorbeeld|ondertitel|muziek|verslag)", tr, re.I):
         warns.append("live + zelfstandig naamwoord aaneen (livevertaling)")

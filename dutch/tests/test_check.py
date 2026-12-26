@@ -402,6 +402,8 @@ CASES = [
     ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
     ("Collapse members", "Leden samenvouwen", "ok"),
     ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Storage pool", "Opslaggroep", "LET OP"),                                 # storage pool → opslagpool
+    ("Storage pool", "Opslagpool", "ok"),
     ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
     ("Uncategorized", "Niet gecategoriseerd", "ok"),
     ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
