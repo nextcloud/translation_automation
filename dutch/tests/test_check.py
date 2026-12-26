@@ -367,7 +367,7 @@ CASES = [
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
-    ("Federated Cloud ID", "Federated Cloud ID", "ok"),
+    ("Federated Cloud ID", "Gefedereerde cloud-ID", "ok"),                    # cloud-ID (21 dec 2026)
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen interfereren met tools", "LET OP"),  # interfere → botsen met
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen botsen met hulpmiddelen", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
@@ -390,6 +390,37 @@ CASES = [
     ("Respondents go to the next question.", "Invullers gaan naar de volgende vraag.", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
+    ("Always notify", "Altijd waarschuwen", "LET OP"),                        # notify → melden
+    ("Always notify", "Altijd melden", "ok"),
+    ("Set message expiration", "Vervaltijd van berichten instellen", "LET OP"),  # message expiration → berichtverval
+    ("Set message expiration", "Berichtverval instellen", "ok"),
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of Federated Cloud ID", "LET OP"),  # gefedereerde cloud-ID
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of gefedereerde cloud-ID", "ok"),
+    ("Cloud ID copied", "Cloud-ID gekopieerd", "ok"),
+    ("{user0} and {user1} joined the call", "{user0} en {user1} namen deel aan de oproep", "LET OP"),  # joined → nemen deel
+    ("{user0} and {user1} joined the call", "{user0} en {user1} nemen deel aan de oproep", "ok"),
+    ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
+    ("Collapse members", "Leden samenvouwen", "ok"),
+    ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Storage pool", "Opslaggroep", "LET OP"),                                 # storage pool → opslagpool
+    ("Storage pool", "Opslagpool", "ok"),
+    ("Calendar and clock on a pink to blue gradient", "Kalender en klok op een kleurverloop van roze naar blauw", "ok"),  # afgebeelde kalender
+    ("Open calendar", "Kalender openen", "LET OP"),                            # calendar → agenda
+    ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
+    ("Uncategorized", "Niet gecategoriseerd", "ok"),
+    ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
+    ("Poll drafts", "Concepten van peilingen", "LET OP"),                      # poll draft → peilingsconcept
+    ("Poll drafts", "Peilingsconcepten", "ok"),
+    ("Pin to top", "Bovenaan vastprikken", "LET OP"),                          # pin → vastmaken
+    ("Pin table of contents", "Inhoudsopgave vastzetten", "LET OP"),
+    ("Pin message", "Bericht vastmaken", "ok"),
+    ("Pin to home screen", "Vastzetten op startscherm", "ok"),                 # telefoon: vastzetten blijft
+    ("Enable screensharing", "Scherm delen inschakelen", "LET OP"),            # zn. → schermdelen
+    ("Enable screensharing", "Schermdelen inschakelen", "ok"),
+    ("Share screen", "Scherm delen", "ok"),                                    # ww. blijft los
+    ("Disable live translation", "Live-vertaling uitschakelen", "LET OP"),     # samenstelling aaneen
+    ("Disable live translation", "Livevertaling uitschakelen", "ok"),
+    ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
     ("Add a comment…", "Opmerking toevoegen…", "ok"),                          # aantekening in een document (Tekst)
