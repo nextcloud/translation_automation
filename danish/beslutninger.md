@@ -37,7 +37,7 @@ Grundprincipper og faste termer for den danske oversættelse af Nextcloud. De g�
 | Knapnavne i tekst | Med den danske knaptekst i anførselstegn, også browserens egne knapper | Brugeren ser knappen på dansk | Oversætterens beslutning | 2026-10-31 |
 | Fagudtryk i parentes | Første gang, når administratorer skal genkende det: »WOPI-bevisnøgler (proof keys)« | Genkendelse fra anden dokumentation | Oversætterens beslutning | 2026-10-16 |
 | Tilgængelighedstekster | Betydningen, ikke udseendet; aldrig »ikon«, »knap« eller »billede«: »Delete trash icon« ➡️ »Slet«. Alt-tekster til statusikoner kun tilstanden | Skærmlæseren siger selv elementtypen | Apples Human Interface Guidelines | 2026-10-04 |
-| Appnavne | Egennavne bevares (*Deck, Talk, Collectives, Smart Picker, Context Chat*); »Nextcloud <App>« er produktnavne (*Nextcloud Forms*). Funktionsnavne oversættes (*Filer, Kalender, Noter, Opgaver, Bogmærker, Fotos, Nextcloud Assistent*). Indholdet oversættes altid | Brugerne kender egennavnene; funktionsnavne beskriver funktionen | Oversætterens beslutning | 2026-10-03 (2026-11-17) |
+| Appnavne | Egennavne bevares (*Deck, Talk, Collectives, Smart Picker, Context Chat*); Funktionsnavne oversættes, også efter »Nextcloud« og i andre apps (*Filer, Kalender, Noter, Opgaver, Bogmærker, Fotos, Formularer, Tabeller, Kogebog, Nextcloud Assistent, Nextcloud Formularer*). Indholdet oversættes altid | Brugerne kender egennavnene; funktionsnavne beskriver funktionen, og en app skal hedde det samme overalt | Oversætterens beslutning | 2026-10-03 (2026-12-27) |
 | Platformens ordlyd | Windows-tekster følger Microsoft, macOS/iOS følger Apple, Android følger Google | Brugeren genkender systemets egne ord | Microsoft, Apple, Android | 2026-10-03 |
 | Lande-, sprog- og valutanavne | Følger Unicode CLDR for dansk | Fælles standard | CLDR | 2026-10-11 |
 | Flertallet afgør ikke | Flertallet i en app eller i Transifex afgør ikke et termvalg; konkurrerer to ord, så spørges oversætteren | Flertallet kan være arvede fejl | Oversætterens beslutning | 2026-10-11 |
@@ -189,7 +189,6 @@ Tekniske termer, som fagfolk kender i den engelske form; en oversættelse gør d
 |---|---|---|
 | Smart Picker | Smart Vælger | 2026-10-25 |
 | Context Chat | Kontekstchat | 2026-10-25 |
-| Nextcloud Forms, Nextcloud Tables, Nextcloud Cookbook, Nextcloud Collectives | Nextcloud Formularer, Nextcloud Tabeller | 2026-11-17 |
 | Basic Auth | grundlæggende godkendelse, Basic-godkendelse | 2026-10-07 |
 | CSS stylesheet | CSS-typografiark | 2026-10-11 |
 | WebDAV-interfacet | WebDAV-brugerflade, WebDAV-grænseflade | 2026-10-11 |
