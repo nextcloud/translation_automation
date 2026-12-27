@@ -409,6 +409,11 @@ CASES = [
     ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
     ("Uncategorized", "Niet gecategoriseerd", "ok"),
     ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
+    ("Mark as read", "Als gelezen markeren", "LET OP"),                         # mark as: volgorde
+    ("Mark as read", "Markeren als gelezen", "ok"),
+    ("Mark message as", "Bericht markeren als", "ok"),
+    ("Mark all as read", "Alles markeren als gelezen", "LET OP"),
+    ("Mark all as read", "Alles als gelezen markeren", "ok"),
     ("Poll drafts", "Concepten van peilingen", "LET OP"),                      # poll draft → peilingsconcept
     ("Poll drafts", "Peilingsconcepten", "ok"),
     ("Pin to top", "Bovenaan vastprikken", "LET OP"),                          # pin → vastmaken

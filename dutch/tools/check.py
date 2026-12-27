@@ -474,6 +474,12 @@ def check_pair(src, tr, docs=False):
     # collapse / expand → samenvouwen / uitvouwen (besluit vertaler 21 dec 2026)
     if re.search(r"\bcollaps|\bexpand", src, re.I) and re.search(r"(in|uit)(ge)?klap|\bklap\b", tr, re.I):
         warns.append("collapse / expand → samenvouwen / uitvouwen")
+    # mark as …: zonder object "Markeren als …", met object "… als … markeren" (besluit vertaler 27 dec 2026)
+    if re.match(r"mark (as\b|read\b|unread\b|not\b)", src.strip(), re.I) and re.match(r"(niet meer )?als\b.*\bmarkeren\b", tr.strip(), re.I):
+        warns.append("mark as … zonder object → Markeren als …")
+    if (re.search(r"\bmark (?!as\b|read\b|unread\b|not\b)[^.\"]{1,60}?\b(as \S|unread\b|read\b)", src, re.I)
+            and re.search(r"\bmarkeren als\b", tr, re.I)):
+        warns.append("mark … as … met object → … als … markeren")
     # poll draft → peilingsconcept (besluit vertaler 23 dec 2026)
     if re.search(r"\bpoll drafts?\b", src, re.I) and re.search(r"concept(en)? van (een |de )?peiling|peilingconcept", tr, re.I):
         warns.append("poll draft → peilingsconcept")
