@@ -113,6 +113,8 @@ When a source settles a row, name it in the note (only if you actually looked it
 * **A rule can point backwards:** before applying a list of pending corrections, check it against decisions made since the list was written.
 * **Scripts that match on source text** can merge strings that differ only in punctuation (an ellipsis disappeared that way).
 * **The majority in one app is not a decision.** When two words compete, propose one with a reason and ask.
+* **Describing an image:** look at the image itself before translating its description or alt text; the English words alone can point to the wrong thing.
+* **English text although the language is complete:** the string may never have reached Transifex, because the job that collects source strings missed it. Check how it is extracted from the code and report it there.
 * **An upload can stop halfway** (timeouts): the upload script must be resumable and skip strings that are already done.
 
 ---
@@ -122,3 +124,31 @@ When a source settles a row, name it in the note (only if you actually looked it
 New terms that are not in [beslutninger.md](beslutninger.md), and words with several possible translations, are proposed with a reason and an alternative. The translator decides, and the decision is then added to `beslutninger.md` with the rejected alternatives, the source and the date.
 
 Points listed under *Uafklarede punkter* in `beslutninger.md` are not settled: follow the interim practice, mention the uncertainty in the note, and ask when the choice matters.
+
+---
+
+## 9. Outside Transifex
+
+The ground rules, the sheet, the approval and the checks are the same everywhere. Only the way in and out differs.
+
+### Euro-Office: Weblate
+
+Since 18 November 2026 all interface texts of the Euro-Office editors (desktop, mobile, embedded, forms, Android) are translated on [Hosted Weblate](https://hosted.weblate.org/projects/euro-office/), not through pull requests. See the project's own [translation guide](https://github.com/Euro-Office/web-apps/blob/main/docs/translations.md).
+
+* **No review state in use:** every accepted string counts as translated, so the approved sheet is the review.
+* **Weblate commits by itself** after 24 hours and opens or updates one pull request for all languages. Never edit a locale file on GitHub for a text that is on Weblate.
+* **Checks:** look at each flagged string, fix real errors, and dismiss false alarms one by one, never all at once.
+* **Same text in several components:** search the whole project before changing a term, so the desktop and mobile editors stay consistent.
+* **New components** appear without notice; list the project's components at every status.
+* **Not on Weblate** (pull request instead): English source strings, the spreadsheet's function names and descriptions, help pages, watermark texts, the desktop application, spell-check dictionaries and document templates.
+
+### Projects without a translation platform: pull requests
+
+For open-source projects that do not use a service such as Transifex, Crowdin or Weblate:
+
+1. **Ask how the project wants translations:** contributing guide, earlier merged translations, open and closed issues and pull requests. Make sure that no platform is in use or on its way.
+2. **Start from the current source file.** Keep keys, order, indentation and line endings, insert new keys in place, and never re-sort the file. Check whether the language must also be added to a list in the code.
+3. **Sheet first,** approved before anything is committed.
+4. **Test** in the running program, or say in the pull request that it was not possible.
+5. **One topic per pull request,** code fixes separately, with the sign-off the project asks for and an open note about AI assistance. The translator approves the files, the commit message and the text first.
+6. **Come back:** nobody announces new strings. Compare the file with the English one regularly and send small follow-ups.
