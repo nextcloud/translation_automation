@@ -339,6 +339,9 @@ def check_pair(src, tr, docs=False):
             errs.append(msg)
     for rx, msg in WARN_NL:
         if rx.search(plain):
+            # beschrijving van een afbeelding: een afgebeelde kalender blijft kalender (besluit vertaler 26 dec 2026)
+            if msg.startswith("calendar →") and re.search(r"\bon an? [\w -]*(gradient|background)\b|\b(image|picture|illustration|drawing) of\b", src, re.I):
+                continue
             warns.append(msg)
     # beslissingen die van de bron afhangen (9 dec 2026)
     if re.search(r"\brespondents?\b", src, re.I) and re.search(r"\brespondent", tr, re.I):
@@ -461,6 +464,57 @@ def check_pair(src, tr, docs=False):
         warns.append("passkey → toegangssleutel")
     if re.search(r"\breminders?\b", src, re.I) and not re.search(r"herinner", tr, re.I):
         warns.append("reminder → herinnering")
+    # notify / notification → melden / melding (besluit vertaler 21 dec 2026); warning/alert blijft waarschuwing
+    if (re.search(r"\bnotif", src, re.I) and re.search(r"waarschuw|notificatie", tr, re.I)
+            and not re.search(r"\bwarn|\balert", src, re.I)):
+        warns.append("notify / notification → melden / melding, niet waarschuwen of notificatie")
+    # message expiration (Talk) → berichtverval (besluit vertaler 21 dec 2026)
+    if re.search(r"\bmessage expiration\b", src, re.I) and not re.search(r"berichtverval", tr, re.I):
+        warns.append("message expiration → berichtverval")
+    # collapse / expand → samenvouwen / uitvouwen (besluit vertaler 21 dec 2026)
+    if re.search(r"\bcollaps|\bexpand", src, re.I) and re.search(r"(in|uit)(ge)?klap|\bklap\b", tr, re.I):
+        warns.append("collapse / expand → samenvouwen / uitvouwen")
+    # mark as …: zonder object "Markeren als …", met object "… als … markeren" (besluit vertaler 27 dec 2026)
+    if re.match(r"mark (as\b|read\b|unread\b|not\b)", src.strip(), re.I) and re.match(r"(niet meer )?als\b.*\bmarkeren\b", tr.strip(), re.I):
+        warns.append("mark as … zonder object → Markeren als …")
+    if (re.search(r"\bmark (?!as\b|read\b|unread\b|not\b)[^.\"]{1,60}?\b(as \S|unread\b|read\b)", src, re.I)
+            and re.search(r"\bmarkeren als\b", tr, re.I)):
+        warns.append("mark … as … met object → … als … markeren")
+    # poll draft → peilingsconcept (besluit vertaler 23 dec 2026)
+    if re.search(r"\bpoll drafts?\b", src, re.I) and re.search(r"concept(en)? van (een |de )?peiling|peilingconcept", tr, re.I):
+        warns.append("poll draft → peilingsconcept")
+    # uncategorized → niet gecategoriseerd (besluit vertaler 23 dec 2026)
+    if re.search(r"\buncategori[sz]ed\b", src, re.I) and not re.search(r"\bniet[- ]gecategoriseerd", tr, re.I):
+        warns.append("uncategorized → niet gecategoriseerd")
+    # storage pool → opslagpool (besluit vertaler 26 dec 2026)
+    if re.search(r"\bstorage pools?\b", src, re.I) and re.search(r"opslaggroep|opslag-?\s?poule|storage pool|opslag[ -]pool", tr, re.I):
+        warns.append("storage pool → opslagpool")
+    # PDF → pdf; begin van de tekst Pdf; namen blijven (besluit vertaler 29 dec 2026)
+    if re.search(r"(?<![\w./`{])PDF(?![\w}])(?! Downloader)", tr):
+        warns.append("PDF → pdf (begin van een tekst: Pdf)")
+    # appearance → uiterlijk; weergave = view (besluit vertaler 29 dec 2026)
+    if re.search(r"\bappearance\b", src, re.I) and not re.search(r"\b(view|display)", src, re.I) and re.search(r"weergave", tr, re.I):
+        warns.append("appearance → uiterlijk (weergave = view)")
+    # command → opdracht; chatcommando's in Talk blijven commando (besluit vertaler 29 dec 2026)
+    if re.search(r"\bcommands?\b", src, re.I) and re.search(r"commando", tr, re.I) and not re.search(r"\bTalk\b|chat|/help", src):
+        warns.append("command → opdracht (commando alleen in de chat van Talk)")
+    # live + zelfstandig naamwoord aaneen (Woordenlijst: livemuziek, maar live-uitzending; besluit vertaler 21 dec 2026)
+    if re.search(r"\blive", src, re.I) and re.search(r"\blive[- ](vertaling|transcriptie|weergave|voorbeeld|ondertitel|muziek|verslag)", tr, re.I):
+        warns.append("live + zelfstandig naamwoord aaneen (livevertaling)")
+    # pin / unpin → vastmaken / losmaken (besluit vertaler 21 dec 2026); startscherm van een telefoon: vastzetten
+    if (re.search(r"\b(un)?pin(s|ned|ning)?\b", src) or re.search(r"^(Un)?pin(ned)?\b", src, re.I)) and not re.search(r"home ?screen", src, re.I) \
+            and re.search(r"vast(ge)?zet|vast(ge)?prik|\b(ge)?pin(nen|d)\b", tr, re.I):
+        warns.append("pin / unpin → vastmaken / losmaken")
+    # screen sharing (zn.) → schermdelen; share screen (ww.) → scherm delen (besluit vertaler 21 dec 2026)
+    if re.search(r"\bscreen[ -]?sharing\b|\bdisable screenshare\b", src, re.I) and re.search(r"\bscherm delen\b", tr, re.I):
+        warns.append("screen sharing (zn.) → schermdelen")
+    # joined the call/conversation → neemt/nemen deel (uitzondering op de voltooide tijd, besluit vertaler 21 dec 2026)
+    if re.search(r"\bjoined the (call|conversation)\b", src, re.I) and re.search(r"\bnam(en)? deel\b|deelgenomen", tr, re.I):
+        warns.append("joined the call/conversation → neemt/nemen deel (tegenwoordige tijd)")
+    # Federated Cloud ID → gefedereerde cloud-ID (besluit vertaler 21 dec 2026)
+    if re.search(r"\bcloud ids?\b", src, re.I) and (re.search(r"Federated Cloud|\bcloud ID|(?<!^)(?<![.!?] )Cloud-ID", tr)
+                                                     or (re.search(r"\bfederated cloud", src, re.I) and not re.search(r"gefedereerde cloud-ID", tr, re.I))):
+        warns.append("Federated Cloud ID → gefedereerde cloud-ID")
     if (re.search(r"\bcomments?\b", src, re.I) and re.search(r"\bcommentaar", tr, re.I)
             and not re.search(r"\bcode\b", src, re.I)):
         # opmerking is goed in documenten en notitievelden; commentaar alleen voor code (9 dec 2026)
@@ -565,6 +619,11 @@ def check_row(row):
     # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
     if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
         warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
+    # request (zn.) → verzoek; ww. aanvragen, bestandsaanvraag en certificaataanvraag mogen (besluit vertaler 29 dec 2026)
+    # in files_sharing is "the request" altijd een bestandsaanvraag
+    if (":r:files_sharing:" not in res and re.search(r"\brequests?\b", src_all, re.I) and not re.search(r"\bfile requests?\b|certificate|signing request", src_all, re.I)
+            and re.search(r"aanvraag(?!t)|(?<!te )(?<!kunnen )\b(te veel|langzame|bij|op) aanvragen\b|\w+aanvragen\b", prop_all, re.I)):
+        warns.append("request (zn.) → verzoek (niet aanvraag; wel bestandsaanvraag)")
     # 16-12-2026: werkwoordlijnen (besluit vertaler): send, reset, refresh/reload, select/choose, configure/set up, view, discard
     def _bron(rx):
         return re.search(rx, src_all, re.I)

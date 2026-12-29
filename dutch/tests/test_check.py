@@ -72,7 +72,7 @@ CASES = [
     ("Click on “{newnote}”.", "Klik op \"{newnote}\".", "ERROR"),                # aanhalingstekens anders dan bron
     ("Click on “{newnote}”.", "Klik op “{newnote}”.", "ok"),
     ("Wiping »%s«", "Leegmaken \"%s\"", "ERROR"),
-    ("Upload PDFs", "PDF's uploaden", "ok"),                                      # apostrof telt niet mee
+    ("Upload PDFs", "Pdf's uploaden", "ok"),                                      # apostrof telt niet mee
     ("* item\n  more", "* punt\n  meer", "ok"),                                    # inspringing is geen dubbele spatie
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
@@ -367,7 +367,7 @@ CASES = [
     ("Compromised!", "Uitgelekt!", "LET OP"),  # compromised → gecompromitteerd
     ("Federated users", "Federatieve gebruikers", "LET OP"),  # federated → gefedereerd
     ("Federated users", "Gefedereerde gebruikers", "ok"),
-    ("Federated Cloud ID", "Federated Cloud ID", "ok"),
+    ("Federated Cloud ID", "Gefedereerde cloud-ID", "ok"),                    # cloud-ID (21 dec 2026)
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen interfereren met tools", "LET OP"),  # interfere → botsen met
     ("Shortcuts can interfere with tools", "Sneltoetsen kunnen botsen met hulpmiddelen", "ok"),
     ("Mark as Compromised", "Markeren als gecompromitteerd", "ok"),
@@ -390,6 +390,58 @@ CASES = [
     ("Respondents go to the next question.", "Invullers gaan naar de volgende vraag.", "ok"),
     ("Set reminder", "Melding instellen", "LET OP"),                           # reminder → herinnering
     ("Set reminder", "Herinnering instellen", "ok"),
+    ("Always notify", "Altijd waarschuwen", "LET OP"),                        # notify → melden
+    ("Always notify", "Altijd melden", "ok"),
+    ("Set message expiration", "Vervaltijd van berichten instellen", "LET OP"),  # message expiration → berichtverval
+    ("Set message expiration", "Berichtverval instellen", "ok"),
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of Federated Cloud ID", "LET OP"),  # gefedereerde cloud-ID
+    ("Name, email, or Federated Cloud ID", "Naam, e-mail of gefedereerde cloud-ID", "ok"),
+    ("Cloud ID copied", "Cloud-ID gekopieerd", "ok"),
+    ("{user0} and {user1} joined the call", "{user0} en {user1} namen deel aan de oproep", "LET OP"),  # joined → nemen deel
+    ("{user0} and {user1} joined the call", "{user0} en {user1} nemen deel aan de oproep", "ok"),
+    ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
+    ("Collapse members", "Leden samenvouwen", "ok"),
+    ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Too many requests", "Te veel aanvragen", "LET OP"),                      # request (zn.) → verzoek
+    ("Too many requests", "Te veel verzoeken", "ok"),
+    ("Accept membership request", "Lidmaatschapsaanvraag accepteren", "LET OP"),
+    ("Request password", "Wachtwoord aanvragen", "ok"),                         # werkwoord
+    ("Create file request", "Bestandsaanvraag maken", "ok"),                    # uitzondering
+    ("Not a certificate signing request.", "Geen certificaatondertekeningsaanvraag.", "ok"),
+    ("PDF document", "PDF-document", "LET OP"),                                # PDF → pdf
+    ("PDF document", "Pdf-document", "ok"),
+    ("Invalid PDFs", "Ongeldige pdf's", "ok"),
+    ("Appearance and accessibility", "Weergave en toegankelijkheid", "LET OP"),  # appearance → uiterlijk
+    ("Appearance and accessibility", "Uiterlijk en toegankelijkheid", "ok"),
+    ("Grid view", "Rasterweergave", "ok"),
+    ("PDF Downloader", "PDF Downloader", "ok"),                                 # naam
+    ("Run this command", "Voer dit commando uit", "LET OP"),                    # command → opdracht
+    ("Run this command", "Voer deze opdracht uit", "ok"),
+    ("Talk can now have commands", "Talk heeft nu ook commando's", "ok"),       # chatcommando's
+    ("Storage pool", "Opslaggroep", "LET OP"),                                 # storage pool → opslagpool
+    ("Storage pool", "Opslagpool", "ok"),
+    ("Calendar and clock on a pink to blue gradient", "Kalender en klok op een kleurverloop van roze naar blauw", "ok"),  # afgebeelde kalender
+    ("Open calendar", "Kalender openen", "LET OP"),                            # calendar → agenda
+    ("Uncategorized", "Zonder categorie", "LET OP"),                           # uncategorized → niet gecategoriseerd
+    ("Uncategorized", "Niet gecategoriseerd", "ok"),
+    ("Uncategorized recipes", "Niet-gecategoriseerde recepten", "ok"),
+    ("Mark as read", "Als gelezen markeren", "LET OP"),                         # mark as: volgorde
+    ("Mark as read", "Markeren als gelezen", "ok"),
+    ("Mark message as", "Bericht markeren als", "ok"),
+    ("Mark all as read", "Alles markeren als gelezen", "LET OP"),
+    ("Mark all as read", "Alles als gelezen markeren", "ok"),
+    ("Poll drafts", "Concepten van peilingen", "LET OP"),                      # poll draft → peilingsconcept
+    ("Poll drafts", "Peilingsconcepten", "ok"),
+    ("Pin to top", "Bovenaan vastprikken", "LET OP"),                          # pin → vastmaken
+    ("Pin table of contents", "Inhoudsopgave vastzetten", "LET OP"),
+    ("Pin message", "Bericht vastmaken", "ok"),
+    ("Pin to home screen", "Vastzetten op startscherm", "ok"),                 # telefoon: vastzetten blijft
+    ("Enable screensharing", "Scherm delen inschakelen", "LET OP"),            # zn. → schermdelen
+    ("Enable screensharing", "Schermdelen inschakelen", "ok"),
+    ("Share screen", "Scherm delen", "ok"),                                    # ww. blijft los
+    ("Disable live translation", "Live-vertaling uitschakelen", "LET OP"),     # samenstelling aaneen
+    ("Disable live translation", "Livevertaling uitschakelen", "ok"),
+    ("Show regular notification warning", "Regelmatige meldingswaarschuwing weergeven", "ok"),  # warning blijft
     ("Your comment", "Jouw commentaar", "LET OP"),                             # comment: reactie/opmerking, geen commentaar
     ("New comment", "Nieuwe reactie", "ok"),
     ("Add a comment…", "Opmerking toevoegen…", "ok"),                          # aantekening in een document (Tekst)
@@ -472,6 +524,8 @@ RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 20
     ("forms", "Submit", "Insturen", "ok"),
     ("files", "Submit", "Insturen", "LET OP"),
     ("files_confidential", "Classification label", "Classificatieregel", "ok"),
+    ("files_sharing", "The request will be password protected.", "De aanvraag wordt beveiligd met een wachtwoord.", "ok"),  # bestandsaanvraag
+    ("core", "Bad request", "Ongeldige aanvraag", "LET OP"),
     ("files_confidential", "Classification label", "Classificatielabel", "LET OP"),
 ]
 
