@@ -489,6 +489,16 @@ def check_pair(src, tr, docs=False):
     # storage pool → opslagpool (besluit vertaler 26 dec 2026)
     if re.search(r"\bstorage pools?\b", src, re.I) and re.search(r"opslaggroep|opslag-?\s?poule|storage pool|opslag[ -]pool", tr, re.I):
         warns.append("storage pool → opslagpool")
+    # request (zn.) → verzoek; ww. aanvragen, bestandsaanvraag en certificaataanvraag mogen (besluit vertaler 29 dec 2026)
+    if (re.search(r"\brequests?\b", src, re.I) and not re.search(r"\bfile requests?\b|certificate|signing request", src, re.I)
+            and re.search(r"aanvraag(?!t)|(?<!te )(?<!kunnen )\b(te veel|langzame|bij|op) aanvragen\b|\w+aanvragen\b", tr, re.I)):
+        warns.append("request (zn.) → verzoek (niet aanvraag; wel bestandsaanvraag)")
+    # PDF → pdf; begin van de tekst Pdf; namen blijven (besluit vertaler 29 dec 2026)
+    if re.search(r"(?<![\w./`{])PDF(?![\w}])(?! Downloader)", tr):
+        warns.append("PDF → pdf (begin van een tekst: Pdf)")
+    # command → opdracht; chatcommando's in Talk blijven commando (besluit vertaler 29 dec 2026)
+    if re.search(r"\bcommands?\b", src, re.I) and re.search(r"commando", tr, re.I) and not re.search(r"\bTalk\b|chat|/help", src):
+        warns.append("command → opdracht (commando alleen in de chat van Talk)")
     # live + zelfstandig naamwoord aaneen (Woordenlijst: livemuziek, maar live-uitzending; besluit vertaler 21 dec 2026)
     if re.search(r"\blive", src, re.I) and re.search(r"\blive[- ](vertaling|transcriptie|weergave|voorbeeld|ondertitel|muziek|verslag)", tr, re.I):
         warns.append("live + zelfstandig naamwoord aaneen (livevertaling)")

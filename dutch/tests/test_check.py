@@ -72,7 +72,7 @@ CASES = [
     ("Click on “{newnote}”.", "Klik op \"{newnote}\".", "ERROR"),                # aanhalingstekens anders dan bron
     ("Click on “{newnote}”.", "Klik op “{newnote}”.", "ok"),
     ("Wiping »%s«", "Leegmaken \"%s\"", "ERROR"),
-    ("Upload PDFs", "PDF's uploaden", "ok"),                                      # apostrof telt niet mee
+    ("Upload PDFs", "Pdf's uploaden", "ok"),                                      # apostrof telt niet mee
     ("* item\n  more", "* punt\n  meer", "ok"),                                    # inspringing is geen dubbele spatie
     ("Connect to Nextcloud", "Met Nextcloud te verbinden", "ok"),                  # geen samenstelling
     ("Nextcloud configuration", "Nextcloud configuratie", "LET OP"),              # wel samenstelling
@@ -402,6 +402,19 @@ CASES = [
     ("Collapse members", "Leden inklappen", "LET OP"),                          # collapse → samenvouwen
     ("Collapse members", "Leden samenvouwen", "ok"),
     ("Expand options", "Opties uitklappen", "LET OP"),                         # expand → uitvouwen
+    ("Too many requests", "Te veel aanvragen", "LET OP"),                      # request (zn.) → verzoek
+    ("Too many requests", "Te veel verzoeken", "ok"),
+    ("Accept membership request", "Lidmaatschapsaanvraag accepteren", "LET OP"),
+    ("Request password", "Wachtwoord aanvragen", "ok"),                         # werkwoord
+    ("Create file request", "Bestandsaanvraag maken", "ok"),                    # uitzondering
+    ("Not a certificate signing request.", "Geen certificaatondertekeningsaanvraag.", "ok"),
+    ("PDF document", "PDF-document", "LET OP"),                                # PDF → pdf
+    ("PDF document", "Pdf-document", "ok"),
+    ("Invalid PDFs", "Ongeldige pdf's", "ok"),
+    ("PDF Downloader", "PDF Downloader", "ok"),                                 # naam
+    ("Run this command", "Voer dit commando uit", "LET OP"),                    # command → opdracht
+    ("Run this command", "Voer deze opdracht uit", "ok"),
+    ("Talk can now have commands", "Talk heeft nu ook commando's", "ok"),       # chatcommando's
     ("Storage pool", "Opslaggroep", "LET OP"),                                 # storage pool → opslagpool
     ("Storage pool", "Opslagpool", "ok"),
     ("Calendar and clock on a pink to blue gradient", "Kalender en klok op een kleurverloop van roze naar blauw", "ok"),  # afgebeelde kalender
