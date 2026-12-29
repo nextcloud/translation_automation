@@ -411,6 +411,9 @@ CASES = [
     ("PDF document", "PDF-document", "LET OP"),                                # PDF → pdf
     ("PDF document", "Pdf-document", "ok"),
     ("Invalid PDFs", "Ongeldige pdf's", "ok"),
+    ("Appearance and accessibility", "Weergave en toegankelijkheid", "LET OP"),  # appearance → uiterlijk
+    ("Appearance and accessibility", "Uiterlijk en toegankelijkheid", "ok"),
+    ("Grid view", "Rasterweergave", "ok"),
     ("PDF Downloader", "PDF Downloader", "ok"),                                 # naam
     ("Run this command", "Voer dit commando uit", "LET OP"),                    # command → opdracht
     ("Run this command", "Voer deze opdracht uit", "ok"),
@@ -521,6 +524,8 @@ RESOURCE = [  # (resource, bron, voorstel, verwacht); besluit vertaler 14 dec 20
     ("forms", "Submit", "Insturen", "ok"),
     ("files", "Submit", "Insturen", "LET OP"),
     ("files_confidential", "Classification label", "Classificatieregel", "ok"),
+    ("files_sharing", "The request will be password protected.", "De aanvraag wordt beveiligd met een wachtwoord.", "ok"),  # bestandsaanvraag
+    ("core", "Bad request", "Ongeldige aanvraag", "LET OP"),
     ("files_confidential", "Classification label", "Classificatielabel", "LET OP"),
 ]
 

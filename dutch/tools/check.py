@@ -489,13 +489,12 @@ def check_pair(src, tr, docs=False):
     # storage pool → opslagpool (besluit vertaler 26 dec 2026)
     if re.search(r"\bstorage pools?\b", src, re.I) and re.search(r"opslaggroep|opslag-?\s?poule|storage pool|opslag[ -]pool", tr, re.I):
         warns.append("storage pool → opslagpool")
-    # request (zn.) → verzoek; ww. aanvragen, bestandsaanvraag en certificaataanvraag mogen (besluit vertaler 29 dec 2026)
-    if (re.search(r"\brequests?\b", src, re.I) and not re.search(r"\bfile requests?\b|certificate|signing request", src, re.I)
-            and re.search(r"aanvraag(?!t)|(?<!te )(?<!kunnen )\b(te veel|langzame|bij|op) aanvragen\b|\w+aanvragen\b", tr, re.I)):
-        warns.append("request (zn.) → verzoek (niet aanvraag; wel bestandsaanvraag)")
     # PDF → pdf; begin van de tekst Pdf; namen blijven (besluit vertaler 29 dec 2026)
     if re.search(r"(?<![\w./`{])PDF(?![\w}])(?! Downloader)", tr):
         warns.append("PDF → pdf (begin van een tekst: Pdf)")
+    # appearance → uiterlijk; weergave = view (besluit vertaler 29 dec 2026)
+    if re.search(r"\bappearance\b", src, re.I) and not re.search(r"\b(view|display)", src, re.I) and re.search(r"weergave", tr, re.I):
+        warns.append("appearance → uiterlijk (weergave = view)")
     # command → opdracht; chatcommando's in Talk blijven commando (besluit vertaler 29 dec 2026)
     if re.search(r"\bcommands?\b", src, re.I) and re.search(r"commando", tr, re.I) and not re.search(r"\bTalk\b|chat|/help", src):
         warns.append("command → opdracht (commando alleen in de chat van Talk)")
@@ -620,6 +619,11 @@ def check_row(row):
     # 16-12-2026: show → weergeven (Microsoft; niet tonen/getoond/toont)
     if re.search(r"\b[Ss]how(s|n|ing)?\b", src_all) and re.search(r"\b(tonen|toon|getoond|toont|tonend|tonende)\b", prop_all, re.I):
         warns.append("show → weergeven (weergegeven, geeft … weer), niet tonen")
+    # request (zn.) → verzoek; ww. aanvragen, bestandsaanvraag en certificaataanvraag mogen (besluit vertaler 29 dec 2026)
+    # in files_sharing is "the request" altijd een bestandsaanvraag
+    if (":r:files_sharing:" not in res and re.search(r"\brequests?\b", src_all, re.I) and not re.search(r"\bfile requests?\b|certificate|signing request", src_all, re.I)
+            and re.search(r"aanvraag(?!t)|(?<!te )(?<!kunnen )\b(te veel|langzame|bij|op) aanvragen\b|\w+aanvragen\b", prop_all, re.I)):
+        warns.append("request (zn.) → verzoek (niet aanvraag; wel bestandsaanvraag)")
     # 16-12-2026: werkwoordlijnen (besluit vertaler): send, reset, refresh/reload, select/choose, configure/set up, view, discard
     def _bron(rx):
         return re.search(rx, src_all, re.I)
