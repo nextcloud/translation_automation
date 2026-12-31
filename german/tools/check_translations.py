@@ -371,7 +371,7 @@ def check_entry(entry: Entry, variant: str | None) -> Iterator[tuple[str, str, s
     if "  " in tgt and "  " not in src:
         yield ERROR, "double-space", "Doppeltes Leerzeichen"
 
-    if re.search(r" …", tgt):
+    if re.search(r" …|(?:[^\W\d_]|\}|%\d+)…(?!\w)", tgt):
         yield ERROR, "nbsp-ellipsis", "Vor \"…\" gehört ein geschütztes Leerzeichen (nbsp)"
 
     if any(

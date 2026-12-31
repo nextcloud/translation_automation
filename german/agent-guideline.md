@@ -216,7 +216,7 @@ python3 -m unittest discover -s tests
 | Code | Stufe | Regel |
 |---|---|---|
 | `placeholder` | Fehler | Platzhalter (`%s`, `%1$s`, `%(name)s`, `%n`, `{user}`) wie in der Quelle (Regel 1); `%n` nur, wenn es in der Quelle steht, und es darf nur in der Singularform fehlen |
-| `nbsp-ellipsis` | Fehler | nbsp vor "…" |
+| `nbsp-ellipsis` | Fehler | nbsp vor "…", auch wenn das Leerzeichen ganz fehlt ("Lade…"); "…" ohne Wort davor ist ausgenommen (Menüsymbol "(…)", "@…") |
 | `nbsp-unit` | Fehler | nbsp zwischen Zahl und `%`, `°`, `€`; Platzhalter wie `%1 %2` oder `%1$s %2$s` sind ausgenommen |
 | `z-b` | Fehler | "z.&nbsp;B." mit nbsp |
 | `quotes` | Fehler | keine deutschen Anführungszeichen |

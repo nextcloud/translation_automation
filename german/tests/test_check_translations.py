@@ -101,6 +101,14 @@ class RuleTests(unittest.TestCase):
         self.assertIn("nbsp-ellipsis", codes("Loading …", "Lade …"))
         self.assertNotIn("nbsp-ellipsis", codes("Loading …", f"Lade{NBSP}…"))
 
+    def test_missing_space_before_ellipsis(self):
+        for text in ("Lade…", "Lade {name}…", "Lade %1…", "Lade %s…"):
+            self.assertIn("nbsp-ellipsis", codes(text, text), text)
+
+    def test_ellipsis_without_preceding_word(self):
+        for text in ("Im Menü ``…``", "Aktionsmenü (**…**)", "X-Handle @…", 'Nachricht "… Termin"', "1…5", "a…z"):
+            self.assertNotIn("nbsp-ellipsis", codes(text, text), text)
+
     def test_nbsp_before_units(self):
         for unit in ("%", "°", "€"):
             self.assertIn("nbsp-unit", codes("x", f"50 {unit}"))
